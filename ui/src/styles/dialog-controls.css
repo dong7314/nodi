@@ -1,0 +1,43 @@
+/* Keep action sizing separate from list rows, switches and picker items. */
+:root[data-theme] :is([role="dialog"], .quick-action-panel) {
+  --dialog-icon-size: 32px;
+
+  & .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--nd-space-2);
+  }
+
+  & button.dialog-action {
+    height: auto;
+    min-height: 32px;
+    padding: 5px var(--nd-space-3);
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: var(--nd-medium);
+    line-height: 20px;
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  & button:is(.dialog-close, .dialog-icon) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--dialog-icon-size);
+    height: var(--dialog-icon-size);
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    color: var(--nd-muted);
+    background: transparent;
+    &:hover:enabled { background: var(--nd-hover); color: var(--nd-ink); }
+  }
+
+  @media (pointer: coarse) {
+    --dialog-icon-size: 40px;
+    & button.dialog-action { min-width: 64px; min-height: 44px; }
+  }
+}

@@ -1,13 +1,16 @@
-import { isComposingKey } from "../../ime";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { isComposingKey } from "../../ime";
+import { Button } from "./button";
+import { DialogCloseButton } from "./dialog-close-button";
+import { DialogFocus } from "./dialog-focus";
 
 type ConfirmDialogProps = {
   ariaLabel: string;
   title: string;
-  description: string;
+  description: ReactNode;
   confirmLabel: string;
+  variant?: "danger" | "primary";
   onCancel: () => void;
   onConfirm: () => void;
 };
@@ -17,18 +20,29 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
+  variant = "danger",
   onCancel,
   onConfirm,
 }: ConfirmDialogProps) {
   const [isClosing, setIsClosing] = useState(false);
+  const titleId = useId();
+  const descriptionId = useId();
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  useEffect(() => () => {
-    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    },
+    [],
+  );
 
   const closeWithAnimation = (afterClose: () => void) => {
-    if (isClosing) return;
+    if (closeTimerRef.current !== null) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      afterClose();
+      return;
+    }
     setIsClosing(true);
     closeTimerRef.current = window.setTimeout(() => {
       closeTimerRef.current = null;
@@ -36,56 +50,62 @@ export function ConfirmDialog({
     }, 140);
   };
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (isComposingKey(event) || event.key !== "Escape" || isClosing) return;
-      event.preventDefault();
-      closeWithAnimation(onCancel);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isClosing, onCancel]);
-
   return createPortal(
     <div
-      className={`record-confirm-layer ${isClosing ? "is-closing" : ""}`}
+      className={`confirm-layer${isClosing ? " is-closing" : ""}`}
       role="presentation"
-      onPointerDown={(event) => {
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || isComposingKey(event.nativeEvent)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        closeWithAnimation(onCancel);
+      }}
+      onClick={(event) => {
         if (event.target === event.currentTarget) closeWithAnimation(onCancel);
       }}
     >
-      <div
-        className="record-confirm database-delete-confirm"
-        role="dialog"
-        aria-modal="true"
-        aria-label={ariaLabel}
-        onPointerDown={(event) => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          className="record-confirm-close"
-          aria-label={`${ariaLabel} 닫기`}
-          disabled={isClosing}
-          onClick={() => closeWithAnimation(onCancel)}
+      <DialogFocus initialFocusRef={cancelRef} closing={isClosing}>
+        <div
+          className="confirm-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-label={ariaLabel}
+          aria-describedby={`${titleId} ${descriptionId}`}
+          onPointerDown={(event) => event.stopPropagation()}
         >
-          <X size={16} />
-        </button>
-        <strong>{title}</strong>
-        <p>{description}</p>
-        <div>
-          <button type="button" disabled={isClosing} onClick={() => closeWithAnimation(onCancel)}>
-            취소
-          </button>
-          <button
-            className="confirm-delete"
-            type="button"
-            disabled={isClosing}
-            onClick={() => closeWithAnimation(onConfirm)}
-          >
-            {confirmLabel}
-          </button>
+          <header>
+            <h2 id={titleId}>{title}</h2>
+            {/* Explicit tab stops keep all three actions reachable in WebKit. */}
+            <DialogCloseButton
+              label={`${ariaLabel} 닫기`}
+              tabIndex={0}
+              disabled={isClosing}
+              onClick={() => closeWithAnimation(onCancel)}
+            />
+          </header>
+          <p id={descriptionId}>{description}</p>
+          <footer className="dialog-actions">
+            <Button
+              ref={cancelRef}
+              tabIndex={0}
+              className="dialog-action confirm-cancel"
+              disabled={isClosing}
+              onClick={() => closeWithAnimation(onCancel)}
+            >
+              취소
+            </Button>
+            <Button
+              className="dialog-action"
+              variant={variant}
+              tabIndex={0}
+              disabled={isClosing}
+              onClick={() => closeWithAnimation(onConfirm)}
+            >
+              {confirmLabel}
+            </Button>
+          </footer>
         </div>
-      </div>
+      </DialogFocus>
     </div>,
     document.body,
   );

@@ -1,0 +1,33 @@
+.preset-icon-picker {
+  display: grid;
+  grid-template-columns: repeat(6, var(--picker-cell, 36px));
+  gap: 2px;
+  padding: 6px;
+  max-height: min(340px, var(--radix-popover-content-available-height));
+  overflow: auto;
+  overscroll-behavior: contain;
+  z-index: 1410;
+  background: var(--nd-bg);
+  border: 1px solid var(--nd-line);
+  border-radius: 10px;
+  box-shadow: var(--nd-shadow);
+  transform-origin: var(--radix-popover-content-transform-origin);
+  &[data-state=closed] { pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-state=open] { animation: database-popover-in .16s cubic-bezier(.22,1,.36,1) both; }
+    &[data-state=closed] { animation: database-popover-out .12s ease-in both; }
+  }
+  @media (pointer: coarse) { --picker-cell: 42px; }
+  & button {
+    display: grid;
+    place-items: center;
+    height: var(--picker-cell, 36px);
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    &:hover { background: var(--nd-hover); }
+    &[aria-pressed=true] { background: var(--nd-tint); }
+    &:focus-visible { outline: 2px solid var(--nd-accent); outline-offset: -2px; }
+  }
+}

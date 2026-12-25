@@ -1,13 +1,15 @@
 import * as Popover from "@radix-ui/react-popover";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { format } from "date-fns";
 import { ko } from "date-fns/locale";
 import { DayPicker, type DateRange } from "react-day-picker";
-import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { compactRangeLabel } from "./date-range";
 import { toDateInput } from "../../types";
 import "react-day-picker/style.css";
 
 type DatePickerProps = {
+  trailingIcon?: ReactNode;
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
@@ -20,6 +22,7 @@ type DatePickerProps = {
   collisionPadding?: number;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  restoreFocusOnClose?: boolean;
 };
 
 function parseDate(value: string) {
@@ -34,14 +37,17 @@ function parseDateValue(value: string): DateRange | undefined {
   return from ? { from, to } : undefined;
 }
 
-function formatDateValue(range: DateRange | undefined) {
+function formatDateValue(range: DateRange | undefined, compactRange = false) {
   if (!range?.from) return "날짜 선택";
-  const start = format(range.from, "yyyy. MM. dd.", { locale: ko });
-  return range.to ? `${start} → ${format(range.to, "MM. dd.", { locale: ko })}` : start;
+  const { from, to } = range;
+  if (compactRange) return compactRangeLabel(from, to);
+  const start = format(from, "yyyy. MM. dd.", { locale: ko });
+  const endFormat = from.getFullYear() === to?.getFullYear() ? "MM. dd." : "yyyy. MM. dd.";
+  return to ? `${start} → ${format(to, endFormat, { locale: ko })}` : start;
 }
 
 /** A shadcn/ui-style Calendar + Popover date picker. */
-export function DatePicker({ value, onChange, disabled = false, ariaLabel, minDate, compact = false, allowRange = false, side = "bottom", align = "start", collisionPadding = 12, open: controlledOpen, onOpenChange }: DatePickerProps) {
+export function DatePicker({ value, onChange, disabled = false, ariaLabel, minDate, compact = false, allowRange = false, side = "bottom", align = "start", collisionPadding = 12, open: controlledOpen, onOpenChange, restoreFocusOnClose = false, trailingIcon }: DatePickerProps) {
   const selectedRange = parseDateValue(value);
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
@@ -85,16 +91,52 @@ export function DatePicker({ value, onChange, disabled = false, ariaLabel, minDa
   return (
     <Popover.Root open={open} onOpenChange={handleOpenChange}>
       <Popover.Trigger asChild>
-        <button className={`shadcn-date-trigger ${compact ? "is-compact" : ""}`} type="button" disabled={disabled} aria-label={ariaLabel}>
+        <button
+          className={`shadcn-date-trigger ${compact ? "is-compact" : ""}`}
+          type="button"
+          disabled={disabled}
+          aria-label={ariaLabel}
+          data-nodi-tooltip={compact && allowRange ? "" : undefined}
+          data-tooltip-overflow={(compact && allowRange) || undefined}
+        >
           <CalendarDays size={compact ? 13 : 15} />
-          <span>{formatDateValue(selectedRange)}</span>
+          <span data-tooltip-label>{formatDateValue(selectedRange, compact && allowRange)}</span>
+          {trailingIcon}
         </button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content className="shadcn-date-content" side={side} sideOffset={7} align={align} collisionPadding={collisionPadding} onCloseAutoFocus={(event) => event.preventDefault()}>
+        <Popover.Content className="shadcn-date-content" side={side} sideOffset={7} align={align} collisionPadding={collisionPadding} onCloseAutoFocus={(event) => {
+          if (!restoreFocusOnClose) event.preventDefault();
+        }}>
           {allowRange && <div className="shadcn-date-mode"><button type="button" className={!rangeMode ? "active" : ""} onClick={() => { setRangeMode(false); setDraftRange(selectedRange?.from ? { from: selectedRange.from } : undefined); restartRangeOnNextPickRef.current = false; }}>단일 날짜</button><button type="button" className={rangeMode ? "active" : ""} onClick={() => { setRangeMode(true); setDraftRange(selectedRange?.to ? selectedRange : undefined); restartRangeOnNextPickRef.current = Boolean(selectedRange?.to); }}>기간 선택</button></div>}
           {rangeMode ? <DayPicker {...calendarProps} mode="range" selected={draftRange} onSelect={selectRange} /> : <DayPicker {...calendarProps} mode="single" selected={draftRange?.from} onSelect={(date) => { if (date) setDraftRange({ from: date }); }} />}
-          <div className="shadcn-date-actions"><button type="button" onClick={() => { setDraftRange({ from: new Date() }); restartRangeOnNextPickRef.current = false; }}>오늘</button><div><button className="shadcn-date-clear" type="button" onClick={() => { setDraftRange(undefined); restartRangeOnNextPickRef.current = false; }}><X size={13} /> 지우기</button><button className="shadcn-date-apply" type="button" onClick={applySelection}>적용</button></div></div>
+          <div className="shadcn-date-actions">
+            <button
+              type="button"
+              className="dialog-action"
+              onClick={() => {
+                setDraftRange({ from: new Date() });
+                restartRangeOnNextPickRef.current = false;
+              }}
+            >
+              오늘
+            </button>
+            <div className="dialog-actions">
+              <button
+                className="shadcn-date-clear dialog-action"
+                type="button"
+                onClick={() => {
+                  setDraftRange(undefined);
+                  restartRangeOnNextPickRef.current = false;
+                }}
+              >
+                지우기
+              </button>
+              <button className="shadcn-date-apply dialog-action" type="button" onClick={applySelection}>
+                적용
+              </button>
+            </div>
+          </div>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
