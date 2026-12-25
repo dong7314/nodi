@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"sort"
 	"strings"
@@ -217,19 +218,41 @@ func (s *Server) createCommentThread(w http.ResponseWriter, r *http.Request) {
 	writeData(w, 201, value)
 }
 
+// Serialize inserts and subtree deletes so a new reply cannot lose its parent
+// between validating the chain and applying the change.
+func commentThreadForWrite(r *http.Request, tx pgx.Tx, userID uuid.UUID, threadID string) (string, pageAccess, error) {
+	var pageID string
+	if err := tx.QueryRow(r.Context(), `SELECT page_id FROM comment_threads WHERE id=$1 FOR NO KEY UPDATE`, threadID).Scan(&pageID); err != nil {
+		return "", pageAccess{}, err
+	}
+	access, err := authorizePageWith(r, tx, userID, pageID, "view")
+	return pageID, access, err
+}
+
+const maxCommentDepth = 3 // The original comment counts as level one.
+
+func validateCommentParent(ctx context.Context, tx pgx.Tx, threadID string, parentID *string) error {
+	for depth := 1; parentID != nil; depth++ {
+		if depth >= maxCommentDepth {
+			return &apiError{Status: 400, Code: "COMMENT_DEPTH_LIMIT", Message: "댓글은 최대 3단계까지 작성할 수 있습니다."}
+		}
+		var next *string
+		err := tx.QueryRow(ctx, `SELECT parent_id FROM comment_messages WHERE id=$1 AND thread_id=$2`, *parentID, threadID).Scan(&next)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return &apiError{Status: 400, Code: "INVALID_COMMENT_PARENT", Message: "답글 대상 댓글이 올바르지 않습니다."}
+		}
+		if err != nil {
+			return err
+		}
+		parentID = next
+	}
+	return nil
+}
+
 func (s *Server) addCommentMessage(w http.ResponseWriter, r *http.Request) {
 	user, _ := userFromContext(r.Context())
 	threadID, err := routeResourceID(r, "threadID")
 	if err != nil {
-		handleError(w, err)
-		return
-	}
-	var pageID string
-	if err = s.pool.QueryRow(r.Context(), `SELECT page_id FROM comment_threads WHERE id=$1`, threadID).Scan(&pageID); err != nil {
-		handleError(w, err)
-		return
-	}
-	if _, err = s.authorizePage(r, user.ID, pageID, "view"); err != nil {
 		handleError(w, err)
 		return
 	}
@@ -250,21 +273,9 @@ func (s *Server) addCommentMessage(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 400, "VALIDATION_ERROR", "댓글 값이 올바르지 않습니다.", nil)
 		return
 	}
-	if input.ParentID != nil {
-		if !validResourceID(*input.ParentID) {
-			writeError(w, 400, "INVALID_COMMENT_PARENT", "답글 대상 댓글이 올바르지 않습니다.", nil)
-			return
-		}
-		var rootParentID *string
-		if err = s.pool.QueryRow(r.Context(), `SELECT parent_id FROM comment_messages WHERE id=$1 AND thread_id=$2`, *input.ParentID, threadID).Scan(&rootParentID); err != nil {
-			writeError(w, 400, "INVALID_COMMENT_PARENT", "답글 대상 댓글이 올바르지 않습니다.", nil)
-			return
-		}
-		// Nodi 댓글은 원댓글 + 답글의 2단계까지만 허용한다. 답글에
-		// 다시 답하면 동일한 원댓글 아래에 평탄화한다.
-		if rootParentID != nil {
-			input.ParentID = rootParentID
-		}
+	if input.ParentID != nil && !validResourceID(*input.ParentID) {
+		writeError(w, 400, "INVALID_COMMENT_PARENT", "답글 대상 댓글이 올바르지 않습니다.", nil)
+		return
 	}
 	tx, err := s.pool.Begin(r.Context())
 	if err != nil {
@@ -272,6 +283,15 @@ func (s *Server) addCommentMessage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer tx.Rollback(r.Context())
+	pageID, _, err := commentThreadForWrite(r, tx, user.ID, threadID)
+	if err != nil {
+		handleError(w, err)
+		return
+	}
+	if err = validateCommentParent(r.Context(), tx, threadID, input.ParentID); err != nil {
+		handleError(w, err)
+		return
+	}
 	_, err = tx.Exec(r.Context(), `INSERT INTO comment_messages(id,thread_id,parent_id,author_id,body) VALUES($1,$2,$3,$4,$5)`, input.ID, threadID, input.ParentID, user.ID, input.Body)
 	if err == nil {
 		_, err = tx.Exec(r.Context(), `UPDATE comment_threads SET updated_at=now() WHERE id=$1`, threadID)
@@ -380,33 +400,31 @@ func (s *Server) deleteCommentMessage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer tx.Rollback(r.Context())
-	var pageID string
-	var authorID, ownerID uuid.UUID
-	var parentID *string
-	err = tx.QueryRow(r.Context(), `
-		SELECT t.page_id,m.author_id,p.owner_id,m.parent_id
-		FROM comment_messages m
-		JOIN comment_threads t ON t.id=m.thread_id
-		JOIN pages p ON p.id=t.page_id
-		WHERE m.id=$1 AND m.thread_id=$2
-	`, messageID, threadID).Scan(&pageID, &authorID, &ownerID, &parentID)
+	_, access, err := commentThreadForWrite(r, tx, user.ID, threadID)
 	if err != nil {
 		handleError(w, err)
 		return
 	}
-	if _, err = authorizePageWith(r, tx, user.ID, pageID, "view"); err != nil {
+	var authorID uuid.UUID
+	if err = tx.QueryRow(r.Context(), `SELECT author_id FROM comment_messages WHERE id=$1 AND thread_id=$2`, messageID, threadID).Scan(&authorID); err != nil {
 		handleError(w, err)
 		return
 	}
-	if user.ID != authorID && user.ID != ownerID {
+	if user.ID != authorID && user.ID != access.OwnerID {
 		writeError(w, http.StatusForbidden, "COMMENT_DELETE_FORBIDDEN", "댓글 작성자 또는 페이지 소유자만 삭제할 수 있습니다.", nil)
 		return
 	}
-	if parentID == nil {
-		_, err = tx.Exec(r.Context(), `DELETE FROM comment_messages WHERE thread_id=$1 AND (id=$2 OR parent_id=$2)`, threadID, messageID)
-	} else {
-		_, err = tx.Exec(r.Context(), `DELETE FROM comment_messages WHERE thread_id=$1 AND id=$2`, threadID, messageID)
-	}
+	// The parent FK uses ON DELETE SET NULL. Delete the whole branch together
+	// so that descendants do not become top-level messages.
+	_, err = tx.Exec(r.Context(), `
+		WITH RECURSIVE subtree(id) AS (
+			SELECT id FROM comment_messages WHERE thread_id=$1 AND id=$2
+			UNION
+			SELECT m.id FROM comment_messages m JOIN subtree s ON m.parent_id=s.id
+			WHERE m.thread_id=$1
+		)
+		DELETE FROM comment_messages WHERE thread_id=$1 AND id IN (SELECT id FROM subtree)
+	`, threadID, messageID)
 	if err != nil {
 		handleError(w, err)
 		return
