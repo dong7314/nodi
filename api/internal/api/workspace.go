@@ -561,7 +561,7 @@ type starterPreset struct {
 	PageTitle      string          `json:"pageTitle"`
 	Blocks         json.RawMessage `json:"blocks"`
 	SourceFileName *string         `json:"sourceFileName,omitempty"`
-	OrderIndex     int16           `json:"orderIndex"`
+	OrderIndex     int64           `json:"orderIndex"`
 	CreatedAt      time.Time       `json:"createdAt"`
 	UpdatedAt      time.Time       `json:"updatedAt"`
 }
@@ -574,13 +574,13 @@ func scanPreset(row pgx.Row) (starterPreset, error) {
 
 func (s *Server) listPresets(w http.ResponseWriter, r *http.Request) {
 	user, _ := userFromContext(r.Context())
-	rows, err := s.pool.Query(r.Context(), `SELECT id,name,icon,page_title,blocks_json,source_file_name,order_index,created_at,updated_at FROM starter_presets WHERE owner_id=$1 ORDER BY order_index,id LIMIT 5`, user.ID)
+	rows, err := s.pool.Query(r.Context(), `SELECT id,name,icon,page_title,blocks_json,source_file_name,order_index,created_at,updated_at FROM starter_presets WHERE owner_id=$1 ORDER BY order_index,id`, user.ID)
 	if err != nil {
 		handleError(w, err)
 		return
 	}
 	defer rows.Close()
-	values := make([]starterPreset, 0, 5)
+	values := make([]starterPreset, 0)
 	for rows.Next() {
 		value, err := scanPreset(rows)
 		if err != nil {
@@ -588,6 +588,10 @@ func (s *Server) listPresets(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		values = append(values, value)
+	}
+	if err := rows.Err(); err != nil {
+		handleError(w, err)
+		return
 	}
 	writeData(w, http.StatusOK, values)
 }
@@ -599,15 +603,14 @@ type presetInput struct {
 	PageTitle      string          `json:"pageTitle"`
 	Blocks         json.RawMessage `json:"blocks"`
 	SourceFileName *string         `json:"sourceFileName"`
-	OrderIndex     int16           `json:"orderIndex"`
+	OrderIndex     int64           `json:"orderIndex"`
 }
 
 func validPresetInput(input presetInput) bool {
 	return nonEmpty(input.Name, 24) && nonEmpty(input.Icon, 32) && nonEmpty(input.PageTitle, 80) && validJSONArray(input.Blocks) && (input.SourceFileName == nil || len([]rune(*input.SourceFileName)) <= 120)
 }
 
-// Serialize account bootstrap writes so retries preserve existing data and
-// concurrent preset creation cannot exceed the per-account limit.
+// Serialize account bootstrap writes so concurrent retries preserve existing data.
 func (s *Server) beginWorkspaceWrite(ctx context.Context, ownerID uuid.UUID) (pgx.Tx, error) {
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
@@ -652,15 +655,6 @@ func (s *Server) createPreset(w http.ResponseWriter, r *http.Request) {
 	}
 	if !errors.Is(err, pgx.ErrNoRows) {
 		handleError(w, err)
-		return
-	}
-	var count int
-	if err := tx.QueryRow(r.Context(), `SELECT count(*) FROM starter_presets WHERE owner_id=$1`, user.ID).Scan(&count); err != nil {
-		handleError(w, err)
-		return
-	}
-	if count >= 5 {
-		writeError(w, http.StatusConflict, "PRESET_LIMIT", "시작 프리셋은 최대 5개까지 저장할 수 있습니다.", nil)
 		return
 	}
 	value, err := scanPreset(tx.QueryRow(r.Context(), `INSERT INTO starter_presets(id,owner_id,name,icon,page_title,blocks_json,source_file_name,order_index)

@@ -170,36 +170,40 @@ func TestIntegrationUserScopedPresetsAndTags(t *testing.T) {
 	}
 }
 
-func TestIntegrationConcurrentPresetLimit(t *testing.T) {
+func TestIntegrationConcurrentPresetCreation(t *testing.T) {
 	s := integrationServer(t)
 	_, token := integrationUser(t, s)
+	const total = 12
+	const start = 1 << 15 // Positions beyond the old smallint range.
 	var wg sync.WaitGroup
-	responses := make(chan *httptest.ResponseRecorder, 12)
-	for i := 0; i < 12; i++ {
+	responses := make(chan *httptest.ResponseRecorder, total)
+	for i := 0; i < total; i++ {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
-			responses <- integrationRequest(s, "POST", "/presets", token, testPreset(fmt.Sprintf("preset-%d", i), "프리셋"))
+			preset := testPreset(fmt.Sprintf("preset-%d", i), "프리셋")
+			preset["orderIndex"] = start + i
+			responses <- integrationRequest(s, "POST", "/presets", token, preset)
 		}(i)
 	}
 	wg.Wait()
 	close(responses)
-	created := 0
 	for response := range responses {
-		if response.Code == 201 {
-			created++
-		} else {
-			requireStatus(t, response, 409)
-			if !strings.Contains(response.Body.String(), "PRESET_LIMIT") {
-				t.Fatal(response.Body.String())
-			}
+		requireStatus(t, response, http.StatusCreated)
+	}
+	retry := testPreset(fmt.Sprintf("preset-%d", total-1), "재시도")
+	requireStatus(t, integrationRequest(s, "POST", "/presets", token, retry), http.StatusOK)
+	list := integrationRequest(s, "GET", "/presets", token, nil)
+	requireStatus(t, list, http.StatusOK)
+	values := responseData[[]starterPreset](t, list)
+	if len(values) != total {
+		t.Fatalf("listed %d presets; want %d", len(values), total)
+	}
+	for i, preset := range values {
+		if preset.ID != fmt.Sprintf("preset-%d", i) || preset.OrderIndex != int64(start+i) || preset.Name != "프리셋" {
+			t.Fatalf("unexpected preset at index %d: %+v", i, preset)
 		}
 	}
-	if created != 5 {
-		t.Fatalf("created %d presets; want exactly 5", created)
-	}
-	values := responseData[[]starterPreset](t, integrationRequest(s, "GET", "/presets", token, nil))
-	requireStatus(t, integrationRequest(s, "POST", "/presets", token, testPreset(values[0].ID, "재시도")), 200)
 }
 
 func TestIntegrationMigrationPreservesExistingIDs(t *testing.T) {
