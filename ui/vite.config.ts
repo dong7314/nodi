@@ -1,8 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  // A running preview must not overwrite the E2E server's dependency graph.
+  cacheDir: `node_modules/.vite/${mode}`,
   server: {
     proxy: {
       "/api": {
@@ -13,4 +15,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
