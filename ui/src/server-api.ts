@@ -1,6 +1,6 @@
 import type { PartialBlock } from "@blocknote/core";
 import { apiRequest, apiRequestEnvelope, apiWebSocketURL } from "./api-client";
-import type { PageSettings } from "./PageSettings";
+import type { PageSettings } from "./features/page-settings/page-settings";
 import type { LocalAuthUser, LocalAvatarColor, RegistrationRequest } from "./account-store";
 import type { StoredFolder, StoredPage } from "./page-store";
 import type { SharePermission } from "./sharing-store";
@@ -164,7 +164,8 @@ export const authApi = {
     method: "POST",
     body: JSON.stringify({ currentPassword, nextPassword }),
   }),
-  searchUsers: (query = "") => apiRequest<LocalAuthUser[]>(`/auth/users?q=${encodeURIComponent(query)}&limit=50`),
+  searchUsers: (query = "", signal?: AbortSignal) =>
+    apiRequest<LocalAuthUser[]>(`/auth/users?q=${encodeURIComponent(query)}&limit=50`, { signal }),
   registrationRequests: () => apiRequest<RegistrationRequest[]>("/auth/registration-requests"),
   decideRegistration: (userId: string, status: "approved" | "rejected") => apiRequest<{ id: string; status: string; decidedAt: string }>(`/auth/registration-requests/${encodeURIComponent(userId)}`, {
     method: "PATCH",

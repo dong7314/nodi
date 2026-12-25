@@ -44,6 +44,10 @@ test("rapid navigation preserves each page's title, settings and blocks", async 
   server.pages["page-2"].settings.cover = "ocean";
   await page.goto("/?page=page-2");
   await expect(documentEditor(page)).toContainText("PAGE TWO ORIGINAL");
+  await expect(page.locator(".cover")).toHaveCount(0);
+  await page.getByRole("button", { name: "더 보기", exact: true }).click();
+  await page.getByRole("button", { name: "문서 커버 보기" }).click();
+  await expect(page.locator(".cover--ocean")).toBeVisible();
   await editDocument(page, " second edit");
   await openPage(page, "page-1", "PAGE ONE ORIGINAL");
   await page.getByRole("textbox", { name: "페이지 제목", exact: true }).fill("페이지 1 수정");

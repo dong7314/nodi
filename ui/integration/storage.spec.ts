@@ -280,7 +280,9 @@ test("two shared-page editors retain their own caret and viewport during table a
     const remote = other.locator('.bn-editor [data-id="line-4"] td p').first();
     await expect(local).toHaveText("LOCAL TABLE");
     await expect(remote).toHaveText("REMOTE TABLE");
-    await local.click();
+    // Click the cell text instead of its wide empty center. Firefox can
+    // place the initial caret at the document end for the latter position.
+    await local.click({ position: { x: 8, y: 8 } });
     await expect.poll(() => page.evaluate(() => window.getSelection()?.anchorNode?.parentElement?.closest("[data-id]")?.getAttribute("data-id"))).toBe("line-60");
     await page.keyboard.insertText(" LOCAL INPUT");
     await expect(page.getByText("저장됨", { exact: true })).toBeVisible();
@@ -294,7 +296,8 @@ test("two shared-page editors retain their own caret and viewport during table a
     });
     const before = await position();
     expect(before.id).toBe("line-60");
-    await remote.click();
+    await remote.click({ position: { x: 8, y: 8 } });
+    await expect.poll(() => other.evaluate(() => window.getSelection()?.anchorNode?.parentElement?.closest("[data-id]")?.getAttribute("data-id"))).toBe("line-4");
     await other.keyboard.insertText(" PEER TABLE EDIT");
     await expect(page.locator('.bn-editor [data-id="line-4"] td p').first()).toContainText("PEER TABLE EDIT");
     expect((await position()).id).toBe("line-60");

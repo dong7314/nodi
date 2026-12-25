@@ -7,6 +7,49 @@ function deferred() {
   return { promise, resolve };
 }
 
+test("the saved check waits for the last queued edit when the first response is slow", async ({ page }) => {
+  const server = await mockWorkspace(page);
+  server.pages["page-1"].title = "서버에서 불러온 제목";
+  await page.goto("/?page=page-1");
+  const title = page.getByRole("textbox", { name: "페이지 제목", exact: true });
+  const status = page.locator(".topbar").getByRole("status");
+  await expect(title).toHaveValue("서버에서 불러온 제목");
+  await page.clock.install();
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 100);
+  const first = deferred(), second = deferred();
+  const releaseFirst = deferred(), releaseSecond = deferred();
+  await page.route("**/api/pages/page-1", async (route) => {
+    if (route.request().method() !== "PATCH") return route.fallback();
+    if (route.request().postDataJSON().title === "첫 제목") {
+      first.resolve();
+      await releaseFirst.promise;
+    } else {
+      second.resolve();
+      await releaseSecond.promise;
+    }
+    return route.fallback();
+  });
+  try {
+    await title.fill("첫 제목");
+    await page.clock.runFor(800);
+    await first.promise;
+    await title.fill("최종 제목");
+    await page.clock.runFor(800);
+    releaseFirst.resolve();
+    await second.promise;
+    await page.clock.runFor(400);
+    await expect(status).toHaveText("저장 중");
+    expect(server.pages["page-1"].title).toBe("첫 제목");
+  } finally {
+    releaseFirst.resolve();
+    releaseSecond.resolve();
+    await page.clock.resume();
+  }
+  await expect(status).toHaveText("저장됨");
+  expect(server.pages["page-1"].title).toBe("최종 제목");
+  expect(server.failures).toEqual([]);
+});
+
 test("a title typed during a conflict fetch survives merging and saving", async ({ page }) => {
   const server = await mockWorkspace(page);
   server.pages["page-1"].title = "HYDRATED TITLE";

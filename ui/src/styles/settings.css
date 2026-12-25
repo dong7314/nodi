@@ -1,0 +1,393 @@
+/* Account dialog and authentication form. */
+.settings-assistive {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:root[data-theme] :is(.auth-backdrop, .workspace-settings-layer) {
+  background: rgb(20 20 20 / 24%);
+  backdrop-filter: none;
+}
+
+:root[data-theme="dark"] :is(.auth-backdrop, .workspace-settings-layer) {
+  background: rgb(0 0 0 / 48%);
+}
+
+:root[data-theme] :is(.auth-dialog, .workspace-settings-dialog) {
+  color: var(--nd-ink);
+  background: var(--nd-bg);
+  border-color: var(--nd-line);
+  box-shadow: var(--nd-shadow);
+  font-size: var(--nd-ui);
+  font-weight: var(--nd-regular);
+  letter-spacing: -.015em;
+  --nodi-focus-border: var(--nd-accent);
+  --nodi-focus-shadow: 0 0 0 2px var(--nd-tint);
+
+  & button:focus-visible {
+    outline: 2px solid var(--nd-accent);
+    outline-offset: 1px;
+  }
+
+  & :is(.auth-form, .workspace-settings-field, .workspace-preset-meta) input {
+    min-width: 0;
+    height: 34px;
+    font-size: var(--nd-ui);
+    font-weight: var(--nd-regular);
+    color: var(--nd-ink);
+    border: 1px solid var(--nd-border);
+    border-radius: 5px;
+    background: var(--nd-bg);
+    &::placeholder { color: var(--nd-muted); }
+    &:disabled {
+      color: var(--nd-muted);
+      background: var(--nd-soft);
+    }
+    &:focus {
+      border-color: var(--nd-accent);
+      box-shadow: var(--nodi-focus-shadow);
+    }
+  }
+
+  & .is-error { color: var(--nd-danger); }
+  & .is-success { color: var(--nd-accent); }
+
+  & .workspace-avatar-icons button {
+    min-width: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    color: var(--nd-ink);
+    background: transparent;
+    transition: background-color .16s ease, border-color .16s ease;
+    &:hover:not(.is-selected, .selected) { background: var(--nd-hover); }
+    &[aria-pressed="true"] {
+      border-color: var(--nd-accent);
+      background: var(--nd-soft);
+    }
+    & svg.lucide-check { color: var(--nd-accent); }
+  }
+}
+
+/* Account settings */
+:root[data-theme] :is(.auth-feedback, .workspace-preset-import-feedback) {
+  gap: var(--nd-space-2);
+  padding: var(--nd-space-2) var(--nd-space-3);
+  font-size: var(--nd-ui);
+  line-height: 20px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  & svg { flex-shrink: 0; }
+  &.is-success { background: var(--nd-tint); }
+  &.is-error { background: color-mix(in srgb, var(--nd-danger) 8%, var(--nd-bg)); }
+}
+
+:root[data-theme] .workspace-settings-dialog {
+  position: relative;
+  width: min(840px, calc(100vw - 32px));
+  height: min(672px, calc(100dvh - 48px));
+  border-radius: 10px;
+  & > header, & > footer {
+    padding-inline: 20px;
+    background: var(--nd-bg);
+    border-color: var(--nd-line);
+  }
+  & > header {
+    min-height: 48px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    & strong { color: var(--nd-ink); font-size: var(--nd-body); font-weight: var(--nd-semibold); }
+  }
+  & > footer {
+    flex-shrink: 0;
+    min-height: 0;
+    padding-block: var(--nd-space-3);
+    flex-wrap: wrap;
+  }
+  & .workspace-settings-footer-logout { margin-right: auto; }
+  & .workspace-settings-layout {
+    grid-template-columns: 196px minmax(0, 1fr);
+  }
+  & .workspace-settings-profile {
+    padding-bottom: var(--nd-space-4);
+    border: 0;
+    & strong { color: var(--nd-ink); font-weight: var(--nd-medium); }
+    & small { color: var(--nd-muted); }
+  }
+  & .workspace-settings-tabs {
+    gap: var(--nd-space-1);
+    border-color: var(--nd-line);
+    background: var(--nd-soft);
+    overflow-y: auto;
+    & > button {
+      min-height: 38px;
+      color: var(--nd-text);
+      border-radius: 5px;
+      & strong { font-weight: var(--nd-regular); font-size: var(--nd-ui); }
+      & em { color: var(--nd-muted); background: transparent; font-size: var(--nd-caption); font-weight: var(--nd-regular); }
+      &:hover:not(.is-active) { background: var(--nd-hover); color: var(--nd-ink); }
+      &.is-active { background: var(--nd-hover); color: var(--nd-ink); }
+      &.is-active strong { font-weight: var(--nd-medium); }
+    }
+  }
+  & .workspace-settings-content {
+    min-width: 0;
+    padding: 0 24px 16px;
+    overscroll-behavior: contain;
+  }
+  & .workspace-settings-content-header {
+    min-height: 0;
+    display: block;
+    padding: 20px 40px 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--nd-bg);
+    border-color: var(--nd-line);
+    & h2 {
+      font-size: 18px;
+      margin: 0;
+      font-weight: var(--nd-semibold);
+      letter-spacing: -.02em;
+      line-height: 1.4;
+      color: var(--nd-ink);
+    }
+  }
+  & .workspace-settings-section {
+    padding: 16px 0;
+    border-color: var(--nd-line);
+    &:last-child { padding-bottom: 0; }
+  }
+  & .workspace-settings-section-heading {
+    color: var(--nd-ink);
+    margin-bottom: var(--nd-space-3);
+    & strong { color: inherit; font-size: var(--nd-ui); font-weight: var(--nd-medium); }
+    & small { color: var(--nd-muted); font-size: var(--nd-caption); line-height: 1.5; }
+    & > svg { color: var(--nd-muted); }
+  }
+  & .workspace-avatar-editor { gap: var(--nd-space-4); }
+  & .workspace-avatar-icons {
+    gap: var(--nd-space-1);
+    flex-wrap: wrap;
+    overflow: visible;
+    & button { width: 34px; height: 34px; font-size: 16px; }
+  }
+  & .workspace-avatar-colors {
+    gap: 10px;
+    padding-inline: 5px;
+    & button {
+      width: 22px;
+      height: 22px;
+      border-color: var(--nd-bg);
+      &.is-selected { box-shadow: 0 0 0 1px var(--nd-muted); }
+    }
+  }
+  & .workspace-settings-field {
+    min-height: 42px;
+    grid-template-columns: 100px minmax(0, 1fr);
+    & > span { color: var(--nd-text); font-size: var(--nd-ui); }
+  }
+  & .workspace-password-fields { gap: 0; }
+  & .workspace-password-actions {
+    min-height: 0;
+    margin-top: var(--nd-space-3);
+    & > span { font-size: var(--nd-ui); line-height: 20px; word-break: keep-all; overflow-wrap: anywhere; }
+    & svg { flex-shrink: 0; }
+  }
+}
+
+/* Keep a single visible heading on large screens, while retaining the dialog name. */
+@media (min-width: 701px) {
+  :root[data-theme] .workspace-settings-layer { padding-inline: var(--nd-space-4); }
+  :root[data-theme] .workspace-settings-dialog > header {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 14px;
+    padding: 0;
+    display: block;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+    & > div {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+/* Theme thumbnails, intentionally independent of the selected theme */
+:root[data-theme] .workspace-theme-options {
+  gap: var(--nd-space-3);
+  & > button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--nd-space-3);
+    padding: 8px 8px 12px;
+    border-color: var(--nd-line);
+    background: var(--nd-bg);
+    color: var(--nd-ink);
+    &:hover:not(.is-selected) {
+      background: var(--nd-hover);
+      border-color: var(--nd-muted);
+    }
+    &.is-selected {
+      color: var(--nd-ink);
+      background: var(--nd-bg);
+      border-color: var(--nd-accent);
+      box-shadow: none;
+    }
+    & .theme-sample {
+      grid-column: 1 / -1;
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid var(--nd-line);
+      &.is-light { color: #2b2c2d; background: #fff; --sample-accent: currentColor; }
+      &.is-dark { color: #ececec; background: #222; --sample-accent: currentColor; }
+    }
+    & > span:nth-child(2) { display: flex; align-items: center; gap: var(--nd-space-2); padding-left: 5px; }
+    & strong { font-weight: var(--nd-medium); font-size: var(--nd-ui); }
+    & > svg:last-child { color: var(--nd-accent); margin-right: 5px; }
+  }
+}
+
+:root[data-theme] .workspace-settings-content {
+  & .workspace-registration-list {
+    gap: 0;
+    & article {
+      padding: 8px 0;
+      gap: var(--nd-space-2);
+      border: 0;
+      border-radius: 0;
+      & + article { border-top: 1px solid var(--nd-line); }
+      & > span { background: var(--nd-tint); color: var(--nd-accent); }
+    }
+    & strong { overflow-wrap: anywhere; }
+  }
+  & .workspace-registration-history > div {
+    min-height: 48px;
+    &:hover { background: var(--nd-hover); }
+    & em { font-size: var(--nd-caption); border-radius: 5px; }
+  }
+  & .workspace-registration-empty > svg { color: var(--nd-accent); }
+  & :is(.workspace-registration-list, .workspace-registration-empty) strong,
+  & .workspace-registration-history > div > span {
+    color: var(--nd-ink);
+    font-size: var(--nd-ui);
+    font-weight: var(--nd-medium);
+    overflow-wrap: anywhere;
+  }
+  & :is(.workspace-registration-list, .workspace-registration-history) small {
+    font-size: var(--nd-caption);
+    line-height: 1.5;
+    color: var(--nd-muted);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 700px) {
+  :root[data-theme] .workspace-settings-dialog {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 20px);
+    & > header { padding-inline: var(--nd-space-4) var(--nd-space-2); }
+    & .workspace-settings-layout { grid-template-columns: minmax(0, 1fr); }
+    & .workspace-settings-tabs {
+      overflow-y: hidden;
+      & button { grid-template-columns: 18px auto auto; padding-inline: var(--nd-space-2); }
+    }
+    & .workspace-settings-content { padding: 0 16px 16px; }
+    & .workspace-settings-content-header { position: static; padding: 20px 0 12px; }
+    & .workspace-settings-field { grid-template-columns: 90px minmax(0, 1fr); }
+    & > footer { padding-inline: var(--nd-space-4); }
+    & .workspace-registration-list article {
+      & > div { grid-column: 2 / -1; }
+      & button { justify-self: end; }
+    }
+    & .workspace-avatar-editor { gap: var(--nd-space-3); align-items: start; }
+    & .workspace-avatar-icons button { width: 32px; }
+  }
+}
+
+@media (max-width: 380px) {
+  :root[data-theme] .workspace-settings-dialog {
+    & .workspace-avatar-editor { grid-template-columns: minmax(0, 1fr); }
+    & .workspace-password-actions.dialog-actions { flex-direction: column; align-items: end; }
+    & footer { padding-inline: var(--nd-space-2); }
+  }
+}
+
+/* Authentication */
+:root[data-theme] .auth-dialog {
+  border-radius: 10px;
+  overscroll-behavior: contain;
+  & .auth-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    & h1 { color: var(--nd-ink); font-size: 18px; letter-spacing: -.02em; font-weight: var(--nd-semibold); }
+    & .dialog-close { margin: -3px -8px -3px auto; }
+  }
+  & .auth-brand-mark {
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  & .auth-tabs {
+    margin: 20px 0 16px;
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--nd-line);
+    background: transparent;
+    & button {
+      height: 38px;
+      color: var(--nd-muted);
+      font-size: var(--nd-ui);
+      font-weight: var(--nd-regular);
+      border-radius: 0;
+      &:hover:not(.is-active) { color: var(--nd-ink); background: var(--nd-hover); }
+      &.is-active {
+        font-weight: var(--nd-medium);
+        background: transparent;
+        color: var(--nd-ink);
+        box-shadow: 0 1px var(--nd-ink);
+      }
+    }
+  }
+  & .auth-form {
+    gap: var(--nd-space-4);
+    & > label > span:first-child { color: var(--nd-text); font-size: var(--nd-ui); font-weight: var(--nd-medium); }
+    & input { height: 40px; border-radius: 5px; font-size: 14px; }
+    & .auth-submit { width: 100%; margin-top: var(--nd-space-1); }
+    & .auth-password-field > button {
+      top: 50%;
+      right: calc((40px - var(--dialog-icon-size)) / 2);
+      transform: translateY(-50%);
+    }
+  }
+  & .auth-local-note {
+    display: block;
+    margin: 16px 0 0;
+    padding: 0;
+    font-size: var(--nd-caption);
+    color: var(--nd-muted);
+    text-align: center;
+    text-wrap: balance;
+    background: transparent;
+  }
+}
+
+@media (pointer: coarse) {
+  :root[data-theme] .auth-dialog .auth-heading .dialog-close { margin: -7px -12px -7px auto; }
+  @media (min-width: 701px) {
+    :root[data-theme] .workspace-settings-dialog > header { top: 12px; right: 10px; }
+  }
+}

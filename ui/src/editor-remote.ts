@@ -52,7 +52,7 @@ export function applyRemoteEditorChange(
   replacingDocument = false,
 ) {
   const view = editor.prosemirrorView;
-  const stage = view.dom.closest<HTMLElement>(".editor-stage, .page-preview-content");
+  const stage = view.dom.closest<HTMLElement>(".editor-stage, .page-preview-scroll");
   const scrollTop = stage?.scrollTop ?? 0;
   const scrollLeft = stage?.scrollLeft ?? 0;
   const viewport = stage?.getBoundingClientRect();

@@ -1,27 +1,40 @@
-import { isComposingKey } from "./ime";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
   CornerDownRight,
   MessageCircle,
-  Send,
+  ArrowUp,
+  MessagesSquare,
   Trash2,
   X,
 } from "lucide-react";
-import type { BlockCommentMessage, BlockCommentThread } from "./comment-store";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  commentBranchIds,
+  groupCommentMessages,
+  MAX_COMMENT_DEPTH,
+  type BlockCommentMessage,
+  type BlockCommentThread,
+} from "./comment-store";
+import { Button } from "./components/ui/button";
 import { ConfirmDialog } from "./components/ui/confirm-dialog";
+import { SidePanelHeader } from "./components/ui/side-panel-header";
+import { Textarea } from "./components/ui/input";
+import { shortcuts } from "./keyboard-shortcuts";
+import { useSidePanelMotion } from "./features/documents/useSidePanelMotion";
+import { isComposingKey } from "./ime";
 import { NodiUserAvatar } from "./NodiUserAvatar";
 import type { NodiUser } from "./sharing-store";
 
 type BlockCommentPanelProps = {
-  pageTitle: string;
-  blockPreview: string;
+  notice: ReactNode;
+  blockId: string;
+  onShare?: () => void;
   thread?: BlockCommentThread;
   currentUser: NodiUser;
   registeredUsers: NodiUser[];
   canComment: boolean;
   disabledReason: string;
-  onAddComment: (body: string, parentId: string | null) => void;
+  onAddComment: (body: string, parentId: string | null) => Promise<boolean>;
   onDeleteComment: (commentId: string) => void;
   onReopen: () => void;
   onClose: () => void;
@@ -34,9 +47,12 @@ function formatCommentTime(value: string) {
   const difference = timestamp - Date.now();
   const absoluteDifference = Math.abs(difference);
   if (absoluteDifference < 60_000) return "방금 전";
-  if (absoluteDifference < 3_600_000) return relativeTime.format(Math.round(difference / 60_000), "minute");
-  if (absoluteDifference < 86_400_000) return relativeTime.format(Math.round(difference / 3_600_000), "hour");
-  if (absoluteDifference < 604_800_000) return relativeTime.format(Math.round(difference / 86_400_000), "day");
+  if (absoluteDifference < 3_600_000)
+    return relativeTime.format(Math.round(difference / 60_000), "minute");
+  if (absoluteDifference < 86_400_000)
+    return relativeTime.format(Math.round(difference / 3_600_000), "hour");
+  if (absoluteDifference < 604_800_000)
+    return relativeTime.format(Math.round(difference / 86_400_000), "day");
   return new Intl.DateTimeFormat("ko-KR", {
     month: "long",
     day: "numeric",
@@ -46,8 +62,9 @@ function formatCommentTime(value: string) {
 }
 
 export function BlockCommentPanel({
-  pageTitle,
-  blockPreview,
+  notice,
+  blockId,
+  onShare,
   thread,
   currentUser,
   registeredUsers,
@@ -59,72 +76,66 @@ export function BlockCommentPanel({
   onClose,
 }: BlockCommentPanelProps) {
   const [draft, setDraft] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [replyTargetId, setReplyTargetId] = useState<string | null>(null);
-  const [pendingDeleteCommentId, setPendingDeleteCommentId] = useState<string | null>(null);
-  const [isClosing, setIsClosing] = useState(false);
+  const [pendingDeleteCommentId, setPendingDeleteCommentId] = useState<
+    string | null
+  >(null);
   const panelRef = useRef<HTMLElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const messageListRef = useRef<HTMLDivElement>(null);
-  const isClosingRef = useRef(false);
-  const closeTimerRef = useRef<number | null>(null);
-  const onCloseRef = useRef(onClose);
+  const previousCount = useRef(0);
+  const followingLatest = useRef(true);
+  const closeWithAnimation = useSidePanelMotion(
+    panelRef,
+    `[data-id="${CSS.escape(blockId)}"]`,
+    onClose,
+  );
   const isResolved = Boolean(thread?.resolvedAt);
   const messageCount = thread?.messages.length ?? 0;
-  const canSubmit = canComment && !isResolved && Boolean(draft.trim());
-  const participants = useMemo(
-    () => new Set(thread?.messages.map((message) => message.authorId) ?? []).size,
+  const messagesByParent = useMemo(
+    () => groupCommentMessages(thread?.messages ?? []),
     [thread?.messages],
   );
-  const rootMessages = useMemo(
-    () => thread?.messages.filter((message) => !message.parentId) ?? [],
-    [thread?.messages],
-  );
-  const repliesByParent = useMemo(() => {
-    const grouped = new Map<string, BlockCommentMessage[]>();
-    thread?.messages.forEach((message) => {
-      if (!message.parentId) return;
-      const replies = grouped.get(message.parentId) ?? [];
-      replies.push(message);
-      grouped.set(message.parentId, replies);
-    });
-    return grouped;
-  }, [thread?.messages]);
   const pendingDeleteComment = pendingDeleteCommentId
     ? thread?.messages.find((message) => message.id === pendingDeleteCommentId)
     : undefined;
   const pendingDeleteReplyCount = pendingDeleteComment
-    ? repliesByParent.get(pendingDeleteComment.id)?.length ?? 0
+    ? commentBranchIds(messagesByParent, pendingDeleteComment.id).size - 1
     : 0;
   const replyTarget = replyTargetId
     ? thread?.messages.find((message) => message.id === replyTargetId)
     : undefined;
+  const canSubmit =
+    canComment &&
+    !isResolved &&
+    !submitting &&
+    (!replyTargetId || Boolean(replyTarget)) &&
+    Boolean(draft.trim());
   const usersById = useMemo(
-    () => new Map([...registeredUsers, currentUser].map((user) => [user.id, user])),
+    () =>
+      new Map([...registeredUsers, currentUser].map((user) => [user.id, user])),
     [currentUser, registeredUsers],
   );
   const usersByEmail = useMemo(
-    () => new Map([...registeredUsers, currentUser].map((user) => [user.email.toLocaleLowerCase(), user])),
+    () =>
+      new Map(
+        [...registeredUsers, currentUser].map((user) => [
+          user.email.toLocaleLowerCase(),
+          user,
+        ]),
+      ),
     [currentUser, registeredUsers],
   );
   useEffect(() => {
-    onCloseRef.current = onClose;
-  }, [onClose]);
-
-  useEffect(() => () => {
-    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
-  }, []);
-
-  const closeWithAnimation = useCallback(() => {
-    if (isClosingRef.current) return;
-    isClosingRef.current = true;
-    setIsClosing(true);
-    closeTimerRef.current = window.setTimeout(() => onCloseRef.current(), 180);
-  }, []);
-
-  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (isComposingKey(event)) return;
-      if (event.key === "Escape" && !pendingDeleteCommentId) closeWithAnimation();
+      if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !pendingDeleteCommentId
+      )
+        closeWithAnimation();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -135,9 +146,12 @@ export function BlockCommentPanel({
 
     const handleOutsidePointerDown = (event: PointerEvent) => {
       if (
-        isClosingRef.current
-        || !(event.target instanceof Node)
-        || panelRef.current?.contains(event.target)
+        (event.target instanceof Element &&
+          event.target.closest(
+            ".document-tabs, .child-page-block, .block-comment-marker[aria-expanded=false], .page-settings-trigger, .page-symbol",
+          )) ||
+        !(event.target instanceof Node) ||
+        panelRef.current?.contains(event.target)
       ) {
         return;
       }
@@ -145,198 +159,295 @@ export function BlockCommentPanel({
     };
 
     document.addEventListener("pointerdown", handleOutsidePointerDown, true);
-    return () => document.removeEventListener("pointerdown", handleOutsidePointerDown, true);
+    return () =>
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsidePointerDown,
+        true,
+      );
   }, [closeWithAnimation, pendingDeleteCommentId]);
 
   useEffect(() => {
-    if (canComment && !isResolved) window.requestAnimationFrame(() => textareaRef.current?.focus());
+    // Keep the conversation visible without opening a touch keyboard on arrival.
+    const target =
+      canComment &&
+      !isResolved &&
+      !window.matchMedia("(pointer: coarse)").matches
+        ? textareaRef.current
+        : panelRef.current;
+    target?.focus({ preventScroll: true });
   }, [canComment, isResolved]);
 
   useEffect(() => {
     const messageList = messageListRef.current;
-    if (messageList) messageList.scrollTop = messageList.scrollHeight;
-  }, [messageCount]);
+    const latest = thread?.messages.at(-1);
+    const before = previousCount.current;
+    previousCount.current = messageCount;
+    if (!messageList || !latest || messageCount <= before) return;
+    // Keep the first author in view when the conversation almost fits.
+    if (!before && messageList.scrollHeight - messageList.clientHeight < 96)
+      return;
+    if (latest.authorId !== currentUser.id && !followingLatest.current) return;
+    if (latest.parentId && latest.authorId === currentUser.id) {
+      const reply = messageList.querySelector<HTMLElement>(
+        `[data-message-id="${CSS.escape(latest.id)}"]`,
+      );
+      if (reply) {
+        reply.scrollIntoView({ block: "nearest" });
+        return;
+      }
+    }
+    messageList.scrollTop = messageList.scrollHeight;
+  }, [messageCount, thread?.messages, currentUser.id]);
 
   useEffect(() => {
-    if (replyTargetId && !thread?.messages.some((message) => message.id === replyTargetId)) {
-      setReplyTargetId(null);
-    }
-  }, [replyTargetId, thread?.messages]);
+    if (pendingDeleteCommentId && !pendingDeleteComment)
+      setPendingDeleteCommentId(null);
+  }, [pendingDeleteCommentId, pendingDeleteComment]);
 
-  const resolveMessageUser = (message: BlockCommentMessage): NodiUser => (
-    usersById.get(message.authorId)
-    ?? usersByEmail.get(message.authorEmail.toLocaleLowerCase())
-    ?? {
+  const resolveMessageUser = (message: BlockCommentMessage): NodiUser =>
+    usersById.get(message.authorId) ??
+    usersByEmail.get(message.authorEmail.toLocaleLowerCase()) ?? {
       id: message.authorId,
       name: message.authorName,
       email: message.authorEmail,
       avatarColor: "gray",
-    }
-  );
+    };
 
   const beginReply = (message: BlockCommentMessage) => {
-    const rootId = message.parentId ?? message.id;
-    setReplyTargetId(rootId);
+    setReplyTargetId(message.id);
     window.requestAnimationFrame(() => textareaRef.current?.focus());
   };
 
-  const submitComment = () => {
-    const body = draft.trim();
-    if (!body || !canSubmit) return;
-    onAddComment(body, replyTargetId);
-    setDraft("");
-    setReplyTargetId(null);
+  const submitComment = async () => {
+    if (!canSubmit) return;
+    setSubmitting(true);
+    try {
+      if (await onAddComment(draft.trim(), replyTargetId)) {
+        setDraft("");
+        setReplyTargetId(null);
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const renderMessage = (
+  const renderBranch = (
     message: BlockCommentMessage,
-    options: { isReply?: boolean; isThreadAuthor?: boolean } = {},
-  ) => {
+    depth: number,
+    isThreadAuthor = false,
+  ): ReactNode => {
     const isOwnComment = message.authorId === currentUser.id;
     const author = resolveMessageUser(message);
+    const canNest = depth < MAX_COMMENT_DEPTH;
+    const replies = canNest ? messagesByParent.get(message.id) : undefined;
     return (
-      <article className={`block-comment-message ${options.isReply ? "is-reply" : ""}`} key={message.id}>
-        <NodiUserAvatar
-          user={author}
-          className={`block-comment-avatar ${isOwnComment ? "is-profile-avatar" : ""}`}
-        />
-        <div>
-          <header>
-            <strong>{message.authorName}</strong>
-            {options.isThreadAuthor && <em>댓글 작성자</em>}
-            <time dateTime={message.createdAt}>{formatCommentTime(message.createdAt)}</time>
-            {isOwnComment && (
-              <button
-                type="button"
-                aria-label="댓글 삭제"
-                onClick={() => setPendingDeleteCommentId(message.id)}
+      <div
+        key={message.id}
+        className={
+          depth === 1 ? "block-comment-thread" : "block-comment-branch"
+        }
+      >
+        <article
+          className={`block-comment-message ${depth > 1 ? "is-reply" : ""}`}
+          data-message-id={message.id}
+          data-depth={depth}
+        >
+          <NodiUserAvatar
+            user={author}
+            className={`block-comment-avatar ${isOwnComment ? "is-profile-avatar" : ""}`}
+          />
+          <div>
+            <header>
+              <strong title={message.authorName}>{message.authorName}</strong>
+              {isThreadAuthor && <em>작성자</em>}
+              <time
+                dateTime={message.createdAt}
+                title={new Date(message.createdAt).toLocaleString("ko-KR")}
               >
-                <Trash2 size={13} />
+                {formatCommentTime(message.createdAt)}
+              </time>
+              {isOwnComment && (
+                <button
+                  type="button"
+                  aria-label={message.parentId ? "답글 삭제" : "댓글 삭제"}
+                  onClick={() => setPendingDeleteCommentId(message.id)}
+                >
+                  <Trash2 size={13} />
+                </button>
+              )}
+            </header>
+            <p>{message.body}</p>
+            {canNest && !isResolved && canComment && (
+              <button
+                className="block-comment-reply-button"
+                type="button"
+                disabled={submitting}
+                onClick={() => beginReply(message)}
+              >
+                답글
               </button>
             )}
-          </header>
-          <p>{message.body}</p>
-          {!isResolved && canComment && (
-            <button
-              className="block-comment-reply-button"
-              type="button"
-              onClick={() => beginReply(message)}
-            >
-              <CornerDownRight size={13} /> 답글
-            </button>
-          )}
-        </div>
-      </article>
+          </div>
+        </article>
+        {replies && (
+          <div className="block-comment-replies">
+            {replies.map((reply) => renderBranch(reply, depth + 1))}
+          </div>
+        )}
+      </div>
     );
   };
 
   return (
-    <aside ref={panelRef} className={`block-comment-panel ${isClosing ? "is-closing" : ""}`} role="dialog" aria-label="블록 댓글">
-      <header className="block-comment-header">
-        <span><MessageCircle size={17} /> 댓글</span>
-        <div>
-          <button type="button" aria-label="댓글 닫기" onClick={closeWithAnimation}><X size={17} /></button>
-        </div>
-      </header>
+    <aside
+      ref={panelRef}
+      tabIndex={-1}
+      className="side-panel block-comment-panel"
+      role="dialog"
+      aria-label="블록 댓글"
+    >
+      <SidePanelHeader
+        icon={<MessageCircle size={16} aria-hidden />}
+        title="댓글"
+        count={messageCount}
+        closeLabel="댓글 닫기"
+        onClose={() => closeWithAnimation()}
+        actions={
+          isResolved && (
+            <span className="block-comment-resolved">
+              <CheckCircle2 size={15} /> 해결됨
+            </span>
+          )
+        }
+      />
 
-      <div className="block-comment-context">
-        <span className="block-comment-context-icon"><MessageCircle size={16} /></span>
-        <span>
-          <small>{pageTitle || "제목 없음"}</small>
-          <strong>{blockPreview || "빈 블록"}</strong>
-        </span>
-        {messageCount > 0 && <em>{messageCount}</em>}
-      </div>
-
-      {isResolved && (
-        <div className="block-comment-resolved">
-          <CheckCircle2 size={16} />
-          <span><strong>해결된 댓글</strong><small>필요하면 다시 열어 대화를 이어갈 수 있어요.</small></span>
-        </div>
-      )}
-
-      <div ref={messageListRef} className="block-comment-messages">
-        {messageCount > 0 ? rootMessages.map((message, index) => (
-          <div className="block-comment-thread" key={message.id}>
-            {renderMessage(message, { isThreadAuthor: index === 0 })}
-            {(repliesByParent.get(message.id)?.length ?? 0) > 0 && (
-              <div className="block-comment-replies">
-                {repliesByParent.get(message.id)?.map((reply) => renderMessage(reply, { isReply: true }))}
-              </div>
-            )}
-          </div>
-        )) : (
+      <div
+        ref={messageListRef}
+        className="block-comment-messages"
+        onScroll={({ currentTarget }) => {
+          followingLatest.current =
+            currentTarget.scrollHeight -
+              currentTarget.scrollTop -
+              currentTarget.clientHeight <
+            32;
+        }}
+      >
+        {messageCount > 0 ? (
+          messagesByParent
+            .get(null)
+            ?.map((message, index) => renderBranch(message, 1, index === 0))
+        ) : (
           <div className="block-comment-empty">
-            <span><MessageCircle size={22} /></span>
-            <strong>이 블록의 대화를 시작해 보세요.</strong>
-            <p>선택한 내용에 대한 의견이나 질문을 남길 수 있어요.</p>
+            <MessagesSquare size={30} strokeWidth={1.5} aria-hidden />
+            <strong>아직 댓글이 없어요</strong>
           </div>
         )}
       </div>
 
       <footer className="block-comment-composer">
-        {isResolved ? (
-          <button className="block-comment-reopen-action" type="button" onClick={onReopen}>
-            <CornerDownRight size={15} /> 댓글 다시 열기
-          </button>
+        {notice}
+        {!canComment ? (
+          <div className="block-comment-restricted">
+            <span>{disabledReason}</span>
+            {onShare && (
+              <Button className="dialog-action" onClick={onShare}>
+                공유 설정
+              </Button>
+            )}
+          </div>
+        ) : isResolved ? (
+          <Button
+            className="block-comment-reopen-action dialog-action"
+            onClick={onReopen}
+          >
+            댓글 다시 열기
+          </Button>
         ) : (
-          <>
-            {replyTarget && (
+          <div className="block-comment-field">
+            {replyTargetId && (
               <div className="block-comment-reply-target">
-                <CornerDownRight size={14} />
-                <span><strong>{replyTarget.authorName}</strong>님에게 답글 작성 중</span>
-                <button type="button" aria-label="답글 취소" onClick={() => setReplyTargetId(null)}>
-                  <X size={13} />
+                <CornerDownRight size={14} aria-hidden />
+                {replyTarget ? (
+                  <span>
+                    <strong>{replyTarget.authorName}</strong>님에게 답글
+                  </span>
+                ) : (
+                  <span role="status">답글을 달 댓글이 삭제됐어요.</span>
+                )}
+                <button
+                  type="button"
+                  aria-label="답글 취소"
+                  disabled={submitting}
+                  onClick={() => {
+                    setReplyTargetId(null);
+                    textareaRef.current?.focus();
+                  }}
+                >
+                  <X size={14} />
                 </button>
               </div>
             )}
-            <label className={!canComment ? "is-disabled" : ""}>
+            <Textarea
+              appearance="inline"
+              ref={textareaRef}
+              value={draft}
+              readOnly={submitting}
+              rows={2}
+              maxLength={1000}
+              placeholder={
+                replyTargetId ? "답글을 입력하세요…" : "댓글을 입력하세요…"
+              }
+              aria-label={replyTargetId ? "답글 입력" : "댓글 입력"}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (isComposingKey(event.nativeEvent)) return;
+                if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+                  event.preventDefault();
+                  submitComment();
+                }
+              }}
+            />
+            <div className="block-comment-send">
               <NodiUserAvatar
                 user={currentUser}
-                className="block-comment-avatar is-current is-profile-avatar"
+                className="block-comment-avatar is-current"
               />
-              <textarea
-                ref={textareaRef}
-                value={draft}
-                rows={2}
-                maxLength={1000}
-                disabled={!canComment}
-                placeholder={replyTarget ? "답글을 입력하세요…" : "댓글을 입력하세요…"}
-                aria-label={replyTarget ? "답글 입력" : "댓글 입력"}
-                onChange={(event) => setDraft(event.target.value)}
-                onKeyDown={(event) => {
-                  if (isComposingKey(event.nativeEvent)) return;
-                  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-                    event.preventDefault();
-                    submitComment();
-                  }
-                }}
-              />
-              <button type="button" disabled={!canSubmit} aria-label="댓글 보내기" onClick={submitComment}>
-                <Send size={15} />
+              <span>{currentUser.name}</span>
+              {draft.length >= 900 ? (
+                <small>{draft.length}/1000</small>
+              ) : (
+                <kbd>{shortcuts.sendComment}</kbd>
+              )}
+              <button
+                type="button"
+                disabled={!canSubmit}
+                aria-label="댓글 보내기"
+                aria-keyshortcuts="Meta+Enter Control+Enter"
+                onClick={submitComment}
+              >
+                <ArrowUp size={18} strokeWidth={2.2} />
               </button>
-            </label>
-            <div>
-              <span>
-                {!canComment
-                  ? disabledReason
-                  : participants > 0
-                    ? `${participants}명이 대화 중`
-                    : "공유 멤버에게 표시됩니다"}
-              </span>
-              {canComment && <kbd>⌘/Ctrl ↵</kbd>}
             </div>
-          </>
+          </div>
         )}
       </footer>
       {pendingDeleteComment && (
         <ConfirmDialog
-          ariaLabel="댓글 삭제"
-          title="댓글을 삭제할까요?"
-          description={pendingDeleteReplyCount > 0
-            ? `이 댓글과 연결된 답글 ${pendingDeleteReplyCount}개가 함께 삭제됩니다. 삭제한 댓글은 복구할 수 없습니다.`
-            : "이 댓글이 대화에서 삭제됩니다. 삭제한 댓글은 복구할 수 없습니다."}
-          confirmLabel="댓글 삭제"
+          ariaLabel={pendingDeleteComment.parentId ? "답글 삭제" : "댓글 삭제"}
+          title={
+            pendingDeleteComment.parentId
+              ? "답글을 삭제할까요?"
+              : "댓글을 삭제할까요?"
+          }
+          description={
+            pendingDeleteReplyCount > 0
+              ? `하위 답글 ${pendingDeleteReplyCount}개도 함께 삭제돼요. 삭제 후에는 복원할 수 없어요.`
+              : pendingDeleteComment.parentId
+                ? "삭제한 답글은 복원할 수 없어요."
+                : "삭제한 댓글은 복원할 수 없어요."
+          }
+          confirmLabel="삭제"
           onCancel={() => setPendingDeleteCommentId(null)}
           onConfirm={() => {
             onDeleteComment(pendingDeleteComment.id);

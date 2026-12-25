@@ -1,0 +1,232 @@
+/* Side panels use the document frame. Keep the header and actions visible
+   while only the panel body scrolls. */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  outline: 0;
+  border: 1px solid var(--sheet-line);
+  border-radius: var(--sheet-radius);
+  background: var(--nd-bg);
+  color: var(--nd-ink);
+  box-shadow: var(--nd-shadow);
+}
+.side-panel-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--sheet-header);
+  padding-inline: var(--nd-space-3);
+  gap: var(--nd-space-2);
+  border-bottom: 1px solid var(--nd-line);
+  font-size: var(--nd-ui);
+  & .lucide { flex: none; stroke-width: 1.7; }
+}
+.side-panel-label {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-2);
+  min-width: 0;
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: 7px;
+  background: var(--nd-hover);
+  font-weight: var(--nd-medium);
+  & > span:last-of-type {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & > .lucide { color: var(--nd-text); }
+  & small {
+    font-size: var(--nd-caption);
+    color: var(--nd-accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+.side-panel-actions {
+  margin-left: auto;
+  display: flex;
+  flex: none;
+  gap: var(--nd-space-1);
+  align-items: center;
+  & .open-in-tab {
+    min-height: var(--dialog-icon-size);
+    padding-inline: 10px 8px;
+    gap: 4px;
+    border-radius: 7px;
+    border-color: var(--nd-line);
+    color: var(--nd-text);
+    &:hover { background: var(--nd-soft); color: var(--nd-ink); border-color: var(--nd-border); }
+  }
+}
+
+.page-preview-layer, .block-comment-panel, .page-settings-panel {
+  position: fixed;
+  inset: var(--sheet-edge) var(--sheet-edge) var(--sheet-edge) auto;
+  z-index: 420;
+  --panel-motion: 220ms cubic-bezier(.28, .12, .24, 1);
+  &[data-closed] {
+    --panel-motion: 180ms cubic-bezier(.42, 0, .58, 1);
+    pointer-events: none;
+  }
+}
+:is(.block-comment-panel[data-closed], .page-settings-panel[data-closed], .page-preview-layer[data-closed] .page-preview-drawer) {
+  opacity: 0;
+  translate: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.block-comment-panel[data-moving], .page-settings-panel[data-moving], .page-preview-layer[data-moving] .page-preview-drawer) {
+    transition: opacity var(--panel-motion), translate var(--panel-motion);
+  }
+  .page-preview-layer[data-moving]::before { transition: opacity var(--panel-motion); }
+}
+.page-preview-layer {
+  --panel-width: var(--preview-width);
+  width: var(--panel-width);
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--nd-ink) 8%, transparent);
+  }
+  &[data-closed]::before { opacity: 0; }
+}
+.page-preview-drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--preview-width);
+  &.is-resizing { user-select: none; }
+}
+.block-comment-panel, .page-settings-panel { --panel-width: 400px; width: min(var(--panel-width), 100%); z-index: 430; }
+
+/* Reserve space beside the open document on wide screens. A user can
+   still drag a larger preview over the page without crushing the tab bar. */
+@media (min-width: 1220px) {
+  .desk:not(.is-focused, .is-public) > :is(.page-preview-layer, .block-comment-panel, .page-settings-panel) {
+    --available: calc(100% - var(--rail) - var(--library) - 440px - 2 * var(--sheet-edge));
+    position: relative;
+    inset: auto;
+    flex: none;
+    margin: var(--sheet-edge) var(--sheet-edge) var(--sheet-edge) 0;
+    max-width: var(--available);
+    /* Animate just the reserved space. The panel keeps its own line breaks,
+       and the gap between the two sheets stays constant for every frame. */
+    &[data-closed] {
+      margin-right: calc(var(--previous-space, 0px) - min(var(--available), var(--panel-width)));
+    }
+    &, & .page-preview-drawer {
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
+    /* A manually enlarged preview may extend past the reserved column. */
+    &[data-closed] .page-preview-drawer {
+      right: min(0px, calc(100% - var(--preview-width)));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &[data-moving] { transition: margin-right var(--panel-motion); }
+      &[data-moving] .page-preview-drawer { transition: right var(--panel-motion); }
+    }
+  }
+  .desk:not(.is-focused, .is-public) > .sidebar:not(.is-open) ~ .page-preview-layer {
+    --available: calc(100% - var(--rail) - 440px - 3 * var(--sheet-edge));
+  }
+  .page-preview-layer[data-docked]::before { content: none; }
+  .desk:not(.is-focused, .is-public) > :is(.block-comment-panel, .page-settings-panel),
+  .page-preview-layer[data-docked] .page-preview-drawer {
+    box-shadow: 0 2px 5px #232b4006;
+  }
+}
+
+.page-preview-resize-handle {
+  position: absolute;
+  z-index: 5;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: 0;
+  & span {
+    width: 3px;
+    height: 36px;
+    border-radius: 3px;
+    background: var(--nd-border);
+    transition: background .16s, transform .16s;
+  }
+  &:is(:hover, :focus-visible) span,
+  .is-resizing & span { transform: scaleY(1.25); background: var(--nd-accent); }
+}
+.page-preview-scroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+.page-preview-content {
+  width: min(560px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: var(--page-top-gap) 0 96px;
+  .preview-cover + & { padding-top: var(--covered-top-gap); }
+  & .document-path {
+    min-height: 36px;
+    flex-wrap: nowrap;
+    & > button { min-width: 0; gap: 6px; }
+    & > button > svg { flex: none; }
+  }
+  & .page-preview-access {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    font-size: var(--nd-caption);
+  }
+  & .page-preview-title {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    border: 0;
+    outline: 0;
+    &:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+    &::placeholder { color: var(--nd-muted); }
+  }
+  & .bn-editor { min-height: 200px; }
+}
+.page-preview-properties {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 6px var(--nd-space-2);
+  margin: var(--nd-space-2) 0 0;
+  line-height: 22px;
+  & dd {
+    margin: 0;
+    color: var(--nd-text);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 850px) {
+  .side-panel {
+    border: 0;
+    border-left: 1px solid var(--nd-line);
+    border-radius: 0;
+  }
+}
+@media (max-width: 700px) {
+  .page-preview-layer, .block-comment-panel, .page-settings-panel { width: 100%; }
+  .page-preview-drawer { width: 100%; }
+  .side-panel { border-left: 0; box-shadow: none; }
+  .side-panel-header { padding-inline: 12px 8px; }
+  .side-panel-label { padding: 0; background: none; }
+  .page-preview-resize-handle { display: none; }
+  .page-preview-scroll { --page-top-gap: 24px; --covered-top-gap: 24px; }
+  .page-preview-content {
+    width: calc(100% - 40px);
+    padding-bottom: max(56px, env(safe-area-inset-bottom));
+  }
+}

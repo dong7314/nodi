@@ -1,0 +1,306 @@
+/* The workspace has its theme on first render, before it reaches <html>.
+   Resolve its dimensions immediately so the sidebar never grows from 264px. */
+:root .desk[data-theme] {
+  --rail: 56px;
+  --library: clamp(248px,20vw,292px);
+  --sidebar-motion: .2s ease;
+  --sheet-edge: 10px;
+  --sheet-header: 48px;
+  --sheet-border: 1px;
+  --topbar-inset: var(--nd-space-3);
+  --sheet-footer-row: 44px;
+  --sheet-footer: calc(var(--sheet-footer-row) + 1px + env(safe-area-inset-bottom));
+  --sheet-radius: 14px;
+  --sheet-line: color-mix(in srgb,var(--nd-ink) 11%,transparent);
+  color: var(--nd-ink);
+  background: var(--nd-soft);
+  letter-spacing: -.01em;
+}
+:root .desk[data-theme] .sidebar {
+  width: calc(var(--rail) + var(--library));
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  flex-direction: row;
+  background: var(--nd-soft);
+  color: var(--nd-text);
+  border: 0;
+  opacity: 1;
+  transition: transform var(--sidebar-motion);
+}
+:root[data-theme] .desk .main-area {
+  background: var(--nd-bg);
+  height: auto;
+  margin: var(--sheet-edge) var(--sheet-edge) var(--sheet-edge) 0;
+  border: var(--sheet-border) solid var(--sheet-line);
+  border-radius: var(--sheet-radius);
+  box-shadow: 0 2px 5px #232b4006;
+  padding: 0;
+  isolation: isolate;
+}
+:root[data-theme] .desk :is(.editor-stage,.editor-scroll-area) { background: var(--nd-bg); color: var(--nd-ink); }
+/* Give the save indicator's container its final width on the first frame. */
+:root .desk[data-theme] .topbar {
+  container: topbar / inline-size;
+  background: var(--nd-bg);
+  height: var(--sheet-header);
+  padding: 0 var(--topbar-inset);
+  border-bottom: 1px solid var(--nd-line);
+  gap: var(--nd-space-2);
+  backdrop-filter: none;
+}
+.desk :is(.sidebar, .topbar) .lucide { stroke-width: 1.7; flex-shrink: 0; }
+:root[data-theme] .desk .desk-icon,
+:root[data-theme] .desk .topbar-actions .ui-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  margin: 0;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--nd-text);
+  transition: color .12s,background-color .12s;
+  &:is(:hover,[aria-expanded=true],[data-state=open]) {
+    background: var(--nd-hover);
+    color: var(--nd-ink);
+  }
+}
+:root[data-theme] .desk .desk-icon { color: var(--nd-muted); }
+:root[data-theme] .desk .topbar-actions {
+  margin-left: auto;
+  gap: var(--nd-space-1);
+  flex-shrink: 0;
+  & .is-favorite { color: #ce8c1c; }
+  & .ui-button:is(.share-trigger,.guest-topbar-login) {
+    width: auto;
+    padding: 0 12px;
+    margin-left: 6px;
+    font-size: var(--nd-ui);
+    font-weight: var(--nd-medium);
+    background: var(--nd-accent);
+    color: var(--nd-on-accent);
+    &:hover { background: color-mix(in srgb,var(--nd-accent) 88%,var(--nd-ink)); }
+  }
+  & .shared-topbar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 var(--nd-space-2) 0 0;
+    padding: 0;
+    font-size: var(--nd-caption);
+    color: var(--nd-muted);
+    background: none;
+    font-weight: var(--nd-regular);
+    white-space: nowrap;
+    & svg { color: inherit; }
+  }
+}
+.save-state {
+  display: inline-flex;
+  flex: none;
+  & .save-check { opacity: 0; }
+  &.is-saved .save-check { opacity: 1; }
+}
+:root[data-theme] .desk .topbar-actions .save-state {
+  &.is-saving .save-indicator { color: var(--nd-accent); }
+  &.is-saved .save-indicator { color: var(--nd-success); }
+  &.is-error .save-indicator {
+    color: var(--nd-danger);
+    background: color-mix(in srgb, var(--nd-danger) 10%, transparent);
+    &:hover { background: color-mix(in srgb, var(--nd-danger) 16%, transparent); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .save-state {
+    & .save-arrow { animation: save-upload .9s ease-in-out infinite; }
+    & .save-check {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+      transform: scale(.82);
+    }
+    &.is-saved .save-check {
+      stroke-dashoffset: 0;
+      transform: scale(1);
+      transition: opacity 70ms, stroke-dashoffset .3s cubic-bezier(.35, 0, .2, 1),
+        transform .38s cubic-bezier(.25, 1.7, .46, 1);
+    }
+    & .save-alert { animation: save-alert-pop .3s ease-out; }
+    & .save-alert circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: save-alert-pop .2s ease-out 70ms backwards;
+    }
+  }
+}
+@keyframes save-upload {
+  0%, 100% { transform: translateY(1.35px); }
+  45% { transform: translateY(-1.65px); }
+}
+@keyframes save-alert-pop {
+  from { opacity: 0; transform: scale(.55); }
+  55% { opacity: 1; transform: scale(1.12); }
+  80% { transform: scale(.96); }
+  to { transform: scale(1); }
+}
+@container topbar (width < 340px) {
+  .save-state:not(.is-error) { display: none; }
+}
+.document-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--nd-space-1);
+  container-type: inline-size;
+}
+.document-tab-strip, .dock-preset-strip {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  --edge: min(32px, 12%);
+  &[data-fade-left=true] { --fade-left: var(--edge); }
+  &[data-fade-right=true] { --fade-right: var(--edge); }
+  &:is([data-fade-left=true], [data-fade-right=true]) {
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 0px),
+      #000 calc(100% - var(--fade-right, 0px)), transparent);
+  }
+}
+.document-tab-list, .dock-preset-list {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: var(--nd-space-1);
+}
+.document-tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  /* Allow for the fixed add button, its gap, and a glimpse of adjacent tabs. */
+  max-width: calc(100cqi - 36px - min(64px, 20cqi));
+  font-size: var(--nd-ui);
+  font-weight: var(--nd-regular);
+  color: var(--nd-muted);
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: background-color .16s;
+  &.collection-tab, & .document-tab-name { display: flex; min-width: 0; height: 32px; gap: var(--nd-space-2); align-items: center; padding: 0 10px; }
+  & button {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    &:focus-visible { outline-offset: -2px; }
+  }
+  & span:last-child { overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+  & .document-tab-name:has(+button) { padding-right: 3px; }
+  & .document-tab-close { display: grid; flex: none; place-items: center; width: 21px; height: 21px; padding: 0; margin-right: 5px; color: var(--nd-muted); }
+  & .document-tab-close:hover { background: color-mix(in srgb,var(--nd-ink) 9%,transparent); }
+  & .home-memo-glyph { flex: none; transition: color .16s; }
+  &:hover { background: var(--nd-soft); }
+  &[data-active=true] { background: var(--nd-hover); color: var(--nd-ink); font-weight: var(--nd-medium); }
+  &[data-active=true] .document-tab-name > svg { color: var(--nd-accent); }
+}
+@container (width < 180px) {
+  .document-tab {
+    max-width: 80cqi;
+    &.collection-tab, & .document-tab-name { gap: 5px; padding-inline: 7px; }
+    & .document-tab-name > :first-child { display: none; }
+    & .document-tab-close { margin-right: 2px; }
+  }
+}
+.desk-footer {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  border-top: 1px solid var(--nd-line);
+  padding: 0 var(--nd-space-3);
+  background: var(--nd-bg);
+  & .writing-toolbar { width: min(100%, 420px); justify-content: safe center; }
+}
+:root[data-theme] .desk:is(.is-focused,.is-public) {
+  background: var(--nd-bg);
+  & .main-area { border: 0; border-radius: 0; margin: 0; box-shadow: none; }
+  & .topbar { border: 0; }
+}
+.desk.is-focused :is(.document-tabs,.sidebar) { display: none; }
+@media (width > 850px) {
+  /* Only the outer frame changes width. Keep text, cards and scroll positions
+     laid out at the full notebook width, including during a quick reversal. */
+  :root .desk[data-theme] .sidebar {
+    overflow: clip;
+    transition: width var(--sidebar-motion);
+    & .notebook {
+      flex: 0 0 var(--library);
+      transition: opacity .14s ease, visibility var(--sidebar-motion);
+    }
+    &:not(.is-open) {
+      width: calc(var(--rail) + var(--sheet-edge));
+      pointer-events: auto;
+      & .notebook { opacity: 0; visibility: hidden; }
+    }
+  }
+  /* Reserve the reopen button's space in sync with the moving frame. */
+  .topbar .sidebar-reopen-button {
+    position: absolute;
+    left: var(--topbar-inset);
+    animation-delay: .1s;
+  }
+  .document-tabs { transition: margin-left var(--sidebar-motion); }
+  .sidebar-reopen-button + .document-tabs {
+    margin-left: calc(32px + var(--nd-space-2));
+  }
+}
+@media (max-width: 1100px) {
+  .document-tab span:last-child { max-width: 110px; }
+}
+@media (max-width: 850px) {
+  :root .desk[data-theme] {
+    --rail: 54px;
+    --library: min(290px, calc(100vw - var(--rail) - 46px));
+    --sheet-edge: 0px;
+    --sheet-border: 0px;
+    --topbar-inset: 10px;
+    & .sidebar { box-shadow: none; }
+    & .sidebar.is-open { transform: none; box-shadow: 0 0 32px #171a2429; }
+    & .main-area { border-radius: 0; border: 0; }
+    & .topbar { gap: 6px; }
+  }
+  .sidebar-backdrop { position: fixed; inset: 0; z-index: 9; background: #12182a45; }
+  .desk-footer { padding: 0 8px env(safe-area-inset-bottom); }
+}
+@media (max-width: 680px) {
+  :root[data-theme] .desk .topbar-actions {
+    gap: 1px;
+    & .ui-button:is(.share-trigger,.guest-topbar-login) { padding: 0 10px; margin-left: 3px; }
+    & :is(.share-trigger svg,.realtime-participants > span:not(:first-child)) { display: none; }
+    & .shared-topbar-status { font-size: var(--nd-caption); margin-right: 3px; }
+  }
+}
+@media (pointer: coarse) {
+  .document-tab .document-tab-close { width: 28px; height: 32px; }
+}
+@media (max-width: 420px) {
+  .desk .topbar-actions .realtime-participants { margin-right: 2px; padding: 0; }
+}
+@media (max-width: 360px) {
+  :root .desk[data-theme] { --topbar-inset: 6px; }
+  :root .desk[data-theme] .topbar { gap: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] .desk .sidebar .notebook,
+  :root[data-theme] .desk :is(.sidebar,.workbench-rail button,.document-tabs,.document-tab,.home-library-items,.writing-toolbar button,.desk-icon,.sidebar-folder-row svg) {
+    animation: none;
+    transition: none;
+  }
+}

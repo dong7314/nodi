@@ -1,5 +1,5 @@
 import type { PartialBlock } from "@blocknote/core";
-import type { PageSettings } from "./PageSettings";
+import type { PageSettings } from "./features/page-settings/page-settings";
 
 export const ROOT_PAGE_ID = "quick-note";
 export const PAGES_STORAGE_KEY = "nodi:pages";

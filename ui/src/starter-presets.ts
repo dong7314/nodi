@@ -3,7 +3,6 @@ import { isPageIcon } from "./page-icons";
 
 export const STARTER_PRESETS_STORAGE_KEY = "nodi:starter-presets";
 export const STARTER_PRESETS_CHANGED_EVENT = "nodi:starter-presets-changed";
-export const MAX_STARTER_PRESETS = 5;
 
 export type StarterPreset = {
   id: string;
@@ -89,8 +88,7 @@ export function readStarterPresets(): StarterPreset[] {
             ? preset.sourceFileName.trim().slice(0, 120)
             : undefined,
         } satisfies StarterPreset;
-      })
-      .slice(0, MAX_STARTER_PRESETS);
+      });
 
     return presets;
   } catch {
@@ -99,8 +97,7 @@ export function readStarterPresets(): StarterPreset[] {
 }
 
 export function persistStarterPresets(presets: StarterPreset[]) {
-  const nextPresets = cloneStarterPresets(presets.slice(0, MAX_STARTER_PRESETS));
-  window.localStorage.setItem(STARTER_PRESETS_STORAGE_KEY, JSON.stringify(nextPresets));
+  window.localStorage.setItem(STARTER_PRESETS_STORAGE_KEY, JSON.stringify(presets));
   window.dispatchEvent(new CustomEvent(STARTER_PRESETS_CHANGED_EVENT));
 }
 
@@ -108,7 +105,7 @@ export function createStarterPreset(index: number): StarterPreset {
   return {
     id: `preset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name: `새 프리셋 ${index}`,
-    icon: "✨",
+    icon: "📄",
     pageTitle: "제목 없음",
     blocks: [{ type: "paragraph", content: "" }],
   };
