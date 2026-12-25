@@ -16,9 +16,9 @@
 | 즐겨찾기·검색 | API | `/v1/pages/{id}/favorite`, `/v1/search` | 한글/부분 문자열 fallback 포함 연결 |
 | 회원 공유·공개 링크 | API 원본 + 로컬 캐시 | `/v1/pages/{id}/shares*`, `/v1/shares`, `/v1/pages/{id}/realtime`, `/v1/public/pages/{id}` | 받은 페이지는 공유 화면에만 노출하고 동일한 원본 ID를 열며, 보기/편집 권한·실시간 변경·`?page=`·`?publicPage=` 직접 진입·공개 페이지 읽기 전용 렌더링·홈 비공개 강제 연결 |
 | 받은편지함 | API(게스트만 로컬 샘플) | `/v1/notifications*` | 공유·댓글 이벤트, 읽음·전체 읽음·삭제 연결 |
-| 블록 댓글·답글 | API 원본 + 로컬 캐시 | `/v1/pages/{id}/comments*`, `/v1/comments` | 2단계 답글 평탄화, 삭제·해결 상태 연결 |
+| 블록 댓글·답글 | API 원본 + 로컬 캐시 | `/v1/pages/{id}/comments`, `/v1/comments`, `/v1/comments/{threadID}/messages` | 원댓글 포함 최대 3단계, 댓글 삭제 시 하위 답글도 삭제, 해결 상태 연결 |
 | 인라인 DB | API 원본 + 블록별 로컬 캐시 | `/v1/databases/{id}` | 페이지 ACL과 revision 충돌 검사 연결 |
-| 시작 프리셋·태그 | API 원본 + 로컬 캐시 | `/v1/presets*`, `/v1/tags*` | 프리셋 최대 5개 포함 연결 |
+| 시작 프리셋·태그 | API 원본 + 로컬 캐시 | `/v1/presets*`, `/v1/tags*` | 계정별 프리셋 전체 목록과 태그 동기화 |
 | 이미지·파일 | MinIO presigned 업로드 + 안정 asset URL | `/v1/attachments*` | 크기·MIME·소유권 검증, 미완료 업로드 정리 연결 |
 
 ## 첨부파일 흐름
