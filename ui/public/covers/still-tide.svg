@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="play" viewBox="0 0 1440 360" width="1440" height="360">
+  <style>
+    @keyframes wave { from { transform: translateX(-6px); opacity:.46 } to { transform: translateX(8px); opacity:.86 } }
+    @keyframes dapple { from { transform: translateX(-3px); opacity:.22 } to { transform: translateX(4px); opacity:.9 } }
+    @media (prefers-reduced-motion: no-preference) {
+      :target .wave { animation: wave 9s ease-in-out -3s infinite alternate }
+      :target .ripple { animation: wave 11s ease-in-out -5s infinite alternate-reverse }
+      :target .glint { animation: dapple 4.7s ease-in-out -2s infinite alternate }
+      :target .spark { animation: dapple 5.4s ease-in-out -2s infinite alternate-reverse }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#45668e"/><stop offset=".52" stop-color="#86a4c1"/><stop offset=".81" stop-color="#a9c7dc"/><stop offset="1" stop-color="#e7e2e2"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx=".36" cy="1" r=".45" gradientTransform="matrix(1 0 0 2 0 -1)">
+      <stop stop-color="#ffedc2"/><stop offset=".29" stop-color="#fddccd" stop-opacity=".83"/><stop offset=".57" stop-color="#eae0e6" stop-opacity=".38"/><stop offset="1" stop-color="#e2cfdf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#98bbd0"/><stop offset=".19" stop-color="#84aec9"/><stop offset=".55" stop-color="#5d8cb0"/><stop offset="1" stop-color="#3c6990"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".36" cy="0" r=".36" gradientTransform="matrix(1 0 0 2.9 0 0)">
+      <stop stop-color="#ffe8bc"/><stop offset=".34" stop-color="#ffdfc1" stop-opacity=".56"/><stop offset=".78" stop-color="#e7ddec" stop-opacity=".18"/><stop offset="1" stop-color="#d8dce8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shore">
+      <stop stop-color="#8b99b6"/><stop offset=".54" stop-color="#6684a4"/><stop offset="1" stop-color="#456685"/>
+    </linearGradient>
+    <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse">
+      <rect width="140" height="140" filter="url(#fiber)" opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v185H0z"/>
+  <path fill="url(#dawn)" d="M0 0h1440v185H0z"/>
+  <path fill="#fffbeb" opacity=".86" d="M389 54q1 3 4 4-3 0-4 4-1-4-4-4 3-1 4-4Zm449 6h1v1h-1zM821 91h2v1h-2zM494 27h2v2h-2zM137 81h1v2h-1zM1194 64h2v1h-2zM702 33h1v1h-1z"/>
+  <path fill="#ddced7" opacity=".42" d="M0 62q82 23 192 37l-106-9 14 3-80-11 55 12-75-9Zm0 47 118 12-46-1 77 10L0 117Zm742 16q243-31 347-54L920 113l-92 7 47-7Zm-65 15 90-11-34 7 85-8-65 11Zm429-21 102-16-20 6 141-16 111-35v30l-80 4-88 16-47-1z"/>
+  <path fill="#fff1df" opacity=".75" d="M0 130q135 13 448 24l-118 2 47 2-124-1 44-2-165-9 41 7L0 143Zm129-2 109 7-57-1zm161 13 81 4-38 1zm215-19 65-1-24 2zm124 27 120-9-7 3 92-5-61 7 46-1-168 7 34-3Zm-58 13 200-5-78 6Zm-236 10 95-1-43 3zm539-77 141-22-45 11z"/>
+  <path fill="#91a6bc" opacity=".63" d="M0 151l18 4 16-1 14-2 19 3 18 9 26 1 17 4 26 4 31-1 35 6 31 3 36 3 60 2H0Zm638 34 68-6 9-4 23-2 33-7 16 3 4-2 25-4 40-19 10 4 7-2 24 5 22 1 16-10 14-2 11-7 7 2 11-6 39 13 74-4 89 48Z"/>
+  <path fill="url(#shore)" d="M729 184l73-5 11-4 34-2 26-10 11 2 7-3 9-5 9-2 25-3 16 2 13-5 12 2 12-3 15-4 27-18 18-3 15-6 16-1 17 5 13 1 8 4 18-10 29-8 9-7 26-6 17 8 33 7 27 5 12-3 7 3 46-21 12 2 30 6 29-3 42-30 21-7 19-8v131Z"/>
+  <path fill="#385c7c" opacity=".82" d="M945 185l72-6 39-10 29 3 21-5 26-1 56-14 50-8 12-6 21 2 6-5 27-3 49-10 60-20 27-3v86Z"/>
+  <path fill="url(#sea)" d="M0 184h1440v176H0z"/>
+  <path fill="url(#glow)" d="M0 184h1440v176H0z"/>
+  <path fill="#375e84" opacity=".26" d="M1048 184h392v98l-88-13 45-1-157-17 56-1-162-13 68-2-116-10 204-4-253-5-107-18 121-1-179-8Zm-46 20 151 7-96-2Zm-52 25 112-1-41 4Zm328 67 61-7 99 2-59 2Z"/>
+  <g fill="#375f86" opacity=".4">
+    <path d="M0 207l219-2-67 4 42 1-194-1Zm0 37 113-4 30 3 133-3-157 6-81-2-38 3Zm237-24 104-4-36 4Zm29 43 142-4-29 5Zm470-22 192-1-82 4Zm-77 17 126-1-52 4Zm168 23 163-6-81 7 49 1Zm-227 19 106-4-16 5Zm452 14 194 5-87 3-112-6ZM0 282l97-2 186 9-127-1Zm0 46q178-10 357-1l-87 2 56 4-167-7Z"/>
+  </g>
+  <g fill="#e4eff4" opacity=".68" class="wave">
+    <path d="M-20 192l247-2 101 2-228 1Zm68 34 84-2 77 1-110 3Zm197 2 63-1 10 2Zm-60 37 64-2-27 3ZM0 289l104 3-126 1Zm379 25 70-3-9 3Zm126-20 70 2-38 1Zm157 31 84 1-40 2Zm118-51 86-1-24 2Zm-13-68 91-2 26 2Zm315 24 122-1 29 2Zm48-36 230 1-95 1Zm200 75 93-2 22 2Z"/>
+  </g>
+  <g fill="#fcf0d5" class="ripple">
+    <path d="M255 190l295-3 220 2-161 2Zm-73 12 82-2-40 3Zm55 3 147-2-36 3Zm60 14 69 1-46 2Zm70 18 78-3 25 2Zm-49 17 66-2-10 3Zm-36 46 87-2-51 3Zm183-32 65-1-22 3Zm83 12 51-2-18 3Zm138-65 128 2-77 1Zm-29 23 73-2-20 3Zm24 58 51-1-17 2Zm220-78 75 1-56 1Z"/>
+  </g>
+  <path fill="#fff8e1" class="spark" d="M417 218l89-2 35 1-9 2Zm68-12 84-4 53 2-64 3Zm-32 29 27 2-51 1Zm68-4 62-2-18 3Zm81-20 48 1-29 2Zm-8 43 41 2-56 1Zm-67 17 14 2-30 1Zm-90 3 20-1-8 2Zm-55 41 29-2-8 3Z"/>
+  <path fill="#fffcef" class="glint" d="M401 199l185-2-64 4Zm82 12 71 1-47 3Zm39 12 41 1-100 3Zm-54 23 107-3-42 5Zm-45 12 73-1-25 3Zm129-42 28 1-24 2Zm10 18 65-1-29 3Zm-87 56 39-2-24 4Zm99 20 9 1-44 2Zm-67 19 21-1-5 2Z"/>
+  <path fill="url(#grain)" d="M0 0h1440v360H0z"/>
+</svg>

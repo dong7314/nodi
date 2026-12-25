@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="play" width="1440" height="360" viewBox="0 0 1440 360">
+  <style>
+    @keyframes fall {to{transform:translate(-20px,140px)}}
+    @media (prefers-reduced-motion:no-preference){
+      :target .near{animation:fall 19s linear infinite}
+      :target .far{animation:fall 33s linear infinite -5s}
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#3a516f"/><stop offset=".54" stop-color="#8199b1"/><stop offset=".81" stop-color="#c4cdd5"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff6df" stop-opacity=".46"/><stop offset=".3" stop-color="#ffeece" stop-opacity=".13"/><stop offset="1" stop-color="#ffeaca" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snow" x2=".1" y2="1">
+      <stop stop-color="#d8dfed"/><stop offset="1" stop-color="#8da6c3"/>
+    </linearGradient>
+    <g id="tree">
+      <path fill="#39556d" d="M0 0L-6 19L-3 18L-11 36L-6 34L-15 52L-8 50L-19 70L-4 68V76H3V68L17 69L9 52L13 53L6 32L10 36L4 18H6Z"/>
+      <path fill="#8599af" d="M0 1L-7 19L-1 16L-10 35L-4 34L-14 53L-3 46L-15 66L-6 62L2 47L-4 49L1 36L-3 37L3 17Z"/>
+    </g>
+    <pattern id="dust" width="243" height="140" patternTransform="skewX(-8.13)" patternUnits="userSpaceOnUse">
+      <g fill="#f6fbff"><circle cx="21" cy="36" r="1"/><circle cx="96" cy="94" r="1.3"/><circle cx="130" cy="31" r=".8"/><circle cx="214" cy="65" r=".75"/><circle cx="41" cy="131" r=".6"/></g>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1440V360H0Z"/>
+  <circle cx="607" cy="128" r="153" fill="url(#halo)"/>
+  <circle cx="607" cy="128" r="24" fill="#fff3db"/>
+  <path fill="#dfe2e8" opacity=".32" d="M267 149L440 145Q507 136 548 143L694 149H429Z M708 101L967 85Q1080 77 1160 88L1016 88Z"/>
+  <path fill="#7f94ad" d="M0 162L100 194L278 164L390 174L453 192L521 184L723 218L836 194L870 187L987 196L1102 165L1145 169L1216 142L1326 143L1440 157V300H0Z"/>
+  <path fill="#607e99" d="M0 153Q193 140 406 209T855 238Q995 226 1070 198L1193 195L1305 172L1440 100V296H0Z"/>
+  <g class="far"><path fill="url(#dust)" opacity=".5" transform="translate(40 -27)" d="M-50-160H1520V390H-50Z"/></g>
+  <path fill="#48637c" d="M0 168Q152 184 268 209T656 259Q1184 222 1440 188V360H0Z"/>
+  <path fill="#b1c3d7" d="M0 248Q393 213 637 265Q899 192 1440 231V360H0Z"/>
+  <g transform="translate(904 186)">
+    <use href="#tree" x="33" y="-14" transform="scale(.85)"/>
+    <use href="#tree" x="7" y="-3" transform="scale(.78)"/>
+    <use href="#tree" x="95" y="-1" transform="scale(.59)"/>
+    <path fill="#394d63" d="M-84 32L-63 12H-21L-1 34V51H-84Z"/>
+    <path fill="#5e6470" d="M-84 33L-63 12L-44 33V51H-84Z"/>
+    <path fill="#e3eaf5" d="M-92 36L-65 7H-18L5 34H-43L-64 15L-84 36Z"/>
+    <path fill="#3d5061" d="M-32 15V3H-25V20Z"/>
+    <circle cx="-62" cy="40" r="39" fill="url(#halo)"/>
+    <path fill="#ffdb9c" d="M-72 35h6v9h-6zM-63 35h6v9h-6zM-30 37h8v7h-8z"/>
+  </g>
+  <path fill="url(#snow)" d="M0 248Q430 273 767 237Q1028 214 1440 287V360H0Z"/>
+  <path fill="#8aa3c0" d="M0 227Q412 251 769 310T1440 284V360H0Z"/>
+  <path fill="#6d8ba8" d="M0 275Q273 300 500 360H0Z M1440 271Q1270 306 976 360H1440Z"/>
+  <g class="near"><path fill="url(#dust)" opacity=".75" d="M0-140H1500V360H0Z"/></g>
+</svg>

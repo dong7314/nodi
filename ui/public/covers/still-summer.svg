@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="play" viewBox="0 0 1440 360" width="1440" height="360">
+  <style>
+    @keyframes high { from {transform: translateX(-14px)} to {transform:translateX(18px)} }
+    @keyframes low { from {transform: translateX(-18px)} to {transform:translateX(34px)} }
+    @media (prefers-reduced-motion: no-preference) {
+      :target .high { animation:high 24s ease-in-out -9s infinite alternate }
+      :target .low { animation:low 29s ease-in-out -6s infinite alternate }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#7caed5"/><stop offset=".42" stop-color="#94c8e3"/><stop offset=".8" stop-color="#bce0ec"/><stop offset="1" stop-color="#dfedf2"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".95" cy="0" r=".79" gradientTransform="matrix(1 0 0 2 0 0)">
+      <stop stop-color="#fffdea" stop-opacity=".56"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2=".15" y2="1">
+      <stop stop-color="#fffef7"/><stop offset=".48" stop-color="#f8fcfa"/><stop offset="1" stop-color="#deedf4"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#dcebf5"/><stop offset=".55" stop-color="#c1d9ed"/><stop offset="1" stop-color="#e4f1f7"/>
+    </linearGradient>
+    <linearGradient id="air" x2="0" y2="1">
+      <stop stop-color="#f0faff" stop-opacity="0"/><stop offset="1" stop-color="#f7fcfc" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="white" stop-opacity=".02"/><stop offset=".52" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse">
+      <rect width="140" height="140" filter="url(#fiber)" opacity=".09"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v360H0z"/>
+  <path fill="url(#light)" d="M0 0h1440v360H0z"/>
+  <!-- The upper air -->
+  <g class="high">
+    <path fill="url(#trail)" d="M96 -4C282 46 520 124 803 202Q515 125 96 4ZM224 37l266 76-263-73Z"/>
+    <path fill="#f1fcff" opacity=".42" d="M-45 76C22 73 91 96 205 102Q90 99 43 92l19 4-107-3ZM45 104l133 7-27 1 91 6-52-1 134 12-168-10 55 1ZM-28 151l85-1-22-2 110 3-85 4 22 1-111 2Zm514 77 158 4-60 1-103-4Zm742-169q131-8 264-45v16l-162 25 42-10-69 12Z"/>
+  </g>
+  <!-- Smaller cloud bank beyond the clear patch of sky -->
+  <path fill="url(#sun)" opacity=".8" d="M0 191q24 0 34 9 13-6 26 0l4 3q12-1 16 5 24-5 39 3 22 0 34 11 29-1 45 5 15-1 43 5l48 1-2 3 85 7-65-3 15 5-35-3-48 1 7-4-66-4-56 4 3 3-47-4-80 1ZM321 276l29-4 4-3 13-1q8-10 21-4 5-7 21-3l5 4q14-1 19 5l38 4-17 1 58 7-64-2 11 4Z"/>
+  <path fill="#cddfec" d="M0 212q21-6 38 0l24 7q26-11 61 0l17 7 21-1 35 7-76 2-120-4Z"/>
+  <g class="low">
+    <!-- Sunlit rim -->
+    <path fill="url(#sun)" d="M484 358q20-18 51-14 8-5 18-3 4-14 22-15 14-20 38-11 15-17 34-10-3-17 18-21 2-6 10-6 0-14 15-21 10-6 22-3 19-22 47-10-1-14 14-17 1-9 11-10-1-8 5-13 9-8 22-5 5-11 20-9 0-18 21-19-5-20 16-29 0-6 8-7 1-21 28-31 11-5 29 0-4-15 10-24 3-21 24-26 2-14 27-18 15-3 30 0 12-7 26-2 22-4 43 12 22 17 18 43 12-2 20 6 15-2 26 6 12-2 23 6 10 8 10 20 13-1 18 10 8-4 17-1 14-26 49-23 2-14 18-16 5-14 25-11 7-7 14-7 4-14 18-17 6-29 45-31 29-6 53 9 29 12 26 42 47 4 51 43 38-8 55 15l69 17V400H484Z"/>
+    <path fill="#fffefa" opacity=".85" d="M881 125q13-13 25-12 9-9 19-6-2 12-20 12l-12 5zm-47-7 21-5 4 2-17 4zm-43 46q11-11 27-8l9 6-12-1-15 5zm350-106q23-9 37-1 8-4 16 2l9 8-22-3 4 4-36-2zm65 15 16 3-9 2Z"/>
+    <!-- Cool shadows -->
+    <path fill="url(#shadow)" d="M478 364q62-13 105-15 24-30 45-23 3-9 16-9 19-2 32 7-10-17-2-25 6-8 20-7-7-20 18-25 20-13 41 4-10-19 9-22 7-17 34-17-14-14 6-19 15-8 32-6 4-23 33-20 24 1 34 11-7-18 7-29-9-9-3-24 10-19 35-21 19-8 38-2 18-22 44-12-29-9-34-38 19 19 52 2-1-13-6-20 22 6 26 23 19-5 35 7 18 15 11 36 22-1 29 19 26-16 61 10 8-32 36-29 11-17 30-18 25-9 41-1 16-15 47-5 27 6 30 32 36-10 57 6l23 14 80-5V399H478Z"/>
+    <path fill="#b6cfe7" opacity=".67" d="M671 353q33-18 65-9-5-20 21-25-14-18 4-30 3-14 23-12 5-10 24-8-7-14 8-23 7-3 12-1 12-20 31-19 6-8 20-5 6-10 23-10 2-21 29-22-7-14 10-21 23-14 44-4 26-10 37-36 7 18-1 27 16-1 24 10 46-27 84 5 33-22 62-4l34 59-100 136Z"/>
+    <path fill="#e0eff7" d="M1034 233q-1-25 20-32-9-17 10-27 17-12 41 0 16-7 38 3-6-15 8-20-1-26 36-31 25-6 48 9-8-12-6-20 13 21 42 21 23-3 35 10 24-8 52 2 5-20 24-26-10 16-3 24 34-6 76 11l-18 67Z"/>
+    <!-- Foreground cumulus -->
+    <path fill="url(#sun)" d="M739 368q8-30 42-34 20-26 59-15 12-30 40-34 31-8 53 7-8-24 10-35 8-12 27-10 1-18 20-22 0-38 46-48 28-8 57 3 8-19 25-19 20-11 52 4 13-9 30-4 11-10 43-3 14-11 32-10 6-17 23-13 8-24 28-23 28-50 94-24 19-6 47 8l12 286Z"/>
+    <path fill="#d2e4f2" d="M870 356q15-34 56-28 0-21 23-24-13-23 8-32 11-10 32-8 2-19 24-27 8 0 9-11 17 4 25-11 24 10 52-1-2-13-15-18 44-16 69 12 54-13 78 26 38-10 66 26-2-54 71-82 41-13 92 4l55 207H870Z"/>
+    <path fill="#f6fafc" d="M1127 376q9-42 65-39-12-28 21-38 17-3 30-1-6-23 17-32 4-21 29-21 12-21 42-14 19-34 62-28 40-35 96-26v200Z"/>
+  </g>
+  <path fill="url(#air)" d="M0 200h1440v160H0z"/>
+  <path fill="url(#grain)" d="M0 0h1440v360H0z"/>
+</svg>

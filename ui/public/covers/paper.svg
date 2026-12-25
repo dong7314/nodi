@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 260">
+  <defs>
+    <g id="tree">
+      <path stroke="#554b37" stroke-width="5" d="M0 0v96"/>
+      <path d="M0-25 Q18 10 10 72 Q0 87-11 72 Q-16 18 0-25Z"/>
+    </g>
+    <pattern id="field" width="9" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(52)">
+      <path d="M0 0v7" stroke="#896234" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#f4edd6" d="M0 0h1200v260H0z"/>
+  <circle cx="458" cy="86" r="54" fill="#efb859"/>
+  <path fill="#fffdf0" d="m190 63 50-8 80 1 36 7zm165 33 54-6h71l39-6 85 12zm460-32 120-9 73 9z"/>
+  <path fill="#d9c7a6" d="M0 53q105-6 214 36t191 25q69-1 210 24 102 3 234-25 81-25 167-24t184-31v202H0z"/>
+  <path fill="#b6b291" d="M0 111q208-25 412 25t419-7q188-78 369-40v171H0z"/>
+  <path fill="#939b72" d="M0 92q185 21 365 75l441-6q182-37 394-23v122H0z"/>
+  <g transform="translate(705 100)">
+    <path fill="#fdf6d7" d="M0 8h90v55H0zM64-18h40v81H64z"/>
+    <path fill="#ce9a5d" d="M48 8v48h17V8zm41-26v66h15v-66z"/>
+    <path fill="#b45632" d="m-6 8 22-21h45L49 8zm65-25 18-18h18l13 18z"/>
+    <path fill="#564b35" d="M11 20h7v10h-7zm16 0h6v10h-6zM73-6h7V6h-7zM32 53V42a5 5 0 0 1 10 0v11z"/>
+  </g>
+  <g fill="#536149">
+    <use xlink:href="#tree" x="678" y="70"/>
+    <use xlink:href="#tree" transform="translate(647 103) scale(.7)"/>
+    <use xlink:href="#tree" x="838" y="69"/>
+    <use xlink:href="#tree" transform="translate(869 73) scale(.83)"/>
+    <use xlink:href="#tree" transform="translate(892 95) scale(.7)"/>
+  </g>
+  <path fill="#ddaa57" d="M0 200q277 15 497-22 380-76 703 17v65H0z"/>
+  <path fill="url(#field)" d="M647 159q322-43 553 36v65H721z"/>
+  <path fill="#f4dfa5" d="M740 151q-178 15-161 32t107 25q93 9 36 52H576q131-30 14-54t4-41Z"/>
+  <path fill="#af7844" d="M0 126q276 2 543 134H0z"/>
+  <path fill="#61704d" d="M0 151q201 2 406 109H0zm1200 16q-178-4-379 93h379z"/>
+  <g fill="#364f3f">
+    <use xlink:href="#tree" transform="translate(180 50) scale(1.75)"/>
+    <use xlink:href="#tree" transform="translate(234 95) scale(1.43)"/>
+    <use xlink:href="#tree" transform="translate(1015 71) scale(1.5)"/>
+    <path d="M0 183q157-29 358 77H0zm1200 3-260 74h260z"/>
+  </g>
+  <path stroke="#66513b" stroke-width="2" fill="none" d="M536 61q9-2 15 5 4-9 12-10m-54-7q7 1 11 5 2-5 8-7m45 34q6 0 9 4 4-6 10-7"/>
+</svg>

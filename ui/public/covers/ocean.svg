@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 260">
+  <defs>
+    <g id="sail">
+      <path d="M0 0v80" stroke="#435868" stroke-width="2"/>
+      <path fill="#fffbdf" d="M-3 4v68h-42Q-23 46-3 4M3 15l20 56H3z"/>
+      <path fill="#a43b20" d="M-49 77h80l-10 10h-56z"/>
+    </g>
+    <path id="wave" fill="#f8f7df" d="m0 0 64-4L172 0l-64 1z"/>
+    <path id="cloud" fill="#fcf9e8" d="M0 0q12-10 42-11 14-18 41-12 22-30 44-16 12 5 19 17 42-2 63 14l49 8Z"/>
+  </defs>
+  <path fill="#badbe7" d="M0 0h1200v260H0z"/>
+  <circle cx="380" cy="95" r="48" fill="#fff1bf"/>
+  <use xlink:href="#cloud" x="60" y="88"/>
+  <use xlink:href="#cloud" transform="translate(860 81) scale(1.4)"/>
+  <use xlink:href="#cloud" transform="translate(470 108) scale(.55)"/>
+  <path fill="#81adba" d="M0 126 156 79l87 32 68 13 77 26 146 9H0zm780 32 80-15 66-16 37-4 139-45 98 6v84z"/>
+  <path fill="#5698af" d="M0 150h1200v110H0z"/>
+  <path fill="#76b8c6" d="m0 218 225-22 334 5 161-14 136-3 231-21 113 38v59H0z"/>
+  <path fill="#337891" d="m254 157 322 4-208 4 94 11-190 2 112 7-98 7-1-17zm873 28-206-1-66 14-274 18 334 9-72 19 301-3z"/>
+  <path fill="#3d7084" d="M0 104q120 34 220 28l41 9 70 31L0 170zM1200 114l-116-15-35 18-55 7-105 50h311z"/>
+  <path fill="none" stroke="#e4f1e8" stroke-width="2" d="M400 154h66m-112 7h80m-93 5h43m-58 13h116m-118 6h52m-49 6h16m13 0h92m-133 12h97m11 5h68m82-41h69m231 6h62"/>
+  <use xlink:href="#wave" x="490" y="191"/>
+  <use xlink:href="#wave" x="740" y="211"/>
+  <use xlink:href="#wave" x="338" y="235"/>
+  <use xlink:href="#wave" x="570" y="247"/>
+  <use xlink:href="#sail" transform="translate(558 126) scale(.55)"/>
+  <use xlink:href="#sail" transform="translate(729 72) scale(1.4)"/>
+  <path fill="#275465" d="M0 31 77 69l66 7 34 34 58 21 37 51 80 23-53 12L0 227zm1200 61-103 32-33 54-88 44-59 10-35 28h318z"/>
+  <path fill="#183f51" d="M0 113 81 132l49 62 146 31 143 35H0zm1200 58-125 56-21 33h146z"/>
+  <path fill="#729985" d="m0 24 86 39 58 6 34 37 57 18 31 42-80-35-75-36L0 78Zm1200 53-108 41-20 31 128-27z"/>
+  <path stroke="#295368" stroke-width="2.4" fill="none" d="M824 70q10-2 17 5 4-9 15-12m-50-13q8 1 11 6 3-7 10-8m42 44q6 0 9 5 4-6 10-7"/>
+</svg>

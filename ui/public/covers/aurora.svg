@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 260">
+  <defs>
+    <path id="fir" d="m0 0-4 14 2-1-7 11 5-1-8 13 5-2-9 15 6-2-10 15 9-2-11 17 20-4v11h4V73l19 4-9-15 7 2-10-18 6 3-9-16 5 3-8-14 5 3-7-13 3 2Z"/>
+    <g id="pines">
+      <use xlink:href="#fir" transform="translate(0 35) scale(.65)"/>
+      <use xlink:href="#fir" x="21"/>
+      <use xlink:href="#fir" transform="translate(40 22) scale(.8)"/>
+      <use xlink:href="#fir" transform="translate(56 42) scale(.6)"/>
+    </g>
+    <pattern id="hatch" width="5" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0v10" stroke="#d5ebce" stroke-width="1.8"/>
+    </pattern>
+  </defs>
+  <path fill="#deeae0" d="M0 0h1200v260H0z"/>
+  <circle fill="#ffce85" cx="728" cy="99" r="51"/>
+  <path fill="#f6f5df" d="M483 84h189l-27-4h-51l-13-5h-55zm232 26h231l-20-7h-99l-19-4h-46zM52 50h239l-42-6h-94l-20-6z"/>
+  <path fill="#afcbc2" d="M0 84 99 54l48 12 72 34 98-12 73 24 83-11 61 27 40-7 71 20 38-16 42 3 101-54 28 6 54-19 30 7 34-14 84 17 144-58v183H0z"/>
+  <path fill="url(#hatch)" d="m728 133 98-59 28 6 54-19 30 7 34-14 77 26-195 70z"/>
+  <path fill="#82afa2" d="m0 28 94 43 74-3 56 22 91 6 77 36 55-6 119 36 113-8 79-30 45 3 69-29 107 4 82-47 139 17v116H0z"/>
+  <path fill="#538e80" d="m0 55 183 54 74 4 99 40 110-1 52 15 72 9H0zM605 178l113-17 61-22 38 5 98-24 99 4 119-39 67 15v78Z"/>
+  <path fill="#b7d7c8" d="M0 176h1200v84H0z"/>
+  <path fill="#8ebfb2" d="m561 183 182 4 134 13-89 2 35 6-191-2 106 7-252 1-75-6 112-6-210-4 12-7z"/>
+  <path fill="none" stroke="#fcf2ca" stroke-width="2" d="M427 184h116m86-4h161m-99 8h52m-69 5h83m-69 7h25m5 0h55m-117 9h88m-62 13h77m-121 11h72m21 4h52m-92 14h31m-331-26h107m-54-7h90"/>
+  <g fill="#336d62">
+    <use xlink:href="#pines" transform="translate(893 115) scale(.85)"/>
+    <use xlink:href="#pines" transform="translate(949 79) scale(1.2)"/>
+    <use xlink:href="#pines" transform="translate(335 123) scale(.77)"/>
+    <path d="m1200 130-177-7-85 44-79 9-51 13 138 11 254-11zM0 119l150 13 67 20 121 5 104 29-112 6L0 181z"/>
+  </g>
+  <g fill="#1e554e">
+    <path d="m0 103 162 51 71 46 108 25 104 35H0zm1200 40-116 18-82 36-84 22-38 24-116 17h436z"/>
+    <use xlink:href="#pines" transform="translate(42 10) scale(1.8)"/>
+    <use xlink:href="#pines" transform="translate(163 73) scale(1.55)"/>
+    <use xlink:href="#pines" transform="translate(262 106) scale(1.56)"/>
+    <use xlink:href="#pines" transform="translate(355 178) scale(.86)"/>
+    <use xlink:href="#pines" transform="translate(989 122) scale(1.32)"/>
+    <use xlink:href="#pines" transform="translate(1085 31) scale(2)"/>
+  </g>
+  <g fill="#103d3a">
+    <use xlink:href="#pines" transform="translate(40 85) scale(2.5)"/>
+    <use xlink:href="#pines" transform="translate(170 150) scale(1.5)"/>
+    <use xlink:href="#pines" transform="translate(1100 85) scale(2.3)"/>
+    <path d="m0 181 288 79H0zm1200 0-237 79h237z"/>
+  </g>
+  <path stroke="#214941" stroke-width="2.2" fill="none" d="M406 67q10 0 15 7 4-8 14-9m-65 15q8 1 11 6 3-7 10-8m44-25q6 0 9 5 4-6 10-7"/>
+</svg>

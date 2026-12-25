@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="play" viewBox="0 0 1440 360" width="1440" height="360">
+  <style>
+    @keyframes air { from {transform:translateX(-45px); opacity:.7} to {transform:translateX(45px); opacity:1} }
+    @keyframes sway { from {transform:skewX(-.5deg)} to {transform:skewX(.8deg)} }
+    @media (prefers-reduced-motion: no-preference) {
+      :target .fog { animation: air 29s ease-in-out -11s infinite alternate }
+      :target .leaf { transform-origin: 885px 201px; animation: sway 5s ease-in-out -1s infinite alternate }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2=".12" y2="1">
+      <stop stop-color="#abcbcb"/><stop offset=".42" stop-color="#dce7de"/><stop offset="1" stop-color="#fbefcd"/>
+    </linearGradient>
+    <radialGradient id="day" cx=".23" cy=".29" r=".55" gradientTransform="matrix(1 0 0 2.6 0 -.46)">
+      <stop stop-color="#fff7ce"/><stop offset=".61" stop-color="#fffae0" stop-opacity=".46"/><stop offset="1" stop-color="#fffbef" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge" x2="0" y2=".93">
+      <stop stop-color="#719496"/><stop offset="1" stop-color="#e6e9cd"/>
+    </linearGradient>
+    <linearGradient id="ridge2" x2="0" y2=".84">
+      <stop stop-color="#75978e"/><stop offset="1" stop-color="#e4e8cc"/>
+    </linearGradient>
+    <linearGradient id="fog" x2="0" y2="1">
+      <stop stop-color="#fffef1" stop-opacity=".06"/><stop offset=".48" stop-color="#fffde9" stop-opacity=".88"/><stop offset=".82" stop-color="#fffbdf" stop-opacity=".4"/><stop offset="1" stop-color="#eee5ce" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="grass" x2=".12" y2="1">
+      <stop stop-color="#b4c788"/><stop offset=".46" stop-color="#9bb778"/><stop offset="1" stop-color="#5a8770"/>
+    </linearGradient>
+    <linearGradient id="meadow" x2=".07" y2=".96">
+      <stop stop-color="#c0cc83"/><stop offset=".4" stop-color="#94b66c"/><stop offset="1" stop-color="#4f8065"/>
+    </linearGradient>
+    <linearGradient id="haze" x2=".8" y2=".08">
+      <stop stop-color="#fff2bf" stop-opacity=".61"/><stop offset="1" stop-color="#fff6be" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse">
+      <rect width="140" height="140" filter="url(#fiber)" opacity=".14"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v360H0z"/>
+  <path fill="url(#day)" d="M0 0h1440v360H0z"/>
+  <path fill="#f4f9ea" opacity=".5" d="M890 111q185-13 250-32 52-10 112-9 127-44 188-35v37l-149 6 17-5q-181 22-257 18zm105-15 234-18-97 15 28-1-168 13Zm-159-32 160-16-67 10Zm-882-18 55 5 243 41q-82-13-128-11L0 63Z"/>
+  <!-- Valley layers in the early light -->
+  <path fill="#82a99f" opacity=".26" d="M0 106l59 12q55 14 114 13l155 34q76 8 135-19 51-16 87-7l18 3q62 24 114 15l82-3 53-6q71 4 118-10l111-30 76-10 82 16 103-23 133-38v194H0Z"/>
+  <path fill="url(#ridge)" opacity=".64" d="M0 99q91 16 177 48 67 25 121 23l76 12q166-29 233-14l68 4q97-7 193 9l103-3q82 7 155-23l145-27q95-6 169-47v198H0Z"/>
+  <path fill="url(#ridge2)" d="M0 132q119 19 190 57l136 16q39-5 88 2c109 17 178-16 238-12q96-3 169-19 41-3 88 4l100-14q33 0 72-11l73-21q65-6 144-36 81-19 142-37v243H0Z"/>
+  <path fill="url(#fog)" class="fog" d="M-65 121q140 36 344 42t585-15q201-13 612-50l56 186H-65Z"/>
+  <path fill="url(#ridge2)" d="M0 163q113 7 191 45l109 31q148 6 294-13l247-17 155-19q80-8 180-35 41-2 90-13 112-23 174-38v240H0Z"/>
+  <path fill="url(#fog)" d="M0 206c147-6 265-4 378-2 291 7 509 15 821-27q149-28 241-25v145H0Z"/>
+  <path fill="url(#grass)" d="M0 183c196 24 275 78 507 98l409-3c216-56 358-132 524-126v208H0Z"/>
+  <path fill="url(#haze)" d="M0 0h1440v360H0z"/>
+  <!-- A clearing and the elm -->
+  <path fill="url(#meadow)" d="M0 349c274-8 406-36 599-91q180-56 270-58 74-1 157 17c88 16 141 43 211 50q108 19 203 20v73H0Z"/>
+  <path fill="#759c5f" d="M879 203l19-2 24 3-6 2 33 2 9 4 11 2-26 2-31-3 7-3-26 1-6-4-25-2z"/>
+  <g class="leaf">
+    <path fill="#4b5745" d="M877 203q5-11 3-28l-15-11-6-8 11 7 10 6-3-25 6 2 2 20 16-17-3 8-10 12-2 9 2 18 3 7-7-2-3 2Z"/>
+    <path fill="#48725b" d="M827 146q-3-5 1-8-2-7 5-9-1-8 11-8-3-6 3-9l6 2q1-6 10-7l-1-3q7-7 14-4 6-5 13 1 9-3 13 3 9-1 12 8 8-1 11 7 9-1 10 7 7 1 6 7 8 9 0 13 4 8-4 10l-6-1q-5 9-16 5-8 7-17 2l-3 3-7-5-11 5-5-4q-5 5-10 2-4 1-8-4l-8 3-4-4q-7 5-11-1-10-3-5-11Z"/>
+    <path fill="#699450" d="M825 144l-4-1 3-3-2-3 4-1q-3-6 4-7-3-6 3-7 0-5 8-4l1-4 6-3 5 1q-4-7 6-7 3-6 11-5 1-6 9-3 5-6 13-1 6-3 9 5l6-1-1 3q6 1 8 6 8 0 6 7l7 6-5 5-6-2q4 6-1 9-7 2-13-7l-6 3-5-4-5 1 5 9-8 4-10-3-5 6-5-2-6 3-4-3-11 5-7-3-4 5Z"/>
+    <path fill="#97b455" d="M827 137l-3-5 3-5 4-1 1-5 5-3 3 2 1-6 7-5 6 1q-2-6 6-7 6-6 12-5 3-4 6-2 8-7 11-2l7-1 5 6-3 3 7 4-1 5-9-1-4 5-4-3-10 2-1 6-6 4-11-3-3 4-9-1-4 8-10-2-1 5Zm7 8 8-5 3 3-4 3zm24-10 3-5 8-3 4 2-7 5zm49-17 6-5 8 7-8 1Z"/>
+    <path fill="#c5ce73" d="M834 121l5-6 4 1 7-8 5 2 3-6 9-3 5-3 5-1 7-3 8 2-8 5-11 1-3 6-10-1-3 7-8-1-4 6zm-11 7 5-5 1 4-5 4Zm24-5 4-5 7 1-5 6Zm28-7 9-6 1 3-6 5z"/>
+    <path fill="#68905a" d="M816 138l3-3 1 3-4 3zm107 5 1-6 5 1 3 6-7 4zm-22 9 3-7 6 2 1 3-4-1-1 4zm-33 3 3-4 6 1-1 3zm-17-1 8-2-4 5zm81 6 6-1-2 3z"/>
+  </g>
+  <path fill="#d7da8e" d="M545 274q189-64 299-72-59 8-84 16l24-2-111 23 29-10zm214-31 15-5-4 4Zm-33 9 7-3 2 2-8 3zm115-36 16-3-8 4Zm-19 5 7-2-2 4zm-78-3 10-4-4 5Zm215 5 42-5-26 6Zm-93 34 11-4-1 4zm36-10 6-2-1 3zm-317 44 28-5-15 5z"/>
+  <path fill="#598966" d="M0 271q240 37 505 89H0Zm1014 89q298-38 426-85v85Z"/>
+  <path fill="#396f60" d="M0 306q166 36 285 54H0Zm1189 54q186-38 251-61v61Z"/>
+  <path fill="url(#grain)" d="M0 0h1440v360H0z"/>
+</svg>

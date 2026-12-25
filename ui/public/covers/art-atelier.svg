@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+  <path fill="#f2e5cd" d="M0 0h1200v300H0z"/>
+  <defs>
+    <path id="cutout" d="M0 0C-23-50-87-2-79-63Q-75-92-25-86C-135-132-47-183-16-120C-40-222 49-210 30-135C109-201 137-107 37-97C133-96 109-10 45-57C63 0 30 13 17-46L18 41H4Z"/>
+    <pattern id="stitch" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M3 0l4 10" stroke-width="3" stroke="#233939"/>
+    </pattern>
+  </defs>
+  <path fill="#db624a" d="M0 0h251v300H0z"/>
+  <path fill="#f2be4d" d="M130 300V143a111 111 0 0 1 222 0v157"/>
+  <path fill="#f7edd3" d="M-43 25Q177-43 109 126T-32 349Z"/>
+  <path fill="#202f38" d="M167 205A84 84 0 0 1 335 205Z"/>
+  <path fill="#c24236" d="M167 218h168a84 84 0 0 1-168 0Z"/>
+  <path fill="#226597" d="M366 0h190L404 300H290Z"/>
+  <path fill="#bed4c8" d="M481 300a154 154 0 0 1 308 0Z"/>
+  <path fill="#d85c40" d="M647 0h227v163H647z"/>
+  <circle cx="652" cy="117" r="104" fill="#f2b940"/>
+  <use xlink:href="#cutout" transform="translate(557 239) rotate(21) scale(1.15)" fill="#224e47"/>
+  <path fill="#283844" d="M680 300a155 155 0 0 1 310 0Z"/>
+  <path fill="#ec9b87" d="M903 65a95 95 0 0 1 190 0v235H903Z"/>
+  <use xlink:href="#cutout" transform="translate(1031 177) rotate(122) scale(1.05)" fill="#2d6c99"/>
+  <path fill="#e2ae39" d="M1122 0h78v300h-78z"/>
+  <path fill="url(#stitch)" d="M0 104h128v196H0zm632 25q211-38 86 171h-99zM1102 0h98v123h-98z"/>
+  <path stroke-width="5" stroke="#232a2b" fill="none" d="M-5 0C48 212 123 139 143 41S219 53 213 162M326 300Q397 0 512 33C695 86 443 128 591 170T806 45Q851-58 872 43"/>
+  <path stroke-width="5" stroke="#fff4d2" fill="none" d="M802 313Q761 173 876 123T1114 267Q1143 338 1207 206"/>
+</svg>

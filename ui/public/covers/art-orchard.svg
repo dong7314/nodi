@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0Q-3-77 123-52Q93 7 0 0"/>
+      <path d="M0 0Q39-34 97-48M46-30l15-18M74-39l31-1" stroke-width="2.4" stroke="#b1b468" fill="none"/>
+    </g>
+    <g id="fruit">
+      <path d="M0 5q28-19 48 10 30 37-9 95 0 16-13 15-11-8-23-9-41-17-42-59 1-45 39-52z" fill="#ffd64c"/>
+      <path d="M0 32q-20 21-8 47t42 34l7-3q-1 17-18 14-11-8-21-8-47-23-38-74 9-28 36-35z" fill="#f8ad25"/>
+      <path d="M14 20q14-.5 23 16M42 47l2 6" fill="none" stroke="#ffef94" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-22 33l1 3m-9 21 1 3m14-10-1 3m0 24 2 3m-7-11 1 4m5 18 3 2m11-4 2 2" stroke="#d67a20" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-17 13-7 0-5-22h9L3-2l12 9H5l-4 7-6-7z" fill="#517637"/>
+    </g>
+    <g id="flower">
+      <path fill="#fffbec" transform="rotate(0)" d="M-4 2Q-24-23 0-24 26-22 4 2Z"/>
+      <path fill="#fffbec" transform="rotate(72)" d="M-4 2Q-24-23 0-24 26-22 4 2Z"/>
+      <path fill="#fffbec" transform="rotate(144)" d="M-4 2Q-24-23 0-24 26-22 4 2Z"/>
+      <path fill="#fffbec" transform="rotate(216)" d="M-4 2Q-24-23 0-24 26-22 4 2Z"/>
+      <path fill="#fffbec" transform="rotate(288)" d="M-4 2Q-24-23 0-24 26-22 4 2Z"/>
+      <circle cx="0" cy="0" r="6" fill="#eda82f"/>
+    </g>
+    <g id="limb">
+      <path d="M-10 105Q55-8 203 34T407 88" fill="none" stroke="#344a2d" stroke-width="7"/>
+      <use xlink:href="#leaf" transform="translate(9 72) rotate(114)" fill="#1c6154"/>
+      <use xlink:href="#leaf" transform="translate(64 38) rotate(2)" fill="#27533c"/>
+      <use xlink:href="#leaf" transform="translate(92 35) rotate(192) scale(0.85)" fill="#507f4c"/>
+      <use xlink:href="#leaf" transform="translate(119 32) rotate(69) scale(1.24)" fill="#1c6154"/>
+      <use xlink:href="#leaf" transform="translate(150 18) rotate(20) scale(1.09)" fill="#27533c"/>
+      <use xlink:href="#leaf" transform="translate(218 36) rotate(277) scale(0.93)" fill="#507f4c"/>
+      <use xlink:href="#leaf" transform="translate(232 38) rotate(84)" fill="#1c6154"/>
+      <use xlink:href="#leaf" transform="translate(274 65) rotate(128) scale(0.85)" fill="#27533c"/>
+      <use xlink:href="#leaf" transform="translate(289 74) rotate(-4) scale(0.84)" fill="#507f4c"/>
+      <use xlink:href="#leaf" transform="translate(373 83) rotate(168)" fill="#1c6154"/>
+      <use xlink:href="#leaf" transform="translate(289 80) rotate(50) scale(0.97)" fill="#27533c"/>
+      <use xlink:href="#leaf" transform="translate(333 95) rotate(91) scale(0.8)" fill="#507f4c"/>
+      <use xlink:href="#fruit" transform="translate(76 35) rotate(15)"/>
+      <use xlink:href="#fruit" transform="translate(226 63) rotate(-14) scale(0.94)"/>
+      <use xlink:href="#flower" transform="translate(152 74)"/>
+      <use xlink:href="#flower" transform="translate(351 104) scale(0.86)"/>
+    </g>
+  </defs>
+  <path fill="#f2d9bb" d="M0 0h1200v300H0z"/>
+  <path d="M0 16h1200v70H0zm0 140h1200v70H0Z" fill="#f7e6ce"/>
+  <use xlink:href="#limb" transform="translate(-31 14)"/>
+  <use xlink:href="#limb" transform="translate(369 14)"/>
+  <use xlink:href="#limb" transform="translate(769 14)"/>
+  <use xlink:href="#limb" transform="translate(1169 14)"/>
+  <use xlink:href="#limb" transform="translate(171 286) rotate(180)"/>
+  <use xlink:href="#limb" transform="translate(571 286) rotate(180)"/>
+  <use xlink:href="#limb" transform="translate(971 286) rotate(180)"/>
+  <use xlink:href="#limb" transform="translate(1371 286) rotate(180)"/>
+</svg>

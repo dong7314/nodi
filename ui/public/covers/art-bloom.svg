@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <path id="sprig" d="M0 0Q-25-6-35-22-69-3-85-41q36-10 52 18-5-15-14-19-25-2-20-33 31-2 24 34 8 4 13 18-8-23 2-42 21 17 1 49Q-10-1 0 0Z"/>
+    <path id="leaf" d="M0 0Q-67 3-89-76-1-72 0 0Z"/>
+    <path id="petal" d="M0 6Q-28-3-32-41C-33-66-10-69-4-61Q1-80 20-68C40-54 24-5 0 6Z"/>
+    <g id="bloom">
+      <use xlink:href="#petal" transform="translate(0 0)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(51.4)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(102.8)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(154.2)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(205.6)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(257)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(308.4)"/>
+      <circle cx="0" cy="0" r="21" fill="#752f3d"/>
+      <circle cx="0" cy="14" r="3" fill="#f1b94a"/>
+      <circle cx="9" cy="11" r="3" fill="#f1b94a"/>
+      <circle cx="14" cy="2" r="3" fill="#f1b94a"/>
+      <circle cx="12" cy="-7" r="3" fill="#f1b94a"/>
+      <circle cx="5" cy="-13" r="3" fill="#f1b94a"/>
+      <circle cx="-5" cy="-13" r="3" fill="#f1b94a"/>
+      <circle cx="-12" cy="-7" r="3" fill="#f1b94a"/>
+      <circle cx="-14" cy="2" r="3" fill="#f1b94a"/>
+      <circle cx="-9" cy="11" r="3" fill="#f1b94a"/>
+      <circle cx="0" cy="0" r="8" fill="#243928"/>
+    </g>
+    <g id="bud">
+      <use xlink:href="#petal" transform="translate(0 0) scale(0.3)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(72) scale(0.3)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(144) scale(0.3)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(216) scale(0.3)"/>
+      <use xlink:href="#petal" transform="translate(0 0) rotate(288) scale(0.3)"/>
+      <circle cx="0" cy="0" r="6" fill="#e89b24"/>
+    </g>
+  </defs>
+  <path fill="#164e46" d="M0 0h1200v300H0z"/>
+  <path fill="none" stroke="#42765c" stroke-width="6" d="M0 -20Q117 23 9 136T91 320M143 -20Q260 23 152 136T234 320M286 -20Q403 23 295 136T377 320
+    M429 -20Q546 23 438 136T520 320M572 -20Q689 23 581 136T663 320M715 -20Q832 23 724 136T806 320M858 -20Q975 23 867 136T949 320
+    M1001 -20Q1118 23 1010 136T1092 320M1144 -20Q1261 23 1153 136T1235 320"/>
+  <use xlink:href="#leaf" transform="translate(0 13) rotate(66) scale(1.3)" fill="#42785e"/>
+  <use xlink:href="#leaf" transform="translate(237 21) rotate(2) scale(1.1)" fill="#193f3c"/>
+  <use xlink:href="#leaf" transform="translate(422 33) rotate(325) scale(0.9)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(530 50) rotate(294) scale(1.2000000000000002)" fill="#193f3c"/>
+  <use xlink:href="#leaf" transform="translate(670 15) rotate(241) scale(1.5)" fill="#42785e"/>
+  <use xlink:href="#leaf" transform="translate(916 7) rotate(91) scale(1.2000000000000002)" fill="#42785e"/>
+  <use xlink:href="#leaf" transform="translate(1060 49) rotate(325) scale(1.3)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(1188 5) rotate(315) scale(1.3)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(57 117) rotate(329) scale(1.4)" fill="#aab773"/>
+  <use xlink:href="#leaf" transform="translate(185 146) rotate(155) scale(1.5)" fill="#aab773"/>
+  <use xlink:href="#leaf" transform="translate(352 146) rotate(57) scale(0.8)" fill="#193f3c"/>
+  <use xlink:href="#leaf" transform="translate(558 141) rotate(117) scale(1.5)" fill="#42785e"/>
+  <use xlink:href="#leaf" transform="translate(727 104) rotate(331) scale(1.3)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(827 113) rotate(63) scale(1.2000000000000002)" fill="#aab773"/>
+  <use xlink:href="#leaf" transform="translate(1027 138) rotate(17) scale(1.4)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(1192 140) rotate(14) scale(0.9)" fill="#193f3c"/>
+  <use xlink:href="#leaf" transform="translate(32 228) rotate(134) scale(1.3)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(191 232) rotate(117) scale(0.9)" fill="#aab773"/>
+  <use xlink:href="#leaf" transform="translate(369 204) rotate(350) scale(1.2000000000000002)" fill="#aab773"/>
+  <use xlink:href="#leaf" transform="translate(581 217) rotate(80)" fill="#aab773"/>
+  <use xlink:href="#leaf" transform="translate(739 234) rotate(109) scale(1.1)" fill="#193f3c"/>
+  <use xlink:href="#leaf" transform="translate(867 239) rotate(90) scale(0.8)" fill="#aab773"/>
+  <use xlink:href="#leaf" transform="translate(1050 231) rotate(145) scale(0.9)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(1252 211) rotate(343) scale(0.8)" fill="#193f3c"/>
+  <use xlink:href="#leaf" transform="translate(91 336) rotate(49) scale(1.3)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(253 346) rotate(177) scale(1.3)" fill="#42785e"/>
+  <use xlink:href="#leaf" transform="translate(405 305) rotate(198) scale(1.2000000000000002)" fill="#193f3c"/>
+  <use xlink:href="#leaf" transform="translate(511 304) rotate(251) scale(0.8)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(692 331) rotate(308) scale(0.9)" fill="#7d9a60"/>
+  <use xlink:href="#leaf" transform="translate(852 349) rotate(319) scale(0.8)" fill="#42785e"/>
+  <use xlink:href="#leaf" transform="translate(1076 334) rotate(323) scale(1.1)" fill="#42785e"/>
+  <use xlink:href="#leaf" transform="translate(1247 307) rotate(161) scale(0.9)" fill="#aab773"/>
+  <use xlink:href="#sprig" transform="translate(68 26) rotate(84) scale(0.65)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(197 102) rotate(89) scale(0.75)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(443 20) rotate(32) scale(0.95)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(562 30) rotate(138) scale(0.65)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(693 70) rotate(13) scale(0.95)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(951 31) rotate(74) scale(0.95)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(1115 12) rotate(349) scale(0.75)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(1252 34) rotate(320) scale(0.95)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(10 185) rotate(232) scale(0.65)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(249 147) rotate(161) scale(0.65)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(347 169) rotate(154) scale(0.65)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(567 127) rotate(148) scale(0.95)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(731 207) rotate(294) scale(0.8500000000000001)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(870 187) rotate(40) scale(0.95)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(1115 208) rotate(249) scale(0.75)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(1271 176) rotate(326) scale(0.95)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(42 327) rotate(152) scale(0.8500000000000001)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(249 302) rotate(184) scale(0.8500000000000001)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(348 323) rotate(287) scale(0.95)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(573 300) rotate(249) scale(0.95)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(801 319) rotate(18) scale(0.65)" fill="#628964"/>
+  <use xlink:href="#sprig" transform="translate(879 297) rotate(224) scale(0.95)" fill="#d4cc90"/>
+  <use xlink:href="#sprig" transform="translate(1084 339) rotate(32) scale(0.8500000000000001)" fill="#628964"/>
+  <circle cx="875" cy="186" r="2" fill="#f4c479"/>
+  <circle cx="474" cy="292" r="3" fill="#f4c479"/>
+  <circle cx="875" cy="299" r="4" fill="#f4c479"/>
+  <circle cx="511" cy="100" r="3" fill="#f4c479"/>
+  <circle cx="156" cy="89" r="3" fill="#f4c479"/>
+  <circle cx="13" cy="178" r="3" fill="#f4c479"/>
+  <circle cx="756" cy="271" r="4" fill="#f4c479"/>
+  <circle cx="114" cy="294" r="3" fill="#f4c479"/>
+  <circle cx="108" cy="233" r="2" fill="#f4c479"/>
+  <circle cx="186" cy="214" r="2" fill="#f4c479"/>
+  <circle cx="64" cy="58" r="4" fill="#f4c479"/>
+  <circle cx="336" cy="102" r="2" fill="#f4c479"/>
+  <circle cx="1024" cy="152" r="4" fill="#f4c479"/>
+  <circle cx="893" cy="8" r="2" fill="#f4c479"/>
+  <circle cx="1075" cy="39" r="2" fill="#f4c479"/>
+  <circle cx="821" cy="223" r="2" fill="#f4c479"/>
+  <circle cx="44" cy="119" r="4" fill="#f4c479"/>
+  <circle cx="103" cy="12" r="3" fill="#f4c479"/>
+  <circle cx="859" cy="181" r="3" fill="#f4c479"/>
+  <circle cx="887" cy="105" r="4" fill="#f4c479"/>
+  <circle cx="484" cy="208" r="2" fill="#f4c479"/>
+  <circle cx="491" cy="155" r="3" fill="#f4c479"/>
+  <circle cx="346" cy="162" r="2" fill="#f4c479"/>
+  <circle cx="39" cy="28" r="2" fill="#f4c479"/>
+  <circle cx="1136" cy="278" r="3" fill="#f4c479"/>
+  <circle cx="1026" cy="282" r="4" fill="#f4c479"/>
+  <circle cx="268" cy="135" r="4" fill="#f4c479"/>
+  <circle cx="672" cy="176" r="2" fill="#f4c479"/>
+  <circle cx="723" cy="37" r="4" fill="#f4c479"/>
+  <circle cx="141" cy="205" r="2" fill="#f4c479"/>
+  <circle cx="954" cy="60" r="3" fill="#f4c479"/>
+  <circle cx="525" cy="217" r="4" fill="#f4c479"/>
+  <circle cx="67" cy="119" r="4" fill="#f4c479"/>
+  <circle cx="890" cy="202" r="3" fill="#f4c479"/>
+  <circle cx="299" cy="191" r="3" fill="#f4c479"/>
+  <circle cx="813" cy="78" r="4" fill="#f4c479"/>
+  <circle cx="102" cy="166" r="2" fill="#f4c479"/>
+  <circle cx="1124" cy="226" r="2" fill="#f4c479"/>
+  <circle cx="1040" cy="263" r="2" fill="#f4c479"/>
+  <circle cx="448" cy="85" r="3" fill="#f4c479"/>
+  <circle cx="27" cy="121" r="3" fill="#f4c479"/>
+  <circle cx="389" cy="123" r="4" fill="#f4c479"/>
+  <circle cx="941" cy="261" r="3" fill="#f4c479"/>
+  <circle cx="405" cy="262" r="3" fill="#f4c479"/>
+  <circle cx="519" cy="83" r="2" fill="#f4c479"/>
+  <circle cx="212" cy="115" r="4" fill="#f4c479"/>
+  <circle cx="831" cy="188" r="3" fill="#f4c479"/>
+  <circle cx="1044" cy="216" r="3" fill="#f4c479"/>
+  <circle cx="1152" cy="39" r="3" fill="#f4c479"/>
+  <circle cx="1007" cy="221" r="4" fill="#f4c479"/>
+  <circle cx="1062" cy="79" r="3" fill="#f4c479"/>
+  <circle cx="1006" cy="171" r="3" fill="#f4c479"/>
+  <circle cx="542" cy="275" r="3" fill="#f4c479"/>
+  <circle cx="974" cy="153" r="4" fill="#f4c479"/>
+  <circle cx="1044" cy="180" r="3" fill="#f4c479"/>
+  <circle cx="1079" cy="57" r="3" fill="#f4c479"/>
+  <circle cx="957" cy="286" r="3" fill="#f4c479"/>
+  <circle cx="366" cy="28" r="3" fill="#f4c479"/>
+  <circle cx="1025" cy="179" r="2" fill="#f4c479"/>
+  <circle cx="24" cy="97" r="4" fill="#f4c479"/>
+  <circle cx="392" cy="216" r="2" fill="#f4c479"/>
+  <circle cx="68" cy="160" r="3" fill="#f4c479"/>
+  <circle cx="648" cy="197" r="2" fill="#f4c479"/>
+  <circle cx="57" cy="15" r="3" fill="#f4c479"/>
+  <circle cx="197" cy="9" r="4" fill="#f4c479"/>
+  <circle cx="780" cy="295" r="2" fill="#f4c479"/>
+  <circle cx="54" cy="84" r="2" fill="#f4c479"/>
+  <circle cx="1139" cy="283" r="2" fill="#f4c479"/>
+  <circle cx="56" cy="130" r="2" fill="#f4c479"/>
+  <circle cx="720" cy="297" r="2" fill="#f4c479"/>
+  <circle cx="637" cy="277" r="2" fill="#f4c479"/>
+  <circle cx="896" cy="45" r="4" fill="#f4c479"/>
+  <circle cx="797" cy="20" r="2" fill="#f4c479"/>
+  <circle cx="954" cy="163" r="3" fill="#f4c479"/>
+  <circle cx="965" cy="299" r="3" fill="#f4c479"/>
+  <circle cx="97" cy="227" r="4" fill="#f4c479"/>
+  <circle cx="520" cy="276" r="4" fill="#f4c479"/>
+  <circle cx="861" cy="107" r="4" fill="#f4c479"/>
+  <circle cx="158" cy="132" r="3" fill="#f4c479"/>
+  <circle cx="564" cy="133" r="4" fill="#f4c479"/>
+  <use xlink:href="#bloom" transform="translate(142 118) rotate(-12) scale(1.26)" fill="#ee694a"/>
+  <use xlink:href="#bloom" transform="translate(61 268) rotate(11) scale(0.8)" fill="#ec9cb2"/>
+  <use xlink:href="#bloom" transform="translate(327 197) rotate(20) scale(1.45)" fill="#faecd5"/>
+  <use xlink:href="#bloom" transform="translate(409 43) rotate(26) scale(0.84)" fill="#f6b147"/>
+  <use xlink:href="#bloom" transform="translate(540 133) rotate(17) scale(1.3)" fill="#f490a5"/>
+  <use xlink:href="#bloom" transform="translate(642 263) rotate(-38) scale(0.83)" fill="#e56944"/>
+  <use xlink:href="#bloom" transform="translate(737 77) rotate(12) scale(1.16)" fill="#ee6548"/>
+  <use xlink:href="#bloom" transform="translate(863 203) rotate(-4) scale(1.35)" fill="#f2b444"/>
+  <use xlink:href="#bloom" transform="translate(1014 140) rotate(-40) scale(0.83)" fill="#f3e8cc"/>
+  <use xlink:href="#bloom" transform="translate(1128 80) rotate(27) scale(1.08)" fill="#ee8ea0"/>
+  <use xlink:href="#bloom" transform="translate(1162 257) rotate(-17) scale(0.84)" fill="#ef623f"/>
+  <use xlink:href="#bud" transform="translate(51 29) scale(1.25)" fill="#efbd54"/>
+  <use xlink:href="#bud" transform="translate(269 68) rotate(34) scale(1.25)" fill="#f9e7cb"/>
+  <use xlink:href="#bud" transform="translate(200 259) rotate(68) scale(1.25)" fill="#efbd54"/>
+  <use xlink:href="#bud" transform="translate(479 259) rotate(102) scale(1.25)" fill="#f9e7cb"/>
+  <use xlink:href="#bud" transform="translate(589 18) rotate(136) scale(1.25)" fill="#efbd54"/>
+  <use xlink:href="#bud" transform="translate(713 183) rotate(170) scale(1.25)" fill="#f9e7cb"/>
+  <use xlink:href="#bud" transform="translate(826 53) rotate(204) scale(1.25)" fill="#efbd54"/>
+  <use xlink:href="#bud" transform="translate(970 281) rotate(238) scale(1.25)" fill="#f9e7cb"/>
+  <use xlink:href="#bud" transform="translate(1084 187) rotate(272) scale(1.25)" fill="#efbd54"/>
+  <use xlink:href="#bud" transform="translate(343 92) rotate(306) scale(1.25)" fill="#f9e7cb"/>
+  <use xlink:href="#bud" transform="translate(1011 36) rotate(340) scale(1.25)" fill="#efbd54"/>
+</svg>

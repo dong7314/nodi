@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="play" viewBox="0 0 1440 360" width="1440" height="360">
+  <style>
+    @keyframes pulse { from {opacity:.44} to {opacity:1} }
+    @keyframes shoot {0%{opacity:0;transform:translate(140px,-42px)} 6%{opacity:.95} 20%,100%{opacity:0;transform:translate(-148px,44px)}}
+    @keyframes slide {to{transform:translateX(22px)}}
+    @media (prefers-reduced-motion: no-preference) {
+      :target .glints { animation: pulse 4.5s ease-in-out infinite alternate }
+      :target .meteor { animation: shoot 17s linear -1.4s infinite }
+      :target .haze { animation: slide 26s ease-in-out infinite alternate }
+    }
+  </style>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop offset="0" stop-color="#4c548a" /><stop offset="0.25" stop-color="#837dab" /><stop offset="0.5" stop-color="#c0a1c5" /><stop offset="0.75" stop-color="#ffcebe" /><stop offset="1" stop-color="#ffdfbf" /></linearGradient>
+    <radialGradient id="haze" ><stop offset="0" stop-color="#ffded2" stop-opacity="0.58" /><stop offset="0.34" stop-color="#ffded2" stop-opacity="0.19" /><stop offset="1" stop-color="#ffded2" stop-opacity="0" /></radialGradient>
+    <radialGradient id="shine" ><stop offset="0" stop-color="#fff1c8" stop-opacity="0.93" /><stop offset="0.34" stop-color="#fff1c8" stop-opacity="0.3" /><stop offset="1" stop-color="#fff1c8" stop-opacity="0" /></radialGradient>
+    <linearGradient id="vapor" x2="0" y2="1"><stop offset="0" stop-color="#fcd2cc" /><stop offset="0.5" stop-color="#c5a4cb" /><stop offset="1" stop-color="#9a92bc" /></linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1"><stop offset="0" stop-color="#b9a3ca" /><stop offset="1" stop-color="#787eab" /></linearGradient>
+    <linearGradient id="dark" x2="0" y2="1"><stop offset="0" stop-color="#a393bd" /><stop offset="1" stop-color="#686fa1" /></linearGradient>
+    <linearGradient id="trail" x2="1" y2="0"><stop offset="0" stop-color="#fffdde" /><stop offset="1" stop-color="#ffeff1" stop-opacity="0" /></linearGradient>
+    <g id="cloud"><path fill="url(#vapor)" d="M-206 114Q-196 85-166 90Q-155 67-120 67Q-118 20-74 19Q-65 7-44 11Q-28-22 10-17Q53-39 88-7Q116 6 116 37Q155 27 186 67Q199 58 239 85Q298 65 316 123H-206Z"/><path fill="url(#shadow)" d="M-206 124Q-165 89-139 107Q-131 69-101 73Q-79 36-48 47Q-56 20-18 8Q-12 12 3 3Q10 17-7 21Q29 39 50 21Q56 17 54 9Q89 1 101 48Q143 30 167 73Q204 72 217 91Q236 96 245 119Q274 80 320 128V160H-206Z"/><path fill="url(#dark)" d="M-146 130Q-135 100-95 104Q-114 99-98 85Q-77 71-62 88Q-39 52-7 69Q14 32 56 51Q69 42 85 49Q114 31 129 65Q188 61 186 114Q228 117 233 144V167H-146Z"/></g>
+    <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse">
+      <rect width="140" height="140" filter="url(#fiber)" opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1440v360H0Z"/>
+  <path fill="#fefcee" d="M1305 143h1v1h-2ZM358 116h1v1h-2ZM844 39h1v1h-2ZM1124 179h1v1h-2ZM586 138h2v1h-2ZM764 158h1v1h-2ZM1309 170h2v1h-2ZM804 18h1v1h-2ZM1361 104h1v1h-2ZM471 108h1v1h-2ZM1306 181h1v1h-2ZM81 90h1v2h-2ZM1141 77h2v1h-2ZM1179 60h1v1h-2ZM712 131h1v1h-2ZM415 109h1v1h-2ZM445 45h1v1h-2ZM344 20h1v1h-2ZM685 12h1v1h-2ZM66 94h1v1h-2ZM732 20h1v1h-2ZM886 99h1v1h-2ZM682 131h1v1h-2ZM688 184h1v1h-2ZM1193 94h1v1h-2ZM806 160h1v1h-2ZM843 161h1v1h-2ZM940 169h1v1h-2ZM819 152h2v2h-2ZM457 120h1v1h-2ZM1374 99h1v2h-2ZM971 50h1v1h-2ZM529 41h1v2h-2ZM1093 52h1v1h-2ZM490 24h1v1h-2ZM694 152h1v1h-2ZM517 168h2v1h-2ZM717 142h1v1h-2ZM1400 42h2v1h-2ZM1353 125h1v1h-2ZM57 168h1v1h-2ZM120 38h2v1h-2ZM727 108h1v1h-2ZM995 135h2v1h-2ZM154 182h2v1h-2ZM620 122h1v1h-2ZM1425 161h1v1h-2ZM765 63h1v2h-2ZM1101 66h1v2h-2ZM793 108h1v2h-2ZM761 17h1v2h-2ZM91 111h1v1h-2ZM586 104h1v1h-2ZM63 96h1v1h-2ZM1429 13h1v1h-2ZM1393 126h1v2h-2ZM120 168h1v1h-2ZM903 157h1v1h-2ZM185 52h1v1h-2ZM386 168h1v1h-2ZM421 103h1v1h-2ZM918 84h2v1h-2ZM1207 184h1v1h-2ZM1350 177h1v1h-2ZM234 137h2v1h-2ZM506 45h1v1h-2ZM1401 61h1v1h-2ZM836 18h1v2h-2ZM1046 1h1v1h-2ZM39 121h1v1h-2ZM1163 140h1v1h-2ZM1203 181h1v1h-2ZM546 74h1v1h-2ZM431 164h1v1h-2ZM352 58h1v1h-2ZM1309 61h2v2h-2ZM205 47h1v1h-2ZM902 15h2v1h-2ZM1261 153h1v1h-2ZM381 53h1v2h-2ZM495 123h1v2h-2ZM1294 117h1v2h-2ZM1114 117h1v1h-2ZM136 61h2v1h-2ZM588 152h1v2h-2Z" opacity="0.7"/>
+  <circle fill="url(#haze)" cx="856" cy="139" r="210"/>
+  <path fill="#fffade" d="M869 96A42 42 0 1 0 895 156A38 38 0 0 1 869 96Z"/>
+  <path fill="#fffee8" d="M761 105q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6ZM494 130q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6ZM231 48q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6ZM1213 97q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6ZM1044 164q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6ZM370 93q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6ZM906 91q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6Z" opacity="0.88" class="glints"/>
+  <g class="meteor"><path fill="url(#trail)" d="M534 128L804 46 538 130Z"/><circle fill="url(#shine)" cx="536" cy="129" r="13"/><circle fill="#fffdf7" cx="536" cy="129" r="2.3"/></g>
+  <path fill="#f8dedf" d="M0 162L550 208 341 196 387 202 252 194 301 195 134 184ZM410 210L621 221 580 224ZM712 197L894 184 789 197ZM945 191L1440 110V130L1183 158 1278 141ZM1371 117L1158 148 1284 125Z" opacity="0.56"/>
+  <path fill="#f7dbdc" d="M0 195Q39 161 113 199Q148 187 219 211Q222 200 257 203Q287 193 332 211Q389 211 451 240Q496 206 569 230Q609 206 670 239Q697 215 749 230Q767 209 807 224Q861 174 927 202Q974 176 1027 194Q1061 159 1099 163Q1196 137 1300 159Q1390 147 1440 101V360H0Z" opacity="0.87"/>
+  <g class="haze"><use href="#cloud" transform="translate(464 267) scale(1.01 .78)"/><use href="#cloud" transform="translate(690 285) scale(-.81 .93)"/><use href="#cloud" transform="translate(1120 231) scale(-1.29 .97)"/><use href="#cloud" transform="translate(1440 127) scale(-1.59 1.68)"/></g>
+  <use href="#cloud" transform="translate(229 218) scale(1.17 1.1)"/>
+  <use href="#cloud" transform="translate(-45 107) scale(1.1 1.9)"/>
+  <use href="#cloud" transform="translate(812 340) scale(-1.54 1.15)"/>
+  <use href="#cloud" transform="translate(1174 265) scale(1.1 1.19)"/>
+  <use href="#cloud" transform="translate(1506 238) scale(1.3 1.3)"/>
+  <use href="#cloud" transform="translate(423 337) scale(-1.36 1.42)"/>
+  <use href="#cloud" transform="translate(36 318) scale(.92 1.35)"/>
+  <path fill="url(#grain)" d="M0 0h1440v360H0Z"/>
+</svg>

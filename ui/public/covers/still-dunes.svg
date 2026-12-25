@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="play" width="1440" height="360" viewBox="0 0 1440 360">
+  <style>
+    @keyframes tide { to { transform: translate(-9px,8px) } }
+    @keyframes froth { from {opacity:.52} to {opacity:.95} }
+    @media (prefers-reduced-motion:no-preference){
+      :target .surf {animation:tide 7.5s ease-in-out -4s infinite alternate}
+      :target .foam {animation:froth 7.5s ease-in-out -4s infinite alternate}
+    }
+  </style>
+  <defs>
+    <linearGradient id="sea" x2=".3" y2="1">
+      <stop stop-color="#7ba4ad"/><stop offset=".55" stop-color="#94bfbe"/><stop offset="1" stop-color="#d0dfcb"/>
+    </linearGradient>
+    <linearGradient id="shore" x2=".2" y2="1">
+      <stop stop-color="#d3baa0"/><stop offset=".68" stop-color="#e6d3b6"/><stop offset="1" stop-color="#f4dfbd"/>
+    </linearGradient>
+    <linearGradient id="breaking" x2="0" y2="1">
+      <stop stop-color="#e4efe3" stop-opacity=".08"/><stop offset="1" stop-color="#ffffef" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#shore)" d="M0 0H1440V360H0Z"/>
+  <path fill="#cfbda2" d="M0 0H1440V54Q1310 70 1224 98Q1094 144 919 148T621 221T281 264Q76 293 0 356Z"/>
+  <g class="surf">
+    <path fill="url(#sea)" d="M-20-10H1490V41C1360 52 1309 43 1225 81S1078 125 951 136S730 154 621 199S451 246 336 248Q162 247-20 336Z"/>
+    <path fill="url(#breaking)" d="M1490 1Q1321 2 1209 42T955 91Q730 113 605 145Q428 204 310 199T-20 263V339C138 267 212 252 360 252T625 205Q738 158 950 139T1226 84Q1333 45 1490 46Z"/>
+    <g class="foam" fill="#f9f7e8">
+      <path d="M-20 337Q156 243 327 248T603 202C783 128 1017 153 1167 102L1160 106Q1115 133 949 142T621 206Q528 244 481 246T325 255Q169 252 50 317Z"/>
+      <path d="M826 148Q877 139 945 138L988 133L970 140Q893 141 826 148ZM367 242Q430 239 470 229Q449 239 367 242ZM605 207L709 172L674 189ZM49 289Q154 242 264 239L182 251Z"/>
+      <path d="M1067 110Q1161 101 1237 65T1469 36V46Q1303 52 1246 79Q1147 112 1120 111Z"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#e0f2e7" opacity=".55">
+    <path d="M-8 193Q96 144 252 144T485 124M529 113Q709 62 873 59T1174 17"/>
+    <path d="M1188 50Q1076 91 944 92M111 218Q172 196 285 198T529 167" stroke-width="2"/>
+    <path d="M719 90L808 77M1044 56L1128 43M396 148L467 140M314 118L404 110M67 140L189 117"/>
+  </g>
+  <g fill="#986f5a" opacity=".32">
+    <ellipse cx="875" cy="221" rx="3" ry="6" transform="rotate(51 875 221)"/>
+    <ellipse cx="900" cy="225" rx="3" ry="6" transform="rotate(70 900 225)"/>
+    <ellipse cx="912" cy="207" rx="3" ry="6" transform="rotate(51 912 207)"/>
+    <ellipse cx="938" cy="211" rx="3" ry="6" transform="rotate(70 938 211)"/>
+    <ellipse cx="952" cy="195" rx="3" ry="6" transform="rotate(51 952 195)"/>
+    <ellipse cx="976" cy="201" rx="3" ry="6" transform="rotate(70 976 201)"/>
+    <ellipse cx="991" cy="184" rx="3" ry="6" transform="rotate(51 991 184)"/>
+  </g>
+</svg>

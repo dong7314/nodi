@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <g id="villa">
+      <path fill="#b0cddb" d="M0 0h84v69H0z"/>
+      <path fill="#fff9e9" d="M28 0h59v69H28z"/>
+      <path fill="#315688" d="M39 15h10v14H39zm25 0h10v14H64zM49 69V50a8 8 0 0 1 16 0v19zM9 15h8v14H9z"/>
+      <path fill="#f3c89c" d="M-2-5h90v6H-2z"/>
+    </g>
+    <g id="tree">
+      <path d="M0 9Q-16-6 1-88Q18-4 0 9" fill="#185752"/>
+      <path d="M0 1 1-84Q11-17 0 1" fill="#478962"/>
+    </g>
+    <g id="bird">
+      <path d="M-13 1Q-5 0 0 6Q3-1 11-4" stroke="#164e7b" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+  <path fill="#88cfdb" d="M0 0h1200v300H0z"/>
+  <circle cx="436" cy="111" r="49" fill="#fff3c4"/>
+  <path d="M0 79q72-3 78 2t97-12l105 10-38 6H0zm470 13q45-17 92-4t69 5l-60 5zm21 15h153l-47 6z" fill="#e6efe1"/>
+  <path d="M0 56 168 113 211 102 332 153 372 148 414 166H0zM584 172l68-29 65-7 161-46 127 60 195-39v83z" fill="#df9781"/>
+  <path d="M0 104 112 97 191 132 239 131 301 156 344 173H0ZM593 170l119-27 149 21 206-58 133 18v50z" fill="#b66c58"/>
+  <path d="M0 158h1200v142H0z" fill="#146ead"/>
+  <path d="M0 174h391l-181 6 98 10-110 4 69 4-46 12 61 6H140zM647 192l-82 11 168 4-132 15 275 59 324-38v-56z" fill="#1b9ebc"/>
+  <path fill="#63d6d0" d="M0 217l216-15 80 25 292 8 220 65H0z"/>
+  <path fill="#156b9a" d="M302 181h180l-92 6zm270 64-136 9 168-1zm-223-9-165 4 50 4zm86 32 133-6-64 10z"/>
+  <path stroke="#f8e6ce" stroke-width="2.3" d="M375 163h107m-64 6h96m-135 5h85m-48 6h29m-55 8h60m-45 5h84m-157 8h114m80 9h44m-401 16h78m168-7h103m45 24h58m-192 27h59m-159-6h50m8 24h106"/>
+  <use xlink:href="#bird" transform="translate(535 56)"/>
+  <use xlink:href="#bird" transform="translate(559 42) scale(0.62)"/>
+  <use xlink:href="#bird" transform="translate(581 60) scale(0.77)"/>
+  <path fill="#fdf4d7" d="M490 223q33-45 40-93v93zm45-57 19 57h-19z"/>
+  <path d="M484 227h79l-9 10h-57z" fill="#a13f22"/>
+  <path fill="#af5938" d="M0 98 79 112 111 148 180 167 199 192 236 213 266 253 337 270 394 300H0zm603 202 71-61 54-60 85-29 72-20 125-62 190-22v254z"/>
+  <path d="M0 124 94 134 136 189 189 205 208 238 257 265 322 300H0zm586 176 50-25 58-8 64-77 118 14 87-58 237-40v194z" fill="#743d3b"/>
+  <use xlink:href="#tree" transform="translate(76 163) scale(0.78)"/>
+  <use xlink:href="#tree" transform="translate(60 152) scale(1.1)"/>
+  <use xlink:href="#villa" transform="translate(-29 100)"/>
+  <use xlink:href="#villa" transform="translate(46 159) scale(0.77)"/>
+  <use xlink:href="#villa" transform="translate(103 185) scale(0.57)"/>
+  <use xlink:href="#tree" transform="translate(929 94)"/>
+  <use xlink:href="#tree" transform="translate(963 111) scale(0.65)"/>
+  <use xlink:href="#villa" transform="translate(970 61)"/>
+  <use xlink:href="#villa" transform="translate(1080 34) scale(1.2)"/>
+  <use xlink:href="#villa" transform="translate(1030 91) scale(1.25)"/>
+  <use xlink:href="#villa" transform="translate(898 117) scale(0.88)"/>
+  <use xlink:href="#villa" transform="translate(826 116) scale(1.2)"/>
+  <use xlink:href="#villa" transform="translate(737 132) scale(0.8)"/>
+  <path fill="#194b9b" d="M672 143v-17a48 48 0 1 1 96 0v17z"/>
+  <path fill="#1b8bcb" d="M700 141q0-46 20-63a48 48 0 0 1 48 48v15z"/>
+  <path d="M720 60v21m-8-12h16" stroke="#f8f3df" stroke-width="4"/>
+  <path fill="#aac7d5" d="M665 133h111v95H665z"/>
+  <path fill="#fff9e7" d="M707 133h69v95h-69zM662 130h116v7H662z"/>
+  <path fill="#23527e" d="M677 170v-10a7 7 0 1 1 14 0v10zm47-1v-10a7 7 0 1 1 14 0v10zm21 0v-10a7 7 0 1 1 14 0v10zm-18 59v-28a12 12 0 0 1 24 0v28z"/>
+  <use xlink:href="#tree" transform="translate(818 216) scale(1.45)"/>
+  <use xlink:href="#tree" transform="translate(837 213) scale(0.88)"/>
+  <use xlink:href="#villa" transform="translate(634 200) scale(0.72)"/>
+  <use xlink:href="#villa" transform="translate(689 222) scale(1.37)"/>
+  <use xlink:href="#villa" transform="translate(763 198) scale(1.08)"/>
+  <use xlink:href="#villa" transform="translate(845 193) scale(0.77)"/>
+  <use xlink:href="#villa" transform="translate(902 154) scale(1.44)"/>
+  <use xlink:href="#tree" transform="translate(1101 229) scale(1.4)"/>
+  <use xlink:href="#tree" transform="translate(1133 216) scale(1.15)"/>
+  <use xlink:href="#villa" transform="translate(1026 209) scale(1.65)"/>
+  <use xlink:href="#villa" transform="translate(1145 173) scale(1.25)"/>
+  <path fill="#174949" d="M0 240q12-53 55-25 73-17 114 37 42-13 66 13 45-14 68 35H0zm774 60q40-44 85-29 35-51 92-22 87-16 132 51z"/>
+  <path fill="#dc4650" d="M0 263q13-56 56-43 38 10 45 41 65-12 67 39H0zm937 37q20-49 43-35 27 5 44 35zm142-22q21-52 66-29 26-53 55-41v92h-121z"/>
+  <path d="M0 268q80-34 113 32H0zm1124 32q6-41 73-52l3 52z" fill="#f88874"/>
+</svg>

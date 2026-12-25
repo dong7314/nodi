@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <g id="air">
+      <path d="M-15 63l5 25h20l5-25z" stroke="#7c3922" stroke-width="2" fill="none"/>
+      <path d="M-11 86h22L8 101H-8Z" fill="#76371b"/>
+      <path d="M-14 65C-17 43-72 13-72-34A72 72 0 0 1 72-34C72 13 17 43 14 65Z"/>
+      <g fill="#fff0c5">
+        <path d="M-9 65C-15 29-51 14-51-40Q-51-108 0-106C-37-106-27-22-22-1L-5 65ZM9 65C15 29 51 14 51-40Q51-108 0-106C37-106 27-22 22-1L5 65Z"/>
+        <path d="M-71-24h142l-1 6H-70Z"/>
+      </g>
+      <path d="M9 65Q91-27 22-102 65-91 72-43T27 44L14 65Z" fill="#813b30" opacity=".29"/>
+      <path d="M-15 65h30" stroke="#7c3922" stroke-width="5"/>
+    </g>
+    <path id="puff" d="M0 0q19-11 43-17 29-51 72-32 41-43 86-21 27 11 37 45 35 2 61 25Z" fill="#fff4d6"/>
+  </defs>
+  <path fill="#edb6a0" d="M0 0h1200v300H0z"/>
+  <circle cx="879" cy="142" r="76" fill="#fff0ae"/>
+  <use xlink:href="#puff" transform="translate(42 121) scale(1.44)"/>
+  <use xlink:href="#puff" transform="translate(420 112) scale(0.77)"/>
+  <use xlink:href="#puff" transform="translate(983 81) scale(0.58)"/>
+  <use xlink:href="#puff" transform="translate(691 169) scale(1.08)"/>
+  <path d="M0 113q83 6 208 40t370 13 603-67l19-8v209H0Z" fill="#cd7767"/>
+  <path d="M0 192q191-68 390-3t404 17 406-86v180H0Z" fill="#96567c"/>
+  <path d="M0 190q170 30 465 48t385-13 350-72v147H0Z" fill="#734469"/>
+  <path d="M0 175C272 172 361 251 562 274T1200 214V300H0Z" fill="#352f52"/>
+  <path d="M0 208Q212 212 357 300H0ZM1200 245Q982 259 827 300H1200Z" fill="#232643"/>
+  <use xlink:href="#air" transform="translate(614 146) scale(.95)" fill="#c4452b"/>
+  <use xlink:href="#air" transform="translate(831 129) scale(0.51)" fill="#356678"/>
+  <use xlink:href="#air" transform="translate(346 118) scale(0.67)" fill="#cd6b2f"/>
+  <use xlink:href="#air" transform="translate(450 60) scale(0.24)" fill="#456a72"/>
+  <use xlink:href="#air" transform="translate(987 149) scale(0.33)" fill="#ae4c44"/>
+  <use xlink:href="#air" transform="translate(151 62) scale(0.41)" fill="#d4482c"/>
+  <path fill="#753552" d="M400 232q193-14 421-2t-91 18l61-4 10-3-127-2-70-6zm319 25 76-8 285-9-87 5-213 9-44 10zm-105-1 19-2 69-3-28 9z"/>
+  <path d="M52 98q13-6 21 4 6-8 16-7m165-24q11-4 18 5 6-9 14-9m421 23q11-2 16 6 8-7 18-6m-8-19q7 0 9 4 4-4 9-4m350 36q7-6 17 3 9-10 18-8" stroke="#553245" fill="none" stroke-width="2.4"/>
+</svg>

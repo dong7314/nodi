@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <clipPath id="disc">
+      <circle r="98"/>
+    </clipPath>
+    <path id="star" d="M0-11Q.5-1 8 0 1 1 0 11-.5 1-8 0-1-1 0-11" fill="#fff3c3"/>
+    <g id="planet">
+      <circle r="96" fill="#fbbea0"/>
+      <g clip-path="url(#disc)">
+        <path d="M-105-77Q-4-48 110-77V100H-105z" fill="#ffe3b2"/>
+        <path d="M-110-54Q-32-36 108-52V100H-110z" fill="#f9a778"/>
+        <path d="M-110-29Q-10-9 110-39V100H-110z" fill="#db5b54"/>
+        <path d="M-110-19Q-30 15 110-31V100H-110z" fill="#ea7956"/>
+        <path d="M-110-9Q-27 21 110-21V100H-110z" fill="#faba75"/>
+        <path d="M-103 10Q25 29 104-2V107H-103z" fill="#e04b52"/>
+        <path d="M-106 23Q10 45 103 4V99H-106z" fill="#9b3e60"/>
+        <path d="M-100 27Q30 53 107 4V112H-100z" fill="#be3b4f"/>
+        <path d="M-105 48Q1 67 106 33V105H-105z" fill="#722d4e"/>
+        <path d="M-56-84C28-112 91-6 33 50Q-13 97-78 52L-49 122 123 104V-116z" fill="#541d54" opacity=".33"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="#141e37" d="M0 0h1200v300H0z"/>
+  <path d="M0 140Q161 213 430 86T1093 0H812Q596 0 402 67T0 75ZM281 300Q419 220 730 222T1200 159V228Q1042 274 728 256T363 300Z" fill="#232e50"/>
+  <path fill="none" stroke="#fff2db" stroke-width="1.5" stroke-linecap="round" opacity=".7" d="M54 96h.1M827 102h.1M815 26h.1
+    M645 16h.1M832 299h.1M417 9h.1M1183 51h.1M429 47h.1M1055 265h.1M969 292h.1M1175 285h.1M1113 201h.1M890 33h.1M513 66h.1M578 21h.1
+    M921 290h.1M613 181h.1M1033 245h.1M959 59h.1M341 34h.1M447 18h.1M941 99h.1M857 71h.1M914 224h.1M63 288h.1M818 53h.1M426 115h.1
+    M165 162h.1M312 228h.1M232 219h.1M1193 123h.1M1022 70h.1M497 74h.1M495 278h.1M391 59h.1M1096 243h.1M951 193h.1M553 59h.1
+    M559 109h.1M802 6h.1M779 48h.1M843 185h.1M1154 157h.1M1086 55h.1M737 248h.1M1055 2h.1M730 253h.1M310 298h.1M312 7h.1M60 220h.1
+    M526 219h.1M548 255h.1M182 19h.1M743 130h.1M415 168h.1M761 83h.1M839 282h.1M902 196h.1M766 66h.1M262 11h.1M363 249h.1M618 203h.1
+    M723 72h.1M1033 183h.1M917 249h.1M785 249h.1M225 117h.1M164 75h.1M1106 14h.1M1103 239h.1M86 15h.1M361 192h.1M1015 226h.1
+    M241 289h.1M809 278h.1M897 91h.1M13 54h.1M209 271h.1M1185 105h.1M528 214h.1M690 181h.1M475 178h.1M887 45h.1M256 22h.1M332 68h.1
+    M823 128h.1M359 71h.1M744 48h.1M1174 62h.1M1152 298h.1M614 142h.1M849 288h.1M883 182h.1M254 293h.1M623 176h.1M431 223h.1
+    M447 78h.1M595 100h.1M523 50h.1M842 20h.1M958 221h.1M754 102h.1M95 110h.1M836 257h.1M970 97h.1M1123 205h.1M338 29h.1M842 213h.1
+    M696 220h.1M158 82h.1M639 267h.1M289 264h.1M346 47h.1M614 73h.1M178 212h.1M301 289h.1M731 220h.1M888 194h.1M572 115h.1M646 262h.1
+    M89 142h.1M295 95h.1M1199 193h.1M63 219h.1M822 284h.1M542 110h.1M337 284h.1M658 217h.1M812 203h.1M218 87h.1M248 171h.1M527 255h.1
+    M264 96h.1M221 122h.1M577 253h.1M258 17h.1M504 107h.1M574 63h.1M546 10h.1M122 90h.1M142 292h.1M1073 178h.1M1026 86h.1M1047 102h.1
+    M807 179h.1M488 222h.1M374 279h.1M1038 278h.1M441 113h.1M1180 14h.1M514 258h.1M485 138h.1M151 203h.1M902 53h.1M1192 159h.1
+    M876 167h.1M1085 13h.1M54 76h.1M998 8h.1M88 274h.1M813 115h.1M53 74h.1M1156 105h.1M942 128h.1M89 26h.1M553 216h.1M1067 264h.1
+    M109 116h.1M54 281h.1M74 139h.1M762 54h.1M391 292h.1M97 69h.1M828 120h.1M801 165h.1M953 50h.1M1122 249h.1M955 12h.1M658 165h.1
+    M920 256h.1M527 73h.1M367 140h.1M956 234h.1M12 264h.1M659 36h.1M146 96h.1M985 204h.1M812 23h.1M109 82h.1M737 176h.1M558 50h.1
+    M295 4h.1M388 298h.1M191 222h.1M86 145h.1M530 251h.1M1038 228h.1M649 238h.1M1177 163h.1M128 216h.1M110 123h.1M933 154h.1
+    M805 5h.1M852 149h.1M418 206h.1"/>
+  <use xlink:href="#star" transform="translate(130 97) scale(0.55)"/>
+  <use xlink:href="#star" transform="translate(1042 162) scale(1.35)"/>
+  <use xlink:href="#star" transform="translate(455 76) scale(0.55)"/>
+  <use xlink:href="#star" transform="translate(339 183) scale(1.25)"/>
+  <use xlink:href="#star" transform="translate(753 126) scale(1.05)"/>
+  <use xlink:href="#star" transform="translate(56 265) scale(1.15)"/>
+  <use xlink:href="#star" transform="translate(711 115) scale(0.55)"/>
+  <use xlink:href="#star" transform="translate(568 81) scale(0.95)"/>
+  <use xlink:href="#star" transform="translate(1152 90) scale(0.8500000000000001)"/>
+  <use xlink:href="#star" transform="translate(758 198) scale(1.15)"/>
+  <use xlink:href="#star" transform="translate(410 295) scale(0.8500000000000001)"/>
+  <use xlink:href="#star" transform="translate(1137 233) scale(0.8500000000000001)"/>
+  <use xlink:href="#star" transform="translate(438 44) scale(0.55)"/>
+  <use xlink:href="#star" transform="translate(1058 31) scale(1.35)"/>
+  <use xlink:href="#star" transform="translate(974 224) scale(1.05)"/>
+  <use xlink:href="#star" transform="translate(1014 28) scale(0.75)"/>
+  <use xlink:href="#star" transform="translate(863 179) scale(1.05)"/>
+  <use xlink:href="#star" transform="translate(243 265) scale(1.35)"/>
+  <use xlink:href="#star" transform="translate(376 159) scale(0.75)"/>
+  <use xlink:href="#star" transform="translate(21 274) scale(0.75)"/>
+  <use xlink:href="#star" transform="translate(379 216) scale(1.15)"/>
+  <use xlink:href="#star" transform="translate(733 75) scale(1.05)"/>
+  <use xlink:href="#star" transform="translate(624 193) scale(0.95)"/>
+  <use xlink:href="#star" transform="translate(970 129) scale(0.55)"/>
+  <g fill="none" stroke="#b2cdd5" opacity=".55" transform="translate(585 154) rotate(-15)">
+    <ellipse rx="530" ry="168"/>
+    <ellipse rx="416" ry="168"/>
+    <ellipse rx="295" ry="117"/>
+  </g>
+  <path d="M110 136 206 69l-86 67zm819 6 180-83-171 92zM197 292l135-78-124 79z" fill="#6cacc1"/>
+  <circle cx="935" cy="146" r="6" fill="#fbf6cb"/>
+  <circle cx="114" cy="135" r="4" fill="#fff1c7"/>
+  <circle cx="316" cy="93" r="41" fill="#3f8ba8"/>
+  <path fill="#245475" d="M311 52a41 41 0 1 0 44 52Q288 113 311 52"/>
+  <circle cx="880" cy="221" r="29" fill="#f7bb6c"/>
+  <path fill="#d55445" d="M880 192a29 29 0 1 1-28 36Q902 234 880 192"/>
+  <circle cx="808" cy="50" r="12" fill="#79d4c9"/>
+  <circle cx="420" cy="222" r="9" fill="#fa9b6b"/>
+  <g transform="translate(592 148) rotate(-19)">
+    <ellipse rx="211" ry="43" stroke-width="10" fill="none" stroke="#66b6bc"/>
+    <ellipse rx="225" ry="49" stroke-width="3" fill="none" stroke="#dbd7b7"/>
+    <use xlink:href="#planet"/>
+    <path d="M-211 0A211 43 0 0 0 211 0" stroke-width="10" fill="none" stroke="#66b6bc"/>
+    <path d="M-225 0A225 49 0 0 0 225 0" stroke-width="3" fill="none" stroke="#dbd7b7"/>
+  </g>
+  <use xlink:href="#star" transform="translate(508 105) scale(1.9)"/>
+  <use xlink:href="#star" transform="translate(655 188) scale(1.1)"/>
+  <circle cx="990" cy="90" r="12" fill="#fcdfbd"/>
+  <circle cx="998" cy="86" r="13" fill="#141e37"/>
+</svg>

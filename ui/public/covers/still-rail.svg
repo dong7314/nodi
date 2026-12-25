@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="play" width="1440" height="360" viewBox="0 0 1440 360">
+  <style>
+    @keyframes travel { from {transform:translateX(-315px)} to {transform:translateX(1635px)} }
+    @keyframes drift { to {transform:translateX(31px)} }
+    @media (prefers-reduced-motion:no-preference) {
+      :target .train {animation:travel linear 86s infinite -42s}
+      :target .cloud {animation:drift ease-in-out 31s infinite alternate}
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2=".2" y2="1">
+      <stop stop-color="#96bbc9"/><stop offset=".45" stop-color="#d1e2df"/><stop offset=".73" stop-color="#f4e9d0"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#d3dfd6"/><stop offset="1" stop-color="#77a7ac"/>
+    </linearGradient>
+    <linearGradient id="grass" x2=".4" y2="1">
+      <stop stop-color="#a8b27e"/><stop offset=".3" stop-color="#7b946f"/><stop offset="1" stop-color="#3b645a"/>
+    </linearGradient>
+    <pattern id="windows" width="13" height="12" patternUnits="userSpaceOnUse">
+      <rect width="10" height="7" y="2" rx=".8" fill="#62737a"/>
+      <path d="M0 2h9L4 9H0Z" fill="#819195"/>
+    </pattern>
+    <g id="car">
+      <rect width="117" height="4" x="3" y="14" rx="2" fill="#35454a"/>
+      <path d="M1 15V2Q1-1 5-1H117Q121-1 121 2V15Z" fill="#fff4da"/>
+      <rect width="120" height="4" x="1" y="11" fill="#b45e49"/>
+      <rect x="4" y="1" width="114" height="9" fill="url(#windows)"/>
+      <path d="M5 0h112M17-2h15m52 0h14" stroke="#607472" stroke-width="2"/>
+      <path d="M16 1v14m10 0V1m69 0v14m10 0V1" stroke="#736d60" stroke-width=".6"/>
+    </g>
+    <g id="pole" fill="none" stroke="#50635e">
+      <path d="M0 0v55" stroke-width="2"/><path d="M-4 8H16L0 16M-4 3h9"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v360H0z"/>
+  <g class="cloud" fill="#fff8e6" opacity=".72">
+    <path d="M-58 81Q26 59 105 74Q184 68 210 86L362 100Q216 95 164 90L97 88Z"/>
+    <path d="M1020 95Q1084 86 1100 76Q1148 79 1197 60Q1234 38 1282 56Q1316 61 1335 52Q1370 53 1480 22V61L1265 77Z"/>
+    <path d="M389 121L470 114Q519 107 593 116L657 120L495 118Z"/>
+  </g>
+  <path fill="#9db4bc" opacity=".65" d="M0 170L110 105L186 127L209 120L291 155L334 152L426 181L468 179L538 189L622 184L671 178L704 183L747 180L807 186L806 191L998 165L1080 155L1092 143L1178 142L1228 119L1257 125L1310 110L1384 115L1440 96V237H0Z"/>
+  <path fill="#74929d" opacity=".7" d="M0 101L112 131L125 145L141 146L180 160L221 162L280 181L339 186L376 182L466 203L561 210L675 222H0Z M1440 130L1245 162L1194 179L1144 178L1134 184L1064 194L900 216H1440Z"/>
+  <path fill="url(#lake)" d="M0 212H1440V296H0Z"/>
+  <path fill="#f7f6e8" d="M263 214H1191L660 217Z M627 222H910L749 224Z M496 235L746 234L603 236Z M924 230L1266 226L1072 230Z"/>
+  <path fill="#57777c" d="M0 153L66 165L135 190L205 199L245 205L283 210L342 220L286 222L11 221Z M1440 154Q1337 189 1295 187Q1259 195 1199 200L1131 210L1090 214H1440Z"/>
+  <path d="M0 201Q105 209 192 201T480 201T768 201T1056 201T1344 201T1632 201" fill="none" stroke="#51696a" stroke-width=".85" opacity=".7"/>
+  <g transform="translate(0 225)">
+    <g class="train" transform="translate(572 0)"><use href="#car"/><use href="#car" x="122"/></g>
+  </g>
+  <path fill="#455e57" d="M0 242H1440V252H0Z"/>
+  <path stroke="#bdd0b4" d="M0 245H1440"/>
+  <g transform="translate(0 192)"><use href="#pole" x="192"/><use href="#pole" x="480"/><use href="#pole" x="768"/><use href="#pole" x="1056"/><use href="#pole" x="1344"/></g>
+  <path fill="url(#grass)" d="M0 249L385 247L700 250L1440 246V360H0Z"/>
+  <path fill="#416356" d="M0 231L60 245L70 246L73 243L82 250L151 252L195 255Q301 278 603 304L947 360H0ZM1440 242L1313 270L1217 275L1160 283L1098 287L1069 295L767 360H1440Z"/>
+  <path fill="#34564f" d="M0 260Q209 277 365 360H0Z M1440 272Q1118 298 1057 360H1440Z"/>
+</svg>

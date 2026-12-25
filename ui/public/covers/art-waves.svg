@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <pattern id="scales" width="84" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 0H84V42H0Z" fill="#204474"/>
+      <g transform="translate(0 30)">
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-44 0a44 44 0 0 1 88 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-37 0a37 37 0 0 1 74 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-30 0a30 30 0 0 1 60 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-23 0a23 23 0 0 1 46 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-16 0a16 16 0 0 1 32 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-9 0a9 9 0 0 1 18 0"/>
+      </g>
+      <g transform="translate(84 30)">
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-44 0a44 44 0 0 1 88 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-37 0a37 37 0 0 1 74 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-30 0a30 30 0 0 1 60 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-23 0a23 23 0 0 1 46 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-16 0a16 16 0 0 1 32 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-9 0a9 9 0 0 1 18 0"/>
+      </g>
+      <g transform="translate(42 51)">
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-44 0a44 44 0 0 1 88 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-37 0a37 37 0 0 1 74 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-30 0a30 30 0 0 1 60 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-23 0a23 23 0 0 1 46 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-16 0a16 16 0 0 1 32 0"/>
+        <path fill="#254e77" stroke="#a2c7c4" stroke-width="2" d="M-9 0a9 9 0 0 1 18 0"/>
+      </g>
+    </pattern>
+    <g id="crest">
+      <path d="M-415 290Q-240 269-156 125T33-12Q89 11 69 77C51 22 16 42-9 90Q-101 241 174 278L-195 337Z" fill="#164375"/>
+      <path d="M-335 279Q-201 246-125 126T49 9C-54-23-118 124-136 150Q-218 273-335 279" fill="#39839d"/>
+      <path d="M-252 268Q-147 238-88 126T37 31Q-67 50-98 184T-183 262Z" fill="#6eb0bf"/>
+      <path d="M-181 296Q-77 253-56 134T59 43Q-27 36-42 160T-116 296Z" fill="#1a3054"/>
+      <path d="M-159 130Q-113 8-51-16C18-54 105-9 92 48Q72 17 73 91C48 31 20 36 25 64C8 58-12 72-9 90L-14 58-37 68-24 39Q-42 12-74 60Q-88 40-114 115L-128 93Z" fill="#fff6db"/>
+      <path d="M-129 119q20-23 33 10-12-16-26 7zm57-138q24-34 44-22-27-2-28 16zM45-31q45-2 74 40Q89-14 57-17Z" fill="#fff9e5"/>
+      <g fill="#fffdf1">
+        <circle cx="108" cy="53" r="6"/>
+        <circle cx="66" cy="119" r="3"/>
+        <circle cx="41" cy="85" r="7"/>
+        <circle cx="-104" cy="6" r="9"/>
+        <circle cx="-128" cy="-6" r="4"/>
+        <circle cx="-98" cy="28" r="5"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="#edddba" d="M0 0h1200v300H0z"/>
+  <circle cx="712" cy="130" r="97" fill="#dd694e"/>
+  <path d="M0 155Q291 92 615 172T1200 149V300H0Z" fill="url(#scales)"/>
+  <use xlink:href="#crest" transform="translate(401 89) scale(1.31)"/>
+  <use xlink:href="#crest" transform="translate(1104 104) scale(1.26)"/>
+  <use xlink:href="#crest" transform="translate(681 221) scale(0.99)"/>
+  <use xlink:href="#crest" transform="translate(95 199) scale(0.9)"/>
+  <path d="M0 225Q194 235 348 262T600 253 905 242 1200 266V300H0Z" fill="#102d50"/>
+  <path d="M0 249Q191 242 362 277T662 260 969 279 1200 267V300H0Z" fill="#518ba4"/>
+  <path d="M0 280Q265 229 364 300Z M464 300Q542 256 755 279T1200 262V300Z" fill="#e9e4ca"/>
+</svg>
