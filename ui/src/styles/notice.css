@@ -1,0 +1,119 @@
+/* Anchor to the editor or preview, independent of the sidebar and scroll. */
+.notice-area {
+  position: absolute;
+  z-index: 85;
+  inset-inline: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  container: notices / inline-size;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* The footer already includes the safe area. Leave a permanent lane for
+   its tooltips, even when the cursor is between buttons. */
+.editor-scroll-area:has(+ .desk-footer) > .notice-area {
+  bottom: 44px;
+}
+
+@media (max-width: 600px) {
+  .notice-area { inset-inline: var(--nd-space-4); }
+}
+
+/* The mobile navigation drawer makes the main area inert. */
+.desk > .notice-area { position: fixed; }
+
+/* Keep the snackbar dismissible when a short viewport or long notice
+   exceeds the space reserved below the share popover. */
+:root[data-theme] .desk:has(> .sharing-panel) .main-area:has(.notice-area .toast) {
+  isolation: auto;
+  & .editor-scroll-area > .notice-area { z-index: 441; }
+}
+.block-comment-composer {
+  position: relative;
+  & > .notice-area {
+    inset-inline: var(--nd-space-4);
+    bottom: calc(100% + var(--nd-space-2));
+  }
+}
+
+.desk:has(> .template-dock) .editor-scroll-area > .notice-area {
+  bottom: 80px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-4);
+  min-width: min(200px, 100%);
+  max-width: min(100%, 420px);
+  padding: 8px 10px 8px 18px;
+  border-radius: 10px;
+  color: var(--nd-bg);
+  background: var(--nd-ink);
+  box-shadow: var(--nd-shadow);
+  font: var(--nd-medium) 14px / 20px var(--nodi-font-family);
+  letter-spacing: -.01em;
+  animation: notice-in .16s ease-out both;
+}
+
+@container notices (min-width: 480px) {
+  .toast { margin-inline-start: auto; }
+}
+
+/* Leave room for the centered pickers. In a narrow editor the open
+   menu takes precedence until it closes. */
+@container notices (min-width: 680px) {
+  .editor-scroll-area:has(+ .desk-footer) .toast { max-width: min(420px, 50% - 128px); }
+}
+@container notices (width < 680px) {
+  .main-area:has(.desk-footer [aria-expanded="true"]) .toast {
+    visibility: hidden;
+  }
+}
+
+.toast > span {
+  flex: 1;
+  min-width: 0;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.toast button {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: color-mix(in srgb, var(--nd-bg) 72%, transparent);
+  background: transparent;
+}
+.toast button:is(:hover, :focus-visible) {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.toast button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.toast.is-leaving { animation: notice-out .14s ease-in both; }
+.toast.is-leaving button { pointer-events: none; }
+
+@media (any-hover: none) {
+  .toast { padding: 6px 8px 6px 18px; }
+  .toast button { width: 36px; height: 36px; }
+}
+
+@keyframes notice-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes notice-out {
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast, .toast.is-leaving { animation: none; }
+  .toast.is-leaving { opacity: 0; }
+}

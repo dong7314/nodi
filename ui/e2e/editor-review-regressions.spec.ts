@@ -329,11 +329,17 @@ test("a user found outside the initial directory can be invited and managed", as
   await page.goto("/?page=page-1");
   await expect(documentEditor(page)).toHaveText("PAGE ONE ORIGINAL");
   await page.getByRole("button", { name: "공유", exact: true }).click();
-  await page.getByRole("textbox", { name: "Nodi 회원 검색" }).fill("새회원");
+  await page.getByRole("combobox", { name: "Nodi 회원 검색" }).fill("새회원");
   await page.getByRole("option", { name: /새회원/ }).click();
+  expect(shared).toBe(false);
+  await page.getByRole("button", { name: "초대하기", exact: true }).click();
   await expect.poll(() => shared).toBe(true);
-  await expect(page.getByRole("combobox", { name: "새회원 공유 권한" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "새회원 공유 해제" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Nodi 회원 검색" })).toBeFocused();
+  const permission = page.getByRole("button", { name: "새회원 공유 권한" });
+  await expect(permission).toHaveText("편집 가능");
+  await expect(page.getByRole("button", { name: "새회원 공유 해제" })).toBeEnabled();
+  await expect(page.locator(".editor-scroll-area > .notice-area .toast")).toContainText("새회원님에게");
+  await expect(page.getByRole("dialog", { name: "페이지 공유" }).locator(".toast")).toHaveCount(0);
   expect(server.failures).toEqual([]);
 });
 

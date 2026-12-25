@@ -1,0 +1,88 @@
+.editor-side-menu {
+  --handle-size: 24px;
+  /* 7px of selection padding and 4px of clear space. Keep the gap
+     inside the hover target so the pointer can cross it without a flicker. */
+  --handle-gap: 11px;
+}
+
+.editor-side-menu .bn-side-menu {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  padding-inline-end: var(--handle-gap);
+
+  /* BlockNote estimates 108px for the first heading level. Its media and
+     table defaults still apply to blocks without an inline text line. */
+  &[data-block-type="heading"][data-level] { height: var(--handle-size); }
+
+  & > button.bn-button {
+    width: var(--handle-size);
+    min-width: var(--handle-size);
+    height: var(--handle-size);
+    min-height: var(--handle-size);
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--nd-muted);
+    transition: background-color .12s, color .12s;
+
+    &:is(:hover, :focus-visible, [aria-expanded=true]) {
+      color: var(--nd-ink);
+      background: var(--nd-hover);
+    }
+
+    /* BlockNote binds the add action to its SVG. Keep the whole button
+       clickable while sizing the artwork independently. */
+    & svg {
+      box-sizing: border-box;
+      width: var(--handle-size);
+      height: var(--handle-size);
+      padding: calc((var(--handle-size) - 18px) / 2);
+      color: inherit;
+    }
+  }
+}
+
+.page-preview-drawer .editor-side-menu {
+  --handle-size: 20px;
+}
+
+/* BlockNote picks the closest editor by its root group's bounding box.
+   While the modal drawer covers the main editor, keep its blocks in place
+   but remove that competing box from hover and drag hit testing. */
+.main-area:has(~ .page-preview-layer) .bn-editor > .bn-block-group {
+  display: contents;
+}
+
+@media (max-width: 850px) {
+  .editor-side-menu { --handle-size: 20px; }
+}
+
+/* The compact menu needs 51px plus a little clearance at the edge. */
+@media (any-hover: hover) and (min-width: 651px) and (max-width: 850px) {
+  .editor-stage .note-page {
+    --gutter-shift: 10px;
+    margin-inline-start: calc(46px + var(--gutter-shift));
+  }
+}
+/* Reserve the gutter only where a hover menu is available. The drawer's
+   leftmost 12px are also used by its resize handle. */
+@media (any-hover: hover) and (min-width: 701px) {
+  .page-preview-drawer .page-preview-content {
+    width: min(560px, calc(100% - 100px));
+    margin-inline-start: max(68px, calc(50% - 280px));
+  }
+}
+@media (any-hover: hover) and (max-width: 700px) {
+  .page-preview-drawer .page-preview-content { padding-inline-start: 36px; }
+}
+@media (any-hover: hover) and (max-width: 650px) {
+  .editor-stage .note-page {
+    --gutter-shift: 18px;
+    padding-inline-start: calc(2 * var(--gutter-shift));
+  }
+}
+@media (any-hover: none) {
+  .editor-side-menu .bn-side-menu { display: none; }
+}
