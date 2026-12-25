@@ -102,7 +102,7 @@ for (const mode of ["login", "signup"] as const) {
     let dialog = await openLogin(page);
     if (mode === "signup") {
       await dialog.getByRole("tab", { name: "회원가입", exact: true }).click();
-      dialog = page.getByRole("dialog", { name: "로컬 계정 만들기" });
+      dialog = page.getByRole("dialog", { name: "Nodi 회원가입" });
       await dialog.getByPlaceholder("Nodi에서 사용할 이름").fill("테스트");
       await dialog.getByPlaceholder("8자 이상").fill("test-password");
       await dialog.getByPlaceholder("비밀번호를 다시 입력").fill("test-password");

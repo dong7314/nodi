@@ -1,21 +1,15 @@
+import { CheckCircle2, Eye, EyeOff, KeyRound } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  HardDrive,
-  KeyRound,
-  LogIn,
-  UserPlus,
-  X,
-} from "lucide-react";
 import {
   loginLocalAccount,
   readLastLocalAuthEmail,
   registerLocalAccount,
   type LocalAuthUser,
 } from "./account-store";
+import { Button } from "./components/ui/button";
+import { DialogCloseButton } from "./components/ui/dialog-close-button";
+import { Input } from "./components/ui/input";
 
 export type AuthDialogMode = "login" | "signup";
 
@@ -52,20 +46,19 @@ export function AuthDialog({
     message: string;
   } | null>(null);
 
-  const title = mode === "login" ? "Nodi에 로그인" : "로컬 계정 만들기";
-  const description = mode === "login"
-    ? "로그인하면 공유, 댓글, 검색과 워크스페이스\n설정을 모두 사용할 수 있어요."
-    : "이 기기에 계정을 만들고 관리자 승인 후\nNodi의 전체 기능을 사용하세요.";
-  const formValid = useMemo(() => (
-    mode === "login"
-      ? Boolean(email.trim() && password.length >= 8)
-      : Boolean(
-          name.trim().length >= 2
-          && email.trim()
-          && password.length >= 8
-          && password === passwordConfirmation,
-        )
-  ), [email, mode, name, password, passwordConfirmation]);
+  const title = mode === "login" ? "Nodi에 로그인" : "Nodi 회원가입";
+  const formValid = useMemo(
+    () =>
+      mode === "login"
+        ? Boolean(email.trim() && password.length >= 8)
+        : Boolean(
+            name.trim().length >= 2 &&
+              email.trim() &&
+              password.length >= 8 &&
+              password === passwordConfirmation,
+          ),
+    [email, mode, name, password, passwordConfirmation],
+  );
 
   const closeWithAnimation = useCallback(() => {
     if (closingRef.current || submittingRef.current) return;
@@ -90,15 +83,17 @@ export function AuthDialog({
     let awaitingReload = false;
     try {
       const prepare = () => {
-        if (!mountedRef.current) throw new Error("인증 창이 닫혔어요. 다시 시도해 주세요.");
+        if (!mountedRef.current)
+          throw new Error("인증 창이 닫혔어요. 다시 시도해 주세요.");
         onPrepareAuthentication();
       };
       // Check before sending credentials and again before replacing the guest
       // cache: an attachment may have completed while the request was pending.
       prepare();
-      const result = mode === "login"
-        ? await loginLocalAccount(email, password, prepare)
-        : await registerLocalAccount({ name, email, password }, prepare);
+      const result =
+        mode === "login"
+          ? await loginLocalAccount(email, password, prepare)
+          : await registerLocalAccount({ name, email, password }, prepare);
       if (!mountedRef.current) return;
       if (!result.ok) {
         setFeedback({ kind: "error", message: result.message });
@@ -107,7 +102,10 @@ export function AuthDialog({
       if (result.user) {
         awaitingReload = true;
         setFeedback({ kind: "success", message: result.message });
-        successTimerRef.current = window.setTimeout(() => onAuthenticated(result.user!), 240);
+        successTimerRef.current = window.setTimeout(
+          () => onAuthenticated(result.user!),
+          240,
+        );
         return;
       }
       setFeedback({ kind: "success", message: result.message });
@@ -115,7 +113,13 @@ export function AuthDialog({
       setPassword("");
       setPasswordConfirmation("");
     } catch (error) {
-      setFeedback({ kind: "error", message: error instanceof Error ? error.message : "로그인을 준비하지 못했어요. 다시 시도해 주세요." });
+      setFeedback({
+        kind: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "요청을 처리하지 못했어요. 다시 시도해 주세요.",
+      });
     } finally {
       if (!awaitingReload) {
         submittingRef.current = false;
@@ -129,8 +133,10 @@ export function AuthDialog({
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
-      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
-      if (successTimerRef.current !== null) window.clearTimeout(successTimerRef.current);
+      if (closeTimerRef.current !== null)
+        window.clearTimeout(closeTimerRef.current);
+      if (successTimerRef.current !== null)
+        window.clearTimeout(successTimerRef.current);
     };
   }, []);
 
@@ -143,7 +149,10 @@ export function AuthDialog({
   }, [closeWithAnimation]);
 
   return createPortal(
-    <div className={`auth-layer ${isClosing ? "is-closing" : ""}`} role="presentation">
+    <div
+      className={`auth-layer ${isClosing ? "is-closing" : ""}`}
+      role="presentation"
+    >
       <button
         type="button"
         className="auth-backdrop"
@@ -157,15 +166,14 @@ export function AuthDialog({
         aria-modal="true"
         aria-labelledby="auth-dialog-title"
       >
-        <button type="button" className="auth-close" aria-label="인증 창 닫기" disabled={submitting} onClick={closeWithAnimation}>
-          <X size={17} />
-        </button>
-
         <header className="auth-heading">
-          <span className="auth-brand-mark">N</span>
-          <span className="auth-eyebrow">{mode === "login" ? "다시 만나서 반가워요" : "나만의 생각 공간"}</span>
+          <img className="auth-brand-mark" src="/favicon.svg" alt="" />
           <h1 id="auth-dialog-title">{title}</h1>
-          <p>{description}</p>
+          <DialogCloseButton
+            label="인증 창 닫기"
+            disabled={submitting}
+            onClick={closeWithAnimation}
+          />
         </header>
 
         <div className="auth-tabs" role="tablist" aria-label="인증 방식">
@@ -201,7 +209,8 @@ export function AuthDialog({
           {mode === "signup" && (
             <label>
               <span>이름</span>
-              <input
+              <Input
+                appearance="inline"
                 autoFocus
                 value={name}
                 disabled={submitting}
@@ -214,7 +223,8 @@ export function AuthDialog({
           )}
           <label>
             <span>이메일</span>
-            <input
+            <Input
+              appearance="inline"
               autoFocus={mode === "login"}
               type="email"
               value={email}
@@ -227,16 +237,20 @@ export function AuthDialog({
           <label>
             <span>비밀번호</span>
             <span className="auth-password-field">
-              <input
+              <Input
+                appearance="inline"
                 type={showPassword ? "text" : "password"}
                 value={password}
                 disabled={submitting}
-                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
                 placeholder="8자 이상"
                 onChange={(event) => setPassword(event.target.value)}
               />
               <button
                 type="button"
+                className="dialog-icon"
                 aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
                 aria-pressed={showPassword}
                 onClick={() => setShowPassword((visible) => !visible)}
@@ -248,40 +262,50 @@ export function AuthDialog({
           {mode === "signup" && (
             <label>
               <span>비밀번호 확인</span>
-              <input
+              <Input
+                appearance="inline"
                 type={showPassword ? "text" : "password"}
                 value={passwordConfirmation}
                 disabled={submitting}
                 autoComplete="new-password"
                 placeholder="비밀번호를 다시 입력"
-                onChange={(event) => setPasswordConfirmation(event.target.value)}
+                onChange={(event) =>
+                  setPasswordConfirmation(event.target.value)
+                }
               />
             </label>
           )}
 
           {feedback && (
             <div className={`auth-feedback is-${feedback.kind}`} role="status">
-              {feedback.kind === "success" ? <CheckCircle2 size={15} /> : <KeyRound size={15} />}
+              {feedback.kind === "success" ? (
+                <CheckCircle2 size={15} />
+              ) : (
+                <KeyRound size={15} />
+              )}
               <span>{feedback.message}</span>
             </div>
           )}
 
-          <button type="submit" className="auth-submit" disabled={!formValid || submitting}>
-            {mode === "login" ? <LogIn size={16} /> : <UserPlus size={16} />}
-            <span>{submitting ? "확인 중…" : mode === "login" ? "로그인" : "회원가입 요청"}</span>
-          </button>
+          <Button
+            type="submit"
+            variant="primary"
+            className="auth-submit dialog-action"
+            disabled={!formValid || submitting}
+          >
+            {submitting
+              ? "확인 중…"
+              : mode === "login"
+                ? "로그인"
+                : "회원가입 요청"}
+          </Button>
         </form>
 
-        {mode === "login" && (
-          <div className="auth-local-note">
-            <span><HardDrive size={15} /></span>
-            <div>
-              <strong>로그인하지 않아도 메모할 수 있어요.</strong>
-              <small>게스트 메모는 이 브라우저의 localStorage에만 보관됩니다.</small>
-            </div>
-          </div>
-        )}
-
+        <p className="auth-local-note">
+          {mode === "login"
+            ? "로그인 없이 쓴 메모는 이 브라우저에만 저장돼요."
+            : "관리자가 가입을 승인하면 로그인할 수 있어요."}
+        </p>
       </section>
     </div>,
     document.body,

@@ -10,6 +10,21 @@ async function fillPasswordSettings(page: Page, password: string) {
   await page.getByPlaceholder("새 비밀번호 다시 입력", { exact: true }).fill(password);
 }
 
+test("password settings explain session logout and request a missing current password", async ({ page }) => {
+  const server = await mockWorkspace(page);
+  let writes = 0;
+  await page.route("**/api/auth/change-password", async (route) => { writes++; await route.fulfill({ status: 204 }); });
+  await page.goto("/?page=page-1");
+  await fillPasswordSettings(page, "new-password");
+  const settings = page.getByRole("dialog", { name: "설정", exact: true });
+  await expect(settings).toContainText("모든 기기에서 로그아웃돼요");
+  await settings.getByPlaceholder("현재 비밀번호", { exact: true }).clear();
+  await settings.getByRole("button", { name: "비밀번호 변경" }).click();
+  await expect(settings.getByRole("status")).toHaveText("현재 비밀번호를 입력해 주세요.");
+  expect(writes).toBe(0);
+  expect(server.failures).toEqual([]);
+});
+
 test("password settings reject passwords exceeding 72 UTF-8 bytes before sending", async ({ page }) => {
   const server = await mockWorkspace(page);
   let writes = 0;

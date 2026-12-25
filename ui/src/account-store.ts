@@ -46,7 +46,7 @@ function beginAuthTransition() {
 }
 
 function staleAuthResult(): LocalLoginResult {
-  return { ok: false, message: "인증 상태가 변경되었습니다. 다시 시도해 주세요." };
+  return { ok: false, message: "로그인 상태가 바뀌었어요. 다시 시도해 주세요." };
 }
 
 export type RegistrationRequestStatus = "pending" | "approved" | "rejected";
@@ -192,9 +192,9 @@ export async function loginLocalAccount(email: string, password: string, beforeS
     const { user } = await authApi.login(normalizeEmail(email), password);
     if (!isCurrentAuthState(requestState)) return staleAuthResult();
     beforeSessionCommit?.();
-    return { ok: true, message: "로그인했습니다.", user: cacheServerSession(user, true) };
+    return { ok: true, message: "로그인했어요.", user: cacheServerSession(user, true) };
   } catch (error) {
-    return { ok: false, message: apiMessage(error, "이메일 또는 비밀번호가 일치하지 않습니다.") };
+    return { ok: false, message: apiMessage(error, "로그인하지 못했어요. 다시 시도해 주세요.") };
   }
 }
 
@@ -233,12 +233,12 @@ export async function registerLocalAccount({
       ok: true,
       status: result.status,
       message: result.status === "approved"
-        ? "계정이 생성되었습니다."
-        : "회원가입 요청을 보냈습니다. 관리자 승인 후 로그인할 수 있습니다.",
+        ? "계정을 만들었어요."
+        : "가입을 요청했어요. 관리자가 승인하면 로그인할 수 있어요.",
       user,
     };
   } catch (error) {
-    return { ok: false, message: apiMessage(error, "회원가입 요청을 처리하지 못했습니다.") };
+    return { ok: false, message: apiMessage(error, "가입을 요청하지 못했어요. 다시 시도해 주세요.") };
   }
 }
 
@@ -295,7 +295,7 @@ export async function updateLocalAccountProfile({
     cacheServerSession(user, false);
     return { ok: true, user };
   } catch (error) {
-    return { ok: false, message: apiMessage(error, "프로필을 변경하지 못했습니다.") };
+    return { ok: false, message: apiMessage(error, "프로필을 변경하지 못했어요.") };
   }
 }
 
@@ -307,9 +307,9 @@ export async function changeLocalPassword(currentPassword: string, nextPassword:
     if (!isCurrentAuthState(requestState)) return staleAuthResult();
     window.localStorage.setItem(LOCAL_AUTH_SIGNED_OUT_STORAGE_KEY, "true");
     clearCachedSession();
-    return { ok: true, message: "비밀번호를 변경했습니다. 다시 로그인해 주세요." };
+    return { ok: true, message: "비밀번호를 변경했어요. 다시 로그인해 주세요." };
   } catch (error) {
-    return { ok: false, message: apiMessage(error, "비밀번호를 변경하지 못했습니다.") };
+    return { ok: false, message: apiMessage(error, "비밀번호를 변경하지 못했어요.") };
   }
 }
 
