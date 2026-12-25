@@ -48,7 +48,7 @@ test("copy and cut wait for the first table GET without caching its placeholder"
   const preview = await openSourcePreview(page); await pending;
   for (const action of ["copy", "cut"] as const) {
     await clipboard(page, preview.locator(".bn-editor"), action);
-    await expect(page.getByText(notReady, { exact: true })).toBeVisible();
+    await expect(preview.getByText(notReady, { exact: true })).toBeVisible();
     await expect(preview.locator(".inline-database")).toHaveCount(1);
     expect(JSON.stringify(server.pages["page-1"].blocks)).toContain("audit-db");
     expect(await page.evaluate(() => localStorage.getItem("nodi:database:audit-db"))).toBeNull();
@@ -71,7 +71,7 @@ test("a failed first GET cannot turn a preview cut into an empty table", async (
   await expect(page.getByText("표 조회 실패", { exact: true })).toBeVisible();
   for (const action of ["copy", "cut"] as const) {
     await clipboard(page, preview.locator(".bn-editor"), action);
-    await expect(page.getByText(notReady, { exact: true })).toBeVisible();
+    await expect(preview.getByText(notReady, { exact: true })).toBeVisible();
     await expect(preview.locator(".inline-database")).toHaveCount(1);
   }
   expect(JSON.stringify(server.pages["page-1"].blocks)).toContain("audit-db");

@@ -1,5 +1,5 @@
 import type { PartialBlock } from "@blocknote/core";
-import type { DatabaseState } from "./InlineDatabase";
+import type {DatabaseState} from "./features/database/database-model";
 import { makeId } from "./types";
 import { cacheDatabaseSnapshot, DATABASE_NOT_READY_MESSAGE, isDatabaseState, readDatabaseSnapshot } from "./database-cache";
 

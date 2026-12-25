@@ -1,0 +1,8 @@
+:root[data-theme] .db-choice-menu {
+  transform-origin: var(--radix-popover-content-transform-origin);
+  &[data-state="closed"] { pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-state="open"] { animation: database-popover-in .16s cubic-bezier(.22,1,.36,1) both; }
+    &[data-state="closed"] { animation: database-popover-out .12s ease-in both; }
+  }
+}

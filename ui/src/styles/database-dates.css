@@ -1,0 +1,492 @@
+/* Calendar and timeline share a single date toolbar inside the editor. */
+:root[data-theme] .inline-database {
+  & :is(.timeline-view, .database-calendar) {
+    color: var(--nd-ink);
+    font-size: var(--nd-ui);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    & button {
+      font-family: inherit;
+      transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+      &:focus-visible { outline: 2px solid var(--nd-accent); outline-offset: -2px; }
+    }
+  }
+  & .db-date-controls {
+    & > div { display: flex; align-items: center; gap: 6px; }
+    & .db-date-heading { gap: 12px; }
+    & strong {
+      color: var(--nd-ink);
+      font-size: 15px;
+      letter-spacing: -.02em;
+      font-weight: var(--nd-semibold);
+      white-space: nowrap;
+    }
+    & button {
+      display: inline-flex;
+      box-sizing: border-box;
+      border: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--nd-muted);
+      font-size: var(--nd-ui);
+      font-weight: var(--nd-regular);
+      padding: 0 8px;
+      &:hover:not(:disabled), &[data-state="open"] {
+        background: var(--nd-hover);
+        color: var(--nd-ink);
+      }
+      &:disabled { opacity: .65; }
+    }
+    & .db-date-short { display: none; }
+    & .db-date-navigation {
+      flex:none;
+      display:flex;
+      align-items:center;
+      border:1px solid var(--nd-line);
+      border-radius:7px;
+      & button {min-width:31px;height:30px;padding:0 6px;}
+      & button:first-child { border-radius: 6px 0 0 6px; }
+      & button:last-child { border-radius: 0 6px 6px 0; }
+      & .db-date-today {
+        padding:0 10px;
+        color:var(--nd-text);
+        font-weight:var(--nd-medium);
+        border-radius:0;
+        border-inline:1px solid var(--nd-line);
+      }
+    }
+    & .db-date-options { margin-left: auto; flex-wrap: wrap; justify-content: end; &:empty { display:none; } }
+    & .db-month-jump { color: var(--nd-accent); }
+    & .db-toggle-titles[aria-pressed="true"] { color: var(--nd-accent); background: var(--nd-tint); }
+    & .ui-select {
+      width: auto;
+      height: 32px;
+      border: 1px solid var(--nd-line);
+      min-width: 64px;
+      max-width: min(160px, 45cqi);
+      justify-content: space-between;
+      color: var(--nd-text);
+      & > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
+  }
+  & .timeline-empty-state {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    padding: 24px 8px;
+    border-color: var(--nd-line);
+    & strong { color: var(--nd-muted); font-size: var(--nd-ui); font-weight: var(--nd-medium); }
+    & form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      & input, & button {
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 6px;
+        font-size: var(--nd-ui);
+        font-weight: var(--nd-regular);
+      }
+      & input {
+        width: 132px;
+        background: var(--nd-bg);
+        color: var(--nd-ink);
+        border: 1px solid var(--nd-border);
+        &:focus { outline: none; border-color: var(--nd-accent); }
+      }
+      & button {
+        color: var(--nd-accent);
+        background: var(--nd-tint);
+        &:hover { background: color-mix(in srgb,var(--nd-accent) 10%,var(--nd-tint)); }
+      }
+    }
+  }
+}
+/* Use the same status tones as the table and board, even for small calendar markers. */
+:root[data-theme] .inline-database :is(.database-calendar,.timeline-view) .db-schedule {
+  color: color-mix(in srgb, var(--tone) 44%, var(--nd-ink));
+  background-color: color-mix(in srgb, var(--tone) 17%, var(--nd-bg));
+}
+:root[data-theme="dark"] .inline-database :is(.database-calendar,.timeline-view) .db-schedule {
+  color: color-mix(in srgb, var(--tone) 28%, var(--nd-ink));
+  background-color: color-mix(in srgb, var(--tone) 29%, var(--nd-bg));
+}
+/* Date ranges cross columns without duplicating the event label in every day. */
+:root[data-theme] .inline-database .database-calendar {
+  & .db-month-grid {
+    border: 1px solid var(--nd-line);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+    &[data-dragging="true"] { cursor: grabbing; }
+  }
+  & .db-month-weekdays, & .db-month-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    & > :first-child { color: var(--nd-danger); }
+  }
+  & .db-month-weekdays {
+    text-align: center;
+    font-size: var(--nd-caption);
+    font-weight: var(--nd-medium);
+    color: var(--nd-muted);
+    line-height: 34px;
+    background: var(--nd-soft);
+  }
+  & .db-month-week {
+    border-top: 1px solid var(--nd-line);
+    grid-template-rows: 34px repeat(2, 25px) 5px;
+  }
+  & .db-month-cell {
+    grid-row: 1 / -1;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 4px 5px;
+    color: var(--nd-text);
+    transition: background-color .15s ease;
+    &:not(:first-child) { border-left: 1px solid var(--nd-line); }
+    &:is(:hover,:focus-within), &[data-outside="true"] { background: color-mix(in srgb, var(--nd-soft) 72%, var(--nd-bg)); }
+    &[data-outside="true"] { color: color-mix(in srgb, var(--nd-muted) 75%, var(--nd-bg)); }
+    &:has([aria-current=date]) { background: color-mix(in srgb,var(--nd-tint) 42%,var(--nd-bg)); }
+    &:is(:hover,:focus-within) .db-month-add { opacity: 1; }
+    &[data-target="true"] { background: var(--nd-tint); }
+    & button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: var(--nd-ui);
+      min-width: 24px;
+      height: 24px;
+      &:disabled { opacity: 1; cursor: default; }
+    }
+    & .db-month-day {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 1px;
+      font-weight: var(--nd-medium);
+      border-radius: 5px;
+      & > span {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        flex: none;
+        height: 24px;
+        border-radius: 50%;
+      }
+      & > i { display: none; }
+      & small { color: var(--nd-muted); font-size: 11px; max-width: 3.5em; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+      &:is(:hover:not(:disabled), [data-state="open"]) > span { background: var(--nd-hover); }
+      &[aria-current="date"] > span { background: var(--nd-accent); color: var(--nd-on-accent); }
+    }
+    & .db-month-add {
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      color: var(--nd-muted);
+      opacity: 0;
+      transition: opacity .15s, background-color .15s;
+      &:hover { background: var(--nd-hover); color: var(--nd-ink); }
+    }
+  }
+  & .database-calendar-event {
+    min-width: 0;
+    position: relative;
+    margin: 1px 4px;
+    text-align: left;
+    padding: 0 6px;
+    border-radius: 4px;
+    border: 0;
+    font-weight: var(--nd-medium);
+    font-size: var(--nd-caption);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+    &[data-before="true"] { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    &[data-after="true"] { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    &:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent); }
+  }
+}
+
+:root[data-theme] .db-calendar-popover {
+  z-index: 160;
+  display: grid;
+  width: min(246px, calc(100vw - 24px));
+  max-height: min(300px, var(--radix-popover-content-available-height));
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--nd-line);
+  background: var(--nd-bg);
+  color: var(--nd-ink);
+  border-radius: 8px;
+  box-shadow: var(--nd-shadow);
+  transform-origin: var(--radix-popover-content-transform-origin);
+  &[data-state="open"] { animation: database-popover-in .16s cubic-bezier(.22,1,.36,1) both; }
+  &[data-state="closed"] { pointer-events: none; animation: database-popover-out .12s ease-in both; }
+  & strong { padding: 6px 8px; font-size: var(--nd-ui); font-weight: var(--nd-semibold); }
+  & button {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 8px;
+    min-height: 32px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--nd-text);
+    text-align: left;
+    font-size: var(--nd-ui);
+    & i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--tone); }
+    & span { overflow-wrap: anywhere; }
+    &:hover { background: var(--nd-hover); }
+    &.db-month-menu-add { color: var(--nd-accent); }
+  }
+}
+
+@container database (max-width: 579px) {
+  :root[data-theme] .inline-database .database-calendar {
+    & .db-month-week { grid-template-rows: 52px; }
+    & .db-month-cell {
+      padding: 0;
+      & .db-month-day {
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        & > i {
+          display: flex;
+          height: 5px;
+          gap: 3px;
+          & > i { width: 5px; height: 5px; border-radius: 50%; background: var(--tone); }
+        }
+      }
+      & .db-month-add, & .db-month-day small { display: none; }
+    }
+    & .database-calendar-event { display: none; }
+  }
+}
+
+/* A single progress value keeps the sticky column, grid and bars in sync. */
+@property --nodi-timeline-table {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:root[data-theme] .inline-database .timeline-view {
+  & .timeline-frame {
+    --nodi-timeline-table: 1;
+    --title-size: clamp(128px, 24cqi, 192px);
+    --title-width: calc(var(--title-size) * var(--nodi-timeline-table));
+    --header-height: 54px;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    /* Keep a short assignee name inside one day, even at month scale. */
+    min-width: calc(var(--days) * 43px + var(--title-width) + 2px);
+    border: 1px solid var(--nd-line);
+    border-radius: 8px;
+    &.hides-table { --nodi-timeline-table: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: --nodi-timeline-table 220ms cubic-bezier(.28, .12, .24, 1);
+    }
+    & :is(.timeline-header,.timeline-row) { grid-template-columns: var(--title-width) minmax(0, 1fr); }
+  }
+  & .timeline-header {
+    border: 0;
+    border-bottom: 1px solid var(--nd-line);
+    background: var(--nd-soft);
+    border-radius: 7px 7px 0 0;
+    height: var(--header-height);
+    & .timeline-row-label {
+      color: var(--nd-muted);
+      font-size: var(--nd-caption);
+      font-weight: var(--nd-medium);
+      height: calc(var(--header-height) - 1px);
+      background: var(--nd-soft);
+      border-top-left-radius: 7px;
+      & > span { display: block; overflow: hidden; text-overflow: ellipsis; }
+    }
+  }
+  & .db-timeline-grid, & .timeline-ruler {
+    display: grid;
+    grid-template-columns: repeat(var(--days),minmax(0,1fr));
+    & > :not(:last-child) { border-right: 1px solid var(--nd-line); }
+  }
+  & .timeline-ruler > div {
+    height: calc(var(--header-height) - 1px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--nd-muted);
+    & > span, & > b { color: inherit; font-size: var(--nd-caption); font-weight: var(--nd-regular); }
+    & > b {
+      display: grid;
+      place-items: center;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      padding-inline: 2px;
+      color: var(--nd-ink);
+      font-weight: var(--nd-medium);
+    }
+    &[data-day="0"] :is(span,b) { color: var(--nd-danger); }
+    &[aria-current="date"] { background:var(--nd-tint); box-shadow:inset 0 -2px var(--nd-accent); }
+    &[aria-current="date"] > span { color: var(--nd-accent); font-weight:var(--nd-medium); }
+    &[aria-current="date"] > b { color: var(--nd-on-accent); background: var(--nd-accent); }
+  }
+  & .db-timeline-grid {
+    position: absolute;
+    inset: var(--header-height) 0 0 var(--title-width);
+    z-index: -1;
+    pointer-events: none;
+    & > i:is([data-day="0"],[data-day="6"]) { background: color-mix(in srgb,var(--nd-soft) 65%,var(--nd-bg)); }
+    & > i[data-today="true"] { background: color-mix(in srgb,var(--nd-tint) 40%,var(--nd-bg)); }
+  }
+  & .timeline-row {
+    min-height: 50px;
+    border: 0;
+    &:not(:last-child) { border-bottom: 1px solid var(--nd-line); }
+    &:last-child .timeline-row-label { border-bottom-left-radius: 7px; }
+    &:is(:hover,:focus-within) .timeline-row-label { background: var(--nd-soft); }
+    &:is(:hover,:focus-within) .timeline-track { background:color-mix(in srgb,var(--nd-hover) 36%,transparent); }
+  }
+  & .timeline-row-label {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    background: var(--nd-bg);
+    border: 0;
+    box-shadow: inset -1px 0 var(--nd-line);
+    /* Keep text at its final width while the column reveals it. */
+    & > span {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1px;
+      flex: none;
+      width: var(--title-size);
+      padding: 0 13px 0 12px;
+      opacity: var(--nodi-timeline-table);
+    }
+    & strong, & small { line-height: 1.45; }
+    & strong { color: var(--nd-ink); font-size: var(--nd-ui); font-weight: var(--nd-medium); }
+    & small { color: var(--nd-muted); font-size: var(--nd-caption); font-weight: var(--nd-regular); }
+  }
+  & .timeline-track {
+    min-height: 50px;
+    background: transparent;
+    border: 0;
+    /* Resize handles must scroll behind the pinned title column. */
+    isolation: isolate;
+    overflow: clip;
+  }
+  & :is(.db-timeline-jump,.db-timeline-missing) {
+    position: sticky;
+    left: calc(var(--title-width) + 4px);
+    top: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 180px;
+    height: 32px;
+    margin: 9px 4px;
+    padding: 0 8px;
+    color: var(--nd-muted);
+    border-radius: 5px;
+    border: 0;
+    background: transparent;
+    font-size: var(--nd-caption);
+    & > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    &:hover { color: var(--nd-accent); background: var(--nd-tint); }
+  }
+  & .timeline-bar {
+    top: 11px;
+    padding: 0;
+    height: 28px;
+    border-radius: 8px;
+    border-inline: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: none;
+    overflow: hidden;
+    transition: none;
+    &[data-before="true"] { border-start-start-radius: 0; border-end-start-radius: 0; }
+    &[data-after="true"] { border-start-end-radius: 0; border-end-end-radius: 0; }
+    & .timeline-resize-handle {
+      width: 8px;
+      touch-action: none;
+      background: transparent;
+      &:hover { background: color-mix(in srgb,currentColor 22%,transparent) !important; }
+    }
+    & .db-timeline-item {
+      user-select: none;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      text-align: left;
+      background: transparent;
+      color: inherit;
+      border: 0;
+      border-radius: 6px;
+      font-size: var(--nd-caption);
+      font-weight: var(--nd-medium);
+      & span {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font: inherit;
+      }
+      &:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+    }
+    &[data-dragging="true"] { cursor: grabbing; & > button { cursor: inherit; } }
+    &[data-single-day="true"] .db-timeline-item {
+      padding-inline: 3px;
+      justify-content: center;
+    }
+  }
+  & .timeline-empty { color: var(--nd-muted); font-size: var(--nd-ui); }
+}
+
+@container database (max-width: 440px) {
+  :root[data-theme] .inline-database .db-date-controls {
+    & .db-date-heading { gap: 9px; }
+    & .db-date-short { display:inline; }
+    & .db-date-full { display:none; }
+    /* Two lines for a year boundary still match the 32px navigation height. */
+    & strong { font-size: var(--nd-ui); line-height: 16px; white-space: normal; }
+    & .db-date-today { flex: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] .db-calendar-popover[data-state] { animation: none; }
+  .inline-database :is(.timeline-view,.database-calendar) :is(button,.db-month-cell,.timeline-resize-handle) { transition: none !important; }
+}

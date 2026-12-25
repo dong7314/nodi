@@ -1,4 +1,4 @@
-import type { DatabaseState } from "./InlineDatabase";
+import type {DatabaseState} from "./features/database/database-model";
 
 const stateKey = (id: string) => `nodi:database:${id}`;
 // Keep readiness beside the state so account-cache transitions carry both.

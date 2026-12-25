@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 import { NodiApiError } from "./api-client";
 import { workspaceApi, type ServerInlineDatabase } from "./server-api";
 import { mergeDatabase, type ConflictChoices, type DatabaseConflict } from "./database-merge";
-import type { DatabaseState } from "./InlineDatabase";
+import type {DatabaseState} from "./features/database/database-model";
 import { cacheDatabaseDraft, cacheDatabaseSnapshot, captureDatabaseWorkspace, readDatabaseDraft, readDatabaseSnapshot, registerLiveDatabaseSnapshot } from "./database-cache";
 
 // A returning editor must wait for saves from the editor that just unmounted.

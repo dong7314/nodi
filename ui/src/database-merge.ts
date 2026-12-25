@@ -1,5 +1,5 @@
 import { jsonEqual as equal } from "./json-equal";
-import type { DatabaseState } from "./InlineDatabase";
+import type {DatabaseState} from "./features/database/database-model";
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json | undefined };
 export type DatabaseConflict = { key: string; path: string[]; local: unknown; remote: unknown };
