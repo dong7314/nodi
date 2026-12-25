@@ -1,0 +1,50 @@
+.mcp-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 20px;
+  & .assistant-discovery > div {
+    display: flex;
+    flex-direction: column;
+  }
+  & .assistant-discovery > div > * { margin-top: 18px; }
+  & .mcp-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nd-space-2);
+  }
+  & .mcp-uri {
+    flex: 1;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    user-select: all;
+  }
+  & .mcp-preview {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    height: clamp(112px, 23dvh, 194px);
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border-radius: 8px;
+    color: var(--nd-text);
+    background: var(--nd-soft);
+    line-height: 1.7;
+    & p {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+  }
+  & .dialog-actions {
+    padding-top: 14px;
+    border-top: 1px solid var(--nd-line);
+  }
+}
+body:has(.assistant-dialog) [data-radix-popper-content-wrapper]:has(> .mcp-resources) { z-index: 1310 !important; }
+.mcp-resources { width: var(--radix-select-trigger-width); }
