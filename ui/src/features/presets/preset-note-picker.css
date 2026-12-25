@@ -1,0 +1,69 @@
+.preset-note-picker {
+  z-index: 1350;
+  display: flex;
+  flex-direction: column;
+  width: min(312px, calc(100vw - 24px));
+  max-height: min(340px, var(--radix-popover-content-available-height));
+  padding: 6px;
+  background: var(--nd-bg);
+  border: 1px solid var(--nd-line);
+  border-radius: 10px;
+  box-shadow: var(--nd-shadow);
+  color: var(--nd-ink);
+  font-size: var(--nd-ui);
+  transform-origin: var(--radix-popover-content-transform-origin);
+  &[data-state=closed] { pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-state=open] { animation: database-popover-in .16s cubic-bezier(.22,1,.36,1) both; }
+    &[data-state=closed] { animation: database-popover-out .12s ease-in both; }
+  }
+  & .preset-note-search {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  & .ui-search-input { flex: none; margin-bottom: 6px; }
+  & .preset-note-results {
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+    padding-right: 12px;
+  }
+  & .preset-note-results button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: inherit;
+    color: inherit;
+    min-height: 40px;
+    width: 100%;
+    padding: 7px 8px;
+    text-align: left;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    transition: background-color .12s;
+    &:hover:enabled { background: var(--nd-hover); }
+    &:focus-visible { outline: none; background: var(--nd-tint); }
+  }
+  & .preset-note-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & time { flex: none; margin-left: auto; font-size: var(--nd-caption); color: var(--nd-muted); }
+  & p { text-align: center; color: var(--nd-muted); margin: 0; line-height: 40px; }
+}
+:root[data-theme] .preset-note-search {
+  & .sidebar-scroll-shell { margin-right: -2px; }
+  & .sidebar-scrollbar { right: 1px; }
+  &:focus-within .sidebar-scrollbar { opacity: 1; }
+  & .sidebar-scrollbar-thumb {
+    touch-action: none;
+    background: color-mix(in srgb, var(--nd-muted) 34%, transparent);
+  }
+  & .sidebar-scrollbar-thumb:hover,
+  & .sidebar-scrollbar.is-dragging .sidebar-scrollbar-thumb {
+    background: color-mix(in srgb, var(--nd-muted) 56%, transparent);
+  }
+  & .sidebar-scroll-fade { height: 12px; right: 12px; }
+  & .sidebar-scroll-fade-top { background: linear-gradient(to bottom, var(--nd-bg), transparent); }
+  & .sidebar-scroll-fade-bottom { background: linear-gradient(to top, var(--nd-bg), transparent); }
+}

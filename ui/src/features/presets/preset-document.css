@@ -1,0 +1,33 @@
+.preset-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  --document-scale: .94;
+  & .bn-editor {
+    background: transparent;
+    color: var(--nd-ink);
+    font-size: 14px;
+    min-height: 0;
+  }
+  & .preset-resource {
+    display: block;
+    width: 100%;
+    padding: 7px 10px;
+    color: var(--nd-muted);
+    font-size: var(--nd-ui);
+    background: var(--nd-soft);
+    border-radius: 6px;
+  }
+}
+
+/* Mark the writing space only on a blank preview line. Never insert
+   placeholder content into the template or its editable document. */
+:is(.preset-preview, .workspace-preset-preview) .bn-block-content > p.bn-inline-content:has(> br.ProseMirror-trailingBreak:only-child) {
+  position: relative;
+  flex: 1;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 3px;
+    border-bottom: 1px dashed var(--nd-border);
+  }
+}
